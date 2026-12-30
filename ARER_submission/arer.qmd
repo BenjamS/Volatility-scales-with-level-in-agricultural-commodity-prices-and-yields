@@ -228,7 +228,7 @@ The author used Claude Sonnet 4.6 (Anthropic) and Codex GPT-6.3-Astra (OpenAI) t
 
 # Data availability {-}
 
-The data and R code used to generate these results are available at [https://doi.org/10.5281/zenodo.25776077](https://doi.org/10.5281/zenodo.19615498). Continuously updated versions of the data are available from the FAOSTAT Statistical Database [@FAOSTAT2026] and the World Bank Commodity Markets Outlook "Pink Sheet" [@WB_MUV_2026].
+The data and R code used to generate these results are available at [https://doi.org/10.5281/zenodo.25776077](https://doi.org/10.5281/zenodo.25776077). Continuously updated versions of the data are available from the FAOSTAT Statistical Database [@FAOSTAT2026] and the World Bank Commodity Markets Outlook "Pink Sheet" [@WB_MUV_2026].
 
 \clearpage
 
