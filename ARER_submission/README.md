@@ -1,24 +1,59 @@
 # ARER working manuscript
 
-Edit [arer.qmd](arer.qmd). The default PDF uses the local ARER Research Insight author review layout based on the [early design proof](stage3/review.pdf). The [cassava proof](arer-cassava.pdf) shows the preceding layout with the same three figures. The file `arer-current.pdf` predates the cassava revision.
+**30 December 2026 · Research Insight in preparation.** The [working manuscript](arer.qmd) contains the article text, tables, captions and appendix. It uses a local review layout. For the research question and a standalone numerical check, see the [repository overview](../README.md).
 
-## Render the working draft
+## Current files
 
-Run from the repository root. Choose an unused PDF filename each time. The script stages the source and its dependencies in a temporary directory and refuses to replace an existing output.
+| Audience | Source | Latest local PDF |
+|---|---|---|
+| Anonymous reviewers | [arer.qmd](arer.qmd) and [title.tex](title.tex), the Quarto layout partial | `arer-anonymous.pdf` · 10 pages |
+| Handling editor | [title-page.tex](title-page.tex), a standalone document | `title-page-final.pdf` · 1 page |
+| Supplementary material | [make-supplement.R](make-supplement.R) | `supplementary-material-v2.pdf` · 14 pages |
+
+The anonymous proof is Git-ignored. Earlier local proofs include `arer.pdf` with the disclosures, `title-page.pdf` with placeholders and `supplementary-material.pdf` without the theory page. Use the source files to rebuild missing PDFs.
+
+The separate title page contains the author details, acknowledgment, data availability statement, declaration of no competing interests and statement of no specific grant. The article retains the methods disclosure about analytical assistance. Keep the title page and the identifying Zenodo link out of the anonymous files.
+
+## Build fresh proofs
+
+Run from the repository root. The commands below use a new temporary directory. Each build can also run independently with a fresh destination. The article renderer stages the manuscript, layout, bibliography, citation style and saved figures. It does not recalculate results.
+
+The article requires R, Quarto and pdfLaTeX with the packages specified in the manuscript. Automatic TeX package installation is disabled. The R renderer checks RStudio and TinyTeX paths on Linux. The separate title command needs `pdflatex` on the shell path. On this workstation use `export PATH="$HOME/.TinyTeX/bin/x86_64-linux:$PATH"`.
+
+The supplement uses R with Cairo PDF support, `data.table`, Fira Sans and Fira Sans Condensed. It reads saved tables under `stage3/` and `arer-figures/data/` plus the local `Data/Production_Crops_Livestock_E_All_Data.csv`. On a fresh checkout the CSV can be extracted from the production archive inside the [v1.3 ZIP](../fluctuation-scaling-v1.3.zip). Preserve any existing local copy.
 
 ```sh
-Rscript --vanilla ARER_submission/stage3/render.R ARER_submission/new-proof.pdf
+(
+  set -e
+  work=$(mktemp -d)
+  printf 'Proof directory %s\n' "$work"
+  Rscript --vanilla ARER_submission/stage3/render.R "$work/arer-anonymous.pdf"
+  pdflatex -halt-on-error -jobname=title-page-final -output-directory="$work" ARER_submission/title-page.tex
+  Rscript --vanilla ARER_submission/make-supplement.R "$work/supplementary-material-v2.pdf"
+)
 ```
 
-Rendering requires R, Quarto, pdfLaTeX and the LaTeX packages specified in the manuscript. Automatic TeX package installation is disabled. The script checks the RStudio and TinyTeX paths on Linux.
+## Inside the supplement
 
-Quarto reads [title.tex](title.tex), [arer.csl](arer.csl), [references.bib](references.bib) and the three PDFs linked in the manuscript. The captions and both tables are embedded in the source. Rendering alone does not recalculate results or redraw plots.
+| Pages | Contents |
+|---|---|
+| 1–3 | Selection and estimation, Döring et al. comparison, national producer price fits for 30 crops and World yield statistics for 151 crops |
+| 4–6 | Figure A extends Figure 2C to all 51 qualifying crops in 2004–2013 |
+| 7–12 | Tables C1–C6 expand Table 2B by crop for all six periods |
+| 13 | Window length, reporting flags and unusually smooth yield series |
+| 14 | Homogeneity, directional curvature and proportional input shocks |
 
-### Author review layout
+The [v1.3 replication package](zenodo-v1.3.md) reproduces the underlying empirical analyses and has its own supplementary tables. The journal supplement was assembled later. Its numbering, layout and theory page are specific to this submission.
 
-The LaTeX title partial supplies the running headers, footer, headings, title, abstract and keywords. It uses `fancyhdr` and `lastpage`. Edit the keyword list once in the YAML header, in alphabetical order. An optional `jel` field accepts a comma-separated string of author-selected classification codes. The local citation style follows Cambridge A conventions and lists references in order of first citation.
+## Before submission
 
-This is a local proof layout. See the [ARER instructions](https://www.cambridge.org/core/journals/agricultural-and-resource-economics-review/information/author-instructions/preparing-your-materials) before submission. Author details remain in the Quarto source but are suppressed on the PDF title and in its author metadata. Check for identifying links and disclosures before anonymous review. The separate title page, declarations, JEL codes and final word count still need author review.
+1. Check the [ARER instructions](https://www.cambridge.org/core/journals/agricultural-and-resource-economics-review/information/author-instructions/preparing-your-materials). Confirm the 3,000-word limit, including how the appendix is counted. The three figures and two tables use all five exhibits. The journal allows short online appendices at editorial discretion. Confirm whether the 14-page supplement is acceptable.
+2. Obtain the author's JEL codes and set the comma-separated `jel` field in the article YAML. The abstract and alphabetized keywords are already there. Review the software citation, AI disclosures and figure accessibility descriptions.
+3. Discuss the overlap between the article appendix and supplement page 14 before moving any text. The main Discussion links to the appendix. The Hessian identity concerns proportional input changes. Under the supplement's constant relative shock assumption the predicted SD exponent is one. Decreasing returns alone do not explain the annual-change estimate of 0.774.
+4. Verify the [Zenodo record and downloaded ZIP](zenodo-v1.3.md) and confirm institutional coverage or an APC waiver before incurring any fees.
+5. Prepare the anonymous LaTeX source ZIP separately. The proof renderer creates a PDF only. Export the article's generated TeX, check its actual dependencies, and test a clean build with the three figure PDFs. Follow the local `AuthorLatexFileUploadGuideApril2025_SC.pdf` for ScholarOne file naming and check the portal's file designations. Inspect the compiled proof, metadata, links and source files for identifiers.
+
+Quarto uses [arer.csl](arer.csl) and [references.bib](references.bib) to list references in order of first citation. The [title partial](title.tex) supplies the running headers, footer, headings, title, abstract, keywords and optional JEL line.
 
 ## Figures and results
 
@@ -38,7 +73,7 @@ Keep [analysis.R](analysis.R) for commodity classification, [baseline items](fig
 
 The [baseline PDF](arer-baseline.pdf) records the original conversion. [build.R](build.R) stages the figures linked by the current manuscript. Its optional `--recompute` flag separately regenerates the two **Stage 1** plots and estimates with [figures.R](figures.R). Use the figure guide above to regenerate the current plots.
 
-- The baseline was built with Quarto 1.10.19, pdfTeX from TeX Live 2026 and [R 4.6.2](figures/session.txt). The R 4.2.1 statement in the article belongs to the original draft. Revisit that statement and the AI disclosure before submission.
+- The baseline was built with Quarto 1.10.19, pdfTeX from TeX Live 2026 and [R 4.6.2](figures/session.txt). The [early design proof](stage3/review.pdf) and [cassava proof](arer-cassava.pdf) document earlier layouts.
 
 ### Checks at conversion
 

@@ -1,10 +1,12 @@
-# ARER replication check
+# Earlier replication check and local numerical demo
+
+For the uploaded package see the [v1.3 release notes](zenodo-v1.3.md). This audit covers the earlier two-figure workflow and the separate [project demo](demo.R). The current data availability statement is in [title-page.tex](title-page.tex).
 
 ## Scope
 
-The [draft](arer.qmd) cites [10.5281/zenodo.19615498](https://doi.org/10.5281/zenodo.19615498). The live record and its version history were inaccessible during this check. The local Git snapshot of `origin/reproduction-package` at `bc81b42` names that DOI. Its three archives and `reproductionCode.R` are byte-identical to tag `v1.2` at `0a36959`. Only the README differs. The README still describes the earlier PNAS Nexus brief report and two figures.
+The draft at the time of this check cited [10.5281/zenodo.19615498](https://doi.org/10.5281/zenodo.19615498). The live record and its version history were inaccessible during this check. The local Git snapshot of `origin/reproduction-package` at `bc81b42` names that DOI. Its three archives and `reproductionCode.R` are byte-identical to tag `v1.2` at `0a36959`. Only the README differs. The README still describes the earlier PNAS Nexus brief report and two figures.
 
-The results below apply to those Git files. Verify the deposited files and version DOI before revising the data availability statement or publishing a new version.
+The original script results below apply to those Git files.
 
 ## Original script
 
@@ -46,7 +48,7 @@ I tested the project data and also the three unpacked Git archives with both wor
 
 The archived export extract contains rounding differences in 11,264 annual values or quantities across the World records. The headline slope changes from 0.9999169135 to 0.9999169174. No reported figure estimate or table result changed at the precision checked.
 
-## Before release
+## Historical recommendations for preparing v1.3
 
 1. Compare the actual Zenodo download with the reference hashes below. Check whether the draft DOI identifies a particular release or all versions.
 2. Prepare an ARER version with updated title, instructions, software versions, data provenance and both deflator series. For exact export replication, preserve full precision in the World rows. The demo can read a World-only extract using the full trade filename and original header.

@@ -1,0 +1,46 @@
+% Standalone author title page for the handling editor. Compile with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183249}
+\definecolor{teal}{HTML}{00677A}
+\definecolor{muted}{HTML}{435F78}
+\definecolor{ruleblue}{HTML}{B5CCD8}
+\newcommand{\articletitle}{Evidence of fluctuation scaling in agricultural commodity markets and yields}
+\hypersetup{colorlinks=true,urlcolor=teal,pdfauthor={Benjamin Schiek},pdftitle={\articletitle},pdfsubject={ARER Research Insight - Title page}}
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{\par\vspace{15pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\bfseries\color{teal}ARER\quad/\quad RESEARCH INSIGHT\hfill\color{muted}TITLE PAGE\par}
+\vspace{7pt}
+{\color{ruleblue}\hrule height 0.7pt}
+\vspace{18pt}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\articletitle\par}
+\vspace{17pt}
+{\sffamily\Large\bfseries Benjamin Schiek\quad{\normalsize\mdseries\color{muted}Sole and corresponding author}\par}
+\vspace{5pt}
+The Alliance of Bioversity International and CIAT\\
+Km 17 Recta Cali--Palmira, Palmira, Valle del Cauca, Colombia, 763537\par
+\vspace{5pt}
+{\sffamily\small\textbf{Email}\enspace\href{mailto:b.schiek@cgiar.org}{b.schiek@cgiar.org}
+\quad\textbf{ORCID}\enspace\href{https://orcid.org/0000-0002-2933-793X}{0000-0002-2933-793X}\par}
+\vspace{15pt}
+{\color{ruleblue}\hrule height 0.7pt}
+\heading{Acknowledgment}
+The author used Claude Sonnet 4.6 (Anthropic) and Codex GPT-6.3-Astra (OpenAI) to assist with manuscript preparation, refinement of statistical and theoretical arguments, and critical evaluation of the empirical findings. Codex was additionally used to assist with the development and verification of R code, supplementary statistical analyses, robustness checks, and preparation of figures and tables. The author retains sole responsibility for the research design, interpretation of results, and content of the manuscript.
+
+\heading{Data availability statement}
+The data and R code are available on Zenodo at \href{https://doi.org/10.5281/zenodo.25776077}{\mbox{https://doi.org/10.5281/zenodo.25776077}}. The author used R to construct annual price and yield series from FAOSTAT data and to deflate prices with the World Bank's Manufactures Unit Value index. The replication package also includes the U.S. Bureau of Labor Statistics CPI-U series used to test an alternative deflator. Updated data are available from the \href{https://www.fao.org/faostat/en/}{FAOSTAT Statistical Database}, the \href{https://www.worldbank.org/en/research/commodity-markets}{World Bank Commodity Markets Outlook “Pink Sheet”} and the \href{https://www.bls.gov/cpi/}{Bureau of Labor Statistics}.
+
+\heading{Competing interests}
+The author declares none.
+
+\heading{Funding statement}
+This research received no specific grant from any funding agency, commercial or not-for-profit sectors.
+\end{document}

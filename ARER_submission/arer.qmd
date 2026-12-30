@@ -26,18 +26,6 @@ format:
       text: |
         \usepackage{etoolbox,booktabs,float,caption}
         \usepackage{fancyhdr,lastpage}
-author:
-  - name: Benjamin Schiek
-    email: b.schiek@cgiar.org
-    corresponding: true
-    affiliations:
-      - ref: affil1
-
-affiliations:
-  - id: affil1
-    name: Alliance of Bioversity International and CIAT
-    address: Km 17 Recta Cali-Palmira, Cali 763537, Colombia
-
 abstract: |
  Fluctuation scaling—the power-law relation between the variance and mean of a variable—has been documented in diverse systems, including ecology, physics, finance, and meteorology. This brief report presents empirical evidence of fluctuation scaling across agricultural commodity prices—a relationship that, to my knowledge, has not previously been documented in this setting—using long-run global data from FAO. Across 304 agricultural commodities over the period 1961–2024, the standard deviation of annual changes in real export unit values scales almost exactly proportionately with their mean level (estimated exponent 1.000, 95% confidence interval 0.926–1.074). A similar, although sublinear, relationship is observed for agricultural yields (estimated exponent 0.774, 95% confidence interval 0.701–0.846), with the magnitude of the exponent sensitive to the method of detrending. The observed proportionality is consistent with a simple statistical explanation involving approximately lognormal price distributions and multiplicative price fluctuations. The findings have potential implications for agricultural development, suggesting that efforts to enhance smallholder productivity and integration into higher-value markets should explicitly consider the capacity of producers to manage the greater absolute fluctuations that may accompany such transitions.
 
@@ -221,14 +209,6 @@ From a domain-independent perspective, these results extend a widely observed re
 From an AR4D policy perspective, the results suggest that efforts to increase farmer reward (i.e., higher productivity and integration into high-value commodity markets) may be associated with reduced economic stability, in the form of greater exposure to yield and price risk. The importance of agricultural risk management and insurance as complements to productivity-enhancing interventions is already well established in the development literature [@meyer2017unlocking; @cole2017agricultural; @leip2024risk; @dercon2002income]. The empirical regularity documented here suggests a basis for quantifying the relationship between farm income enhancement and volatility, with potential applications to risk assessment and the design of insurance and other risk-mitigation mechanisms.
 
 It also further underscores the importance of ex ante evaluation of risk-bearing capacity in the target populations and production environments where interventions are planned, and of risk-mitigating mechanisms---e.g., microfinance, institutional and contractual arrangements, collective risk-pooling mechanisms (and related forms of social capital), and, increasingly, technology-enhanced solutions (AgTech)---as central components rather than peripheral complements to farm yield- and income-enhancing strategies. Contemporary AR4D frameworks (e.g., "Agricultural Innovation Systems" [@sandlin2014agricultural] and "Blended Sustainability" [@mockshell2018beyond]) are already conceptually oriented in this direction. The empirical and theoretical arguments presented here provide additional quantitative grounding for the vision.
-
-# Acknowledgment {-}
-
-The author used Claude Sonnet 4.6 (Anthropic) and Codex GPT-6.3-Astra (OpenAI) to assist with manuscript preparation, refinement of statistical and theoretical arguments, and critical evaluation of the empirical findings. Codex was additionally used to assist with the development and verification of R code, supplementary statistical analyses, robustness checks, and preparation of figures and tables. The author retains sole responsibility for the research design, interpretation of results, and content of the manuscript.
-
-# Data availability {-}
-
-The data and R code used to generate these results are available at [https://doi.org/10.5281/zenodo.25776077](https://doi.org/10.5281/zenodo.25776077). Continuously updated versions of the data are available from the FAOSTAT Statistical Database [@FAOSTAT2026] and the World Bank Commodity Markets Outlook "Pink Sheet" [@WB_MUV_2026].
 
 \clearpage
 
