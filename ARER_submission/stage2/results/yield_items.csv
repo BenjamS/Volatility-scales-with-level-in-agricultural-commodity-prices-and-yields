@@ -1,0 +1,163 @@
+"id","item","cpc","numeric_cpc","prefix","baseline"
+"809","Abaca, manila hemp, raw","01929.07",TRUE,"019",TRUE
+"800","Agave fibres, raw, n.e.c.","01929.06",TRUE,"019",TRUE
+"221","Almonds, in shell","01371",TRUE,"013",TRUE
+"711","Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw","01654",TRUE,"016",TRUE
+"515","Apples","01341",TRUE,"013",TRUE
+"526","Apricots","01343",TRUE,"013",TRUE
+"226","Areca nuts","01379.01",TRUE,"013",TRUE
+"366","Artichokes","01216",TRUE,"012",TRUE
+"367","Asparagus","01211",TRUE,"012",TRUE
+"572","Avocados","01311",TRUE,"013",TRUE
+"203","Bambara beans, dry","01708",TRUE,"017",TRUE
+"486","Bananas","01312",TRUE,"013",TRUE
+"44","Barley","0115",TRUE,"011",TRUE
+"176","Beans, dry","01701",TRUE,"017",TRUE
+"552","Blueberries","01355.01",TRUE,"013",TRUE
+"181","Broad beans and horse beans, dry","01702",TRUE,"017",TRUE
+"420","Broad beans and horse beans, green","01243",TRUE,"012",TRUE
+"89","Buckwheat","01192",TRUE,"011",TRUE
+"358","Cabbages","01212",TRUE,"012",TRUE
+"101","Canary seed","01195",TRUE,"011",TRUE
+"568","Cantaloupes and other melons","01229",TRUE,"012",TRUE
+"426","Carrots and turnips","01251",TRUE,"012",TRUE
+"217","Cashew nuts, in shell","01372",TRUE,"013",TRUE
+"591","Cashewapple","01359.02",TRUE,"013",TRUE
+"125","Cassava, fresh","01520.01",TRUE,"015",TRUE
+"265","Castor oil seeds","01447",TRUE,"014",TRUE
+"393","Cauliflowers and broccoli","01213",TRUE,"012",TRUE
+"108","Cereals n.e.c.","01199.90",TRUE,"011",TRUE
+"531","Cherries","01344.02",TRUE,"013",TRUE
+"220","Chestnuts, in shell","01373",TRUE,"013",TRUE
+"191","Chick peas, dry","01703",TRUE,"017",TRUE
+"459","Chicory roots","01691",TRUE,"016",TRUE
+"689","Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw","01652",TRUE,"016",TRUE
+"401","Chillies and peppers, green (Capsicum spp. and Pimenta spp.)","01231",TRUE,"012",TRUE
+"693","Cinnamon and cinnamon-tree flowers, raw","01655",TRUE,"016",TRUE
+"698","Cloves (whole stems), raw","01656",TRUE,"016",TRUE
+"661","Cocoa beans","01640",TRUE,"016",TRUE
+"249","Coconuts, in shell","01460",TRUE,"014",TRUE
+"656","Coffee, green","01610",TRUE,"016",TRUE
+"195","Cow peas, dry","01706",TRUE,"017",TRUE
+"554","Cranberries","01355.02",TRUE,"013",TRUE
+"397","Cucumbers and gherkins","01232",TRUE,"012",TRUE
+"550","Currants","01351.01",TRUE,"013",TRUE
+"577","Dates","01314",TRUE,"013",TRUE
+"149","Edible roots and tubers with high starch or inulin content, n.e.c., fresh","01599.10",TRUE,"015",TRUE
+"399","Eggplants (aubergines)","01233",TRUE,"012",TRUE
+"569","Figs","01315",TRUE,"013",TRUE
+"94","Fonio","01193",TRUE,"011",TRUE
+"720","Ginger, raw","01657",TRUE,"016",TRUE
+"549","Gooseberries","01351.02",TRUE,"013",TRUE
+"560","Grapes","01330",TRUE,"013",TRUE
+"446","Green corn (maize)","01290.01",TRUE,"012",TRUE
+"406","Green garlic","01252",TRUE,"012",TRUE
+"242","Groundnuts, excluding shelled","0142",TRUE,"014",TRUE
+"225","Hazelnuts, in shell","01374",TRUE,"013",TRUE
+"336","Hempseed","01449.02",TRUE,"014",FALSE
+"677","Hop cones","01659",TRUE,"016",TRUE
+"780","Jute, raw or retted","01922.01",TRUE,"019",TRUE
+"310","Kapok fruit","01499.05",TRUE,"014",TRUE
+"263","Karite nuts (sheanuts)","01499.01",TRUE,"014",TRUE
+"782","Kenaf, and other textile bast fibres, raw or retted","01922.02",TRUE,"019",TRUE
+"224","Kola nuts","01379.02",TRUE,"013",TRUE
+"407","Leeks and other alliaceous vegetables","01254",TRUE,"012",TRUE
+"497","Lemons and limes","01322",TRUE,"013",TRUE
+"201","Lentils, dry","01704",TRUE,"017",TRUE
+"372","Lettuce and chicory","01214",TRUE,"012",TRUE
+"333","Linseed","01441",TRUE,"014",TRUE
+"461","Locust beans (carobs)","01356",TRUE,"013",TRUE
+"210","Lupins","01709.02",TRUE,"017",FALSE
+"56","Maize (corn)","0112",TRUE,"011",TRUE
+"571","Mangoes, guavas and mangosteens","01316",TRUE,"013",TRUE
+"671","Maté leaves","01630",TRUE,"016",TRUE
+"299","Melonseed","01449.01",TRUE,"014",TRUE
+"79","Millet","0118",TRUE,"011",TRUE
+"103","Mixed grain","01199.02",TRUE,"011",TRUE
+"292","Mustard seed","01442",TRUE,"014",TRUE
+"836","Natural rubber in primary forms","01950.01",TRUE,"019",TRUE
+"702","Nutmeg, mace, cardamoms, raw","01653",TRUE,"016",TRUE
+"75","Oats","0117",TRUE,"011",TRUE
+"254","Oil palm fruit","01491.01",TRUE,"014",TRUE
+"430","Okra","01239.01",TRUE,"012",TRUE
+"260","Olives","01450",TRUE,"014",TRUE
+"403","Onions and shallots, dry (excluding dehydrated)","01253.02",TRUE,"012",TRUE
+"402","Onions and shallots, green","01253.01",TRUE,"012",TRUE
+"490","Oranges","01323",TRUE,"013",TRUE
+"414","Other beans, green","01241.90",TRUE,"012",TRUE
+"558","Other berries and fruits of the genus vaccinium n.e.c.","01355.90",TRUE,"013",TRUE
+"512","Other citrus fruit, n.e.c.","01329",TRUE,"013",TRUE
+"821","Other fibre crops, raw, n.e.c.","01929.90",TRUE,"019",TRUE
+"619","Other fruits, n.e.c.","01359.90",TRUE,"013",TRUE
+"234","Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.","01379.90",TRUE,"013",TRUE
+"339","Other oil seeds, n.e.c.","01449.90",TRUE,"014",TRUE
+"211","Other pulses n.e.c.","01709.90",TRUE,"017",TRUE
+"723","Other stimulant, spice and aromatic crops, n.e.c.","01699",TRUE,"016",TRUE
+"541","Other stone fruits","01349.20",TRUE,"013",TRUE
+"161","Other sugar crops n.e.c.","01809",TRUE,"018",TRUE
+"603","Other tropical fruits, n.e.c.","01319",TRUE,"013",TRUE
+"463","Other vegetables, fresh n.e.c.","01290.90",TRUE,"012",TRUE
+"600","Papayas","01317",TRUE,"013",TRUE
+"534","Peaches and nectarines","01345",TRUE,"013",TRUE
+"521","Pears","01342.01",TRUE,"013",TRUE
+"187","Peas, dry","01705",TRUE,"017",TRUE
+"417","Peas, green","01242",TRUE,"012",TRUE
+"687","Pepper (Piper spp.), raw","01651",TRUE,"016",TRUE
+"748","Peppermint, spearmint","01930.01",TRUE,"019",FALSE
+"587","Persimmons","01359.01",TRUE,"013",TRUE
+"197","Pigeon peas, dry","01707",TRUE,"017",TRUE
+"574","Pineapples","01318",TRUE,"013",TRUE
+"223","Pistachios, in shell","01375",TRUE,"013",TRUE
+"489","Plantains and cooking bananas","01313",TRUE,"013",TRUE
+"536","Plums and sloes","01346",TRUE,"013",TRUE
+"507","Pomelos and grapefruits","01321",TRUE,"013",TRUE
+"296","Poppy seed","01448",TRUE,"014",TRUE
+"116","Potatoes","01510",TRUE,"015",TRUE
+"394","Pumpkins, squash and gourds","01235",TRUE,"012",TRUE
+"754","Pyrethrum, dried flowers","01930.02",TRUE,"019",TRUE
+"523","Quinces","01342.02",TRUE,"013",TRUE
+"92","Quinoa","01194",TRUE,"011",FALSE
+"788","Ramie, raw or retted","01929.04",TRUE,"019",TRUE
+"270","Rape or colza seed","01443",TRUE,"014",TRUE
+"547","Raspberries","01353.01",TRUE,"013",TRUE
+"27","Rice","0113",TRUE,"011",TRUE
+"71","Rye","0116",TRUE,"011",TRUE
+"280","Safflower seed","01446",TRUE,"014",TRUE
+"328","Seed cotton, unginned","01921.01",TRUE,"019",TRUE
+"289","Sesame seed","01444",TRUE,"014",TRUE
+"789","Sisal, raw","01929.05",TRUE,"019",TRUE
+"83","Sorghum","0114",TRUE,"011",TRUE
+"530","Sour cherries","01344.01",TRUE,"013",TRUE
+"236","Soya beans","0141",TRUE,"014",TRUE
+"373","Spinach","01215",TRUE,"012",TRUE
+"544","Strawberries","01354",TRUE,"013",TRUE
+"423","String beans","01241.01",TRUE,"012",TRUE
+"157","Sugar beet","01801",TRUE,"018",TRUE
+"156","Sugar cane","01802",TRUE,"018",TRUE
+"267","Sunflower seed","01445",TRUE,"014",TRUE
+"122","Sweet potatoes","01530",TRUE,"015",TRUE
+"495","Tangerines, mandarins, clementines","01324",TRUE,"013",TRUE
+"136","Taro","01550",TRUE,"015",TRUE
+"667","Tea leaves","01620",TRUE,"016",TRUE
+"388","Tomatoes","01234",TRUE,"012",TRUE
+"777","True hemp, raw or retted","01929.02",TRUE,"019",FALSE
+"275","Tung nuts","01499.02",TRUE,"014",TRUE
+"826","Unmanufactured tobacco","01970",TRUE,"019",TRUE
+"692","Vanilla, raw","01658",TRUE,"016",TRUE
+"205","Vetches","01709.01",TRUE,"017",FALSE
+"222","Walnuts, in shell","01376",TRUE,"013",TRUE
+"567","Watermelons","01221",TRUE,"012",TRUE
+"15","Wheat","0111",TRUE,"011",TRUE
+"137","Yams","01540",TRUE,"015",TRUE
+"135","Yautia","01591",TRUE,"015",FALSE
+"1717","Cereals, primary","F1717",FALSE,NA,TRUE
+"1804","Citrus Fruit, Total","F1804",FALSE,NA,FALSE
+"17530","Fibre Crops, Fibre Equivalent","F17530",FALSE,NA,FALSE
+"1738","Fruit Primary","F1738",FALSE,NA,TRUE
+"1841","Oilcrops, Cake Equivalent","F1841",FALSE,NA,FALSE
+"1732","Oilcrops, Oil Equivalent","F1732",FALSE,NA,FALSE
+"1726","Pulses, Total","F1726",FALSE,NA,FALSE
+"1720","Roots and Tubers, Total","F1720",FALSE,NA,TRUE
+"1723","Sugar Crops Primary","F1723",FALSE,NA,TRUE
+"1729","Treenuts, Total","F1729",FALSE,NA,FALSE
+"1735","Vegetables Primary","F1735",FALSE,NA,TRUE

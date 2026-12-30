@@ -1,0 +1,23 @@
+# Rscript --vanilla ARER_submission/stage3/render.R NEW_FILE.pdf
+# Stage the manuscript and its linked figure files in a private directory.
+args <- commandArgs(TRUE)
+if (length(args)!=1L || !grepl("\\.pdf$",args[1],ignore.case=TRUE) ||
+    file.exists(args[1]) || !dir.exists(dirname(args[1]))) stop("Supply a new PDF path.")
+target <- file.path(normalizePath(dirname(args[1])),basename(args[1]))
+script <- sub("^--file=", "", grep("^--file=",commandArgs(FALSE),value=TRUE)[1])
+src <- dirname(dirname(normalizePath(script)))
+extra <- c("/usr/lib/rstudio/resources/app/bin/quarto/bin",Sys.glob(path.expand("~/.TinyTeX/bin/*")))
+Sys.setenv(PATH=paste(c(Sys.getenv("PATH"),extra[dir.exists(extra)]),collapse=.Platform$path.sep))
+stopifnot(nzchar(Sys.which("quarto")),nzchar(Sys.which("pdflatex")))
+stage <- tempfile("arer-render-")
+stopifnot(dir.create(stage))
+lines <- readLines(file.path(src,"arer.qmd"),warn=FALSE)
+figures <- sub("^.*\\]\\(([^)]+\\.pdf)\\).*", "\\1", grep("^!\\[.*\\]\\([^)]+\\.pdf\\)",lines,value=TRUE))
+for(folder in unique(dirname(figures))) dir.create(file.path(stage,folder),recursive=TRUE,showWarnings=FALSE)
+inputs <- c("arer.qmd","title.tex","references.bib",figures)
+stopifnot(all(file.copy(file.path(src,inputs),file.path(stage,inputs),overwrite=FALSE)))
+setwd(stage)
+Sys.setenv(XDG_CACHE_HOME=file.path(stage,"cache"),TEXMFVAR=file.path(stage,"texcache"))
+status <- system2("quarto",c("render","arer.qmd","--to","pdf"))
+stopifnot(status==0,file.exists("arer.pdf"),file.copy("arer.pdf",target,overwrite=FALSE))
+message("Created ",target)

@@ -1,0 +1,11 @@
+\title{\parbox{0.9\textwidth}{\centering\bfseries $title$}}
+\author{$for(authors)$$it.name.literal$$sep$ \and $endfor$}
+\date{\small
+$for(affiliations)$
+$it.name$\\
+$it.address$\\[0.4em]
+$endfor$
+$for(authors)$
+$if(it.email)$\href{mailto:$it.email$}{$it.email$}$endif$
+$endfor$
+}

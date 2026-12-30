@@ -1,0 +1,475 @@
+start,end,crop_id,crop,n_complete,n_eligible,n_official
+2004,2013,221,"Almonds, in shell",38,13,11
+2004,2013,711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw",28,10,4
+2004,2013,515,Apples,80,42,35
+2004,2013,526,Apricots,60,11,9
+2004,2013,44,Barley,85,74,68
+2004,2013,176,"Beans, dry",89,50,42
+2004,2013,568,Cantaloupes and other melons,64,19,15
+2004,2013,569,Figs,40,7,7
+2004,2013,560,Grapes,76,47,42
+2004,2013,333,Linseed,44,15,13
+2004,2013,56,Maize (corn),117,99,88
+2004,2013,79,Millet,56,33,24
+2004,2013,292,Mustard seed,21,8,7
+2004,2013,260,Olives,32,23,17
+2004,2013,403,"Onions and shallots, dry (excluding dehydrated)",107,41,32
+2004,2013,490,Oranges,81,38,23
+2004,2013,558,Other berries and fruits of the genus vaccinium n.e.c.,26,1,0
+2004,2013,512,"Other citrus fruit, n.e.c.",42,9,3
+2004,2013,619,"Other fruits, n.e.c.",92,32,8
+2004,2013,234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",48,7,2
+2004,2013,211,Other pulses n.e.c.,73,32,8
+2004,2013,723,"Other stimulant, spice and aromatic crops, n.e.c.",43,6,5
+2004,2013,541,Other stone fruits,21,2,1
+2004,2013,463,"Other vegetables, fresh n.e.c.",118,52,15
+2004,2013,534,Peaches and nectarines,67,21,16
+2004,2013,521,Pears,73,17,14
+2004,2013,187,"Peas, dry",81,33,27
+2004,2013,223,"Pistachios, in shell",15,5,4
+2004,2013,536,Plums and sloes,75,18,13
+2004,2013,116,Potatoes,116,83,72
+2004,2013,27,Rice,83,66,62
+2004,2013,328,"Seed cotton, unginned",59,38,27
+2004,2013,289,Sesame seed,51,28,17
+2004,2013,236,Soya beans,72,42,35
+2004,2013,157,Sugar beet,46,36,34
+2004,2013,156,Sugar cane,61,46,35
+2004,2013,267,Sunflower seed,58,41,35
+2004,2013,222,"Walnuts, in shell",47,10,7
+2004,2013,567,Watermelons,85,34,26
+2004,2013,15,Wheat,98,84,75
+2004,2013,181,"Broad beans and horse beans, dry",43,19,15
+2004,2013,420,"Broad beans and horse beans, green",46,8,6
+2004,2013,358,Cabbages,115,22,18
+2004,2013,426,Carrots and turnips,99,23,20
+2004,2013,393,Cauliflowers and broccoli,79,13,11
+2004,2013,531,Cherries,61,11,8
+2004,2013,220,"Chestnuts, in shell",21,8,4
+2004,2013,401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)",90,19,13
+2004,2013,397,Cucumbers and gherkins,105,18,14
+2004,2013,577,Dates,24,9,9
+2004,2013,399,Eggplants (aubergines),64,12,11
+2004,2013,406,Green garlic,75,14,11
+2004,2013,677,Hop cones,26,3,3
+2004,2013,407,Leeks and other alliaceous vegetables,43,1,1
+2004,2013,497,Lemons and limes,71,16,12
+2004,2013,372,Lettuce and chicory,79,11,9
+2004,2013,75,Oats,67,44,40
+2004,2013,430,Okra,32,6,4
+2004,2013,402,"Onions and shallots, green",38,8,4
+2004,2013,414,"Other beans, green",80,13,10
+2004,2013,417,"Peas, green",71,19,17
+2004,2013,394,"Pumpkins, squash and gourds",83,22,14
+2004,2013,523,Quinces,44,1,0
+2004,2013,71,Rye,52,28,25
+2004,2013,83,Sorghum,74,48,39
+2004,2013,530,Sour cherries,29,7,6
+2004,2013,373,Spinach,53,5,4
+2004,2013,544,Strawberries,67,6,5
+2004,2013,495,"Tangerines, mandarins, clementines",52,17,14
+2004,2013,388,Tomatoes,127,40,31
+2004,2013,826,Unmanufactured tobacco,93,29,19
+2004,2013,205,Vetches,31,8,6
+2004,2013,366,Artichokes,22,3,2
+2004,2013,486,Bananas,75,33,22
+2004,2013,191,"Chick peas, dry",41,17,13
+2004,2013,689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",45,16,3
+2004,2013,242,"Groundnuts, excluding shelled",77,44,33
+2004,2013,201,"Lentils, dry",46,16,14
+2004,2013,461,Locust beans (carobs),13,2,1
+2004,2013,507,Pomelos and grapefruits,55,6,3
+2004,2013,270,Rape or colza seed,55,40,34
+2004,2013,97,Triticale,30,22,20
+2004,2013,572,Avocados,47,12,9
+2004,2013,217,"Cashew nuts, in shell",24,15,8
+2004,2013,125,"Cassava, fresh",58,35,28
+2004,2013,265,Castor oil seeds,19,6,3
+2004,2013,661,Cocoa beans,35,17,10
+2004,2013,656,"Coffee, green",48,32,24
+2004,2013,782,"Kenaf, and other textile bast fibres, raw or retted",12,2,1
+2004,2013,571,"Mangoes, guavas and mangosteens",66,25,16
+2004,2013,254,Oil palm fruit,29,22,9
+2004,2013,574,Pineapples,57,19,14
+2004,2013,789,"Sisal, raw",14,4,1
+2004,2013,122,Sweet potatoes,71,30,19
+2004,2013,446,Green corn (maize),35,14,8
+2004,2013,603,"Other tropical fruits, n.e.c.",25,11,4
+2004,2013,136,Taro,24,12,7
+2004,2013,137,Yams,29,7,6
+2004,2013,367,Asparagus,35,7,5
+2004,2013,101,Canary seed,9,3,2
+2004,2013,108,Cereals n.e.c.,36,13,6
+2004,2013,771,"Flax, raw or retted",0,0,0
+2004,2013,210,Lupins,23,9,6
+2004,2013,671,Maté leaves,3,3,1
+2004,2013,821,"Other fibre crops, raw, n.e.c.",13,3,0
+2004,2013,600,Papayas,51,7,5
+2004,2013,748,"Peppermint, spearmint",2,0,0
+2004,2013,280,Safflower seed,16,9,8
+2004,2013,423,String beans,14,3,3
+2004,2013,667,Tea leaves,34,16,4
+2004,2013,275,Tung nuts,6,1,1
+2004,2013,225,"Hazelnuts, in shell",24,7,7
+2004,2013,552,Blueberries,8,2,2
+2004,2013,195,"Cow peas, dry",20,11,8
+2004,2013,550,Currants,27,2,1
+2004,2013,720,"Ginger, raw",30,4,3
+2004,2013,336,Hempseed,2,0,0
+2004,2013,592,Kiwi fruit,20,2,1
+2004,2013,587,Persimmons,12,3,3
+2004,2013,547,Raspberries,36,2,1
+2004,2013,777,"True hemp, raw or retted",3,0,0
+2004,2013,89,Buckwheat,23,11,8
+2004,2013,549,Gooseberries,18,2,0
+2004,2013,103,Mixed grain,21,8,7
+2004,2013,339,"Other oil seeds, n.e.c.",27,15,6
+2004,2013,542,Other pome fruits,1,0,0
+2004,2013,296,Poppy seed,13,2,2
+2004,2013,554,Cranberries,5,1,1
+2004,2013,249,"Coconuts, in shell",51,27,9
+2004,2013,197,"Pigeon peas, dry",13,5,5
+2004,2013,489,Plantains and cooking bananas,27,13,9
+2004,2013,226,Areca nuts,8,4,2
+2004,2013,780,"Jute, raw or retted",12,4,4
+2004,2013,836,Natural rubber in primary forms,21,17,11
+2004,2013,161,Other sugar crops n.e.c.,2,2,1
+2004,2013,459,Chicory roots,11,0,0
+2004,2013,149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh",45,9,2
+2004,2013,135,Yautia,10,0,0
+2004,2013,203,"Bambara beans, dry",4,3,2
+2004,2013,94,Fonio,7,5,4
+2004,2013,263,Karite nuts (sheanuts),6,5,0
+2004,2013,224,Kola nuts,3,3,0
+2004,2013,687,"Pepper (Piper spp.), raw",28,7,5
+2004,2013,702,"Nutmeg, mace, cardamoms, raw",15,3,2
+2004,2013,92,Quinoa,3,2,2
+2004,2013,591,Cashewapple,3,3,0
+2004,2013,788,"Ramie, raw or retted",3,1,1
+2004,2013,299,Melonseed,7,3,0
+2004,2013,693,"Cinnamon and cinnamon-tree flowers, raw",5,4,2
+2004,2013,698,"Cloves (whole stems), raw",6,2,1
+2004,2013,305,Tallowtree seeds,0,0,0
+2004,2013,692,"Vanilla, raw",7,2,1
+2004,2013,800,"Agave fibres, raw, n.e.c.",5,2,0
+2004,2013,378,Cassava leaves,0,0,0
+2004,2013,809,"Abaca, manila hemp, raw",4,2,1
+2004,2013,754,"Pyrethrum, dried flowers",4,0,0
+2004,2013,310,Kapok fruit,1,1,0
+2004,2013,277,Jojoba seeds,0,0,0
+2015,2024,221,"Almonds, in shell",27,8,2
+2015,2024,711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw",20,8,2
+2015,2024,515,Apples,54,35,19
+2015,2024,526,Apricots,44,10,4
+2015,2024,44,Barley,61,50,32
+2015,2024,176,"Beans, dry",75,50,27
+2015,2024,568,Cantaloupes and other melons,56,14,7
+2015,2024,569,Figs,31,6,2
+2015,2024,560,Grapes,56,37,21
+2015,2024,333,Linseed,27,12,8
+2015,2024,56,Maize (corn),107,87,53
+2015,2024,79,Millet,52,34,15
+2015,2024,292,Mustard seed,11,7,5
+2015,2024,260,Olives,23,15,7
+2015,2024,403,"Onions and shallots, dry (excluding dehydrated)",85,35,16
+2015,2024,490,Oranges,82,31,19
+2015,2024,558,Other berries and fruits of the genus vaccinium n.e.c.,19,3,2
+2015,2024,512,"Other citrus fruit, n.e.c.",40,10,1
+2015,2024,619,"Other fruits, n.e.c.",77,32,4
+2015,2024,234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",45,8,0
+2015,2024,211,Other pulses n.e.c.,59,32,4
+2015,2024,723,"Other stimulant, spice and aromatic crops, n.e.c.",40,6,3
+2015,2024,541,Other stone fruits,13,2,0
+2015,2024,463,"Other vegetables, fresh n.e.c.",99,48,10
+2015,2024,534,Peaches and nectarines,51,17,7
+2015,2024,521,Pears,50,10,7
+2015,2024,187,"Peas, dry",55,21,12
+2015,2024,223,"Pistachios, in shell",12,6,2
+2015,2024,536,Plums and sloes,53,17,9
+2015,2024,116,Potatoes,97,65,39
+2015,2024,27,Rice,82,69,50
+2015,2024,328,"Seed cotton, unginned",56,37,15
+2015,2024,289,Sesame seed,46,29,11
+2015,2024,236,Soya beans,62,40,28
+2015,2024,157,Sugar beet,29,19,15
+2015,2024,156,Sugar cane,58,42,26
+2015,2024,267,Sunflower seed,43,26,16
+2015,2024,222,"Walnuts, in shell",30,11,5
+2015,2024,567,Watermelons,80,27,12
+2015,2024,15,Wheat,72,58,40
+2015,2024,181,"Broad beans and horse beans, dry",32,13,5
+2015,2024,420,"Broad beans and horse beans, green",33,6,3
+2015,2024,358,Cabbages,93,19,9
+2015,2024,426,Carrots and turnips,79,18,10
+2015,2024,393,Cauliflowers and broccoli,54,10,7
+2015,2024,531,Cherries,39,5,2
+2015,2024,220,"Chestnuts, in shell",12,5,2
+2015,2024,401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)",81,22,9
+2015,2024,397,Cucumbers and gherkins,85,17,9
+2015,2024,577,Dates,24,11,1
+2015,2024,399,Eggplants (aubergines),55,9,5
+2015,2024,406,Green garlic,58,14,7
+2015,2024,677,Hop cones,14,2,1
+2015,2024,407,Leeks and other alliaceous vegetables,24,1,1
+2015,2024,497,Lemons and limes,69,17,11
+2015,2024,372,Lettuce and chicory,57,8,3
+2015,2024,75,Oats,42,26,19
+2015,2024,430,Okra,34,6,4
+2015,2024,402,"Onions and shallots, green",31,8,2
+2015,2024,414,"Other beans, green",61,12,6
+2015,2024,417,"Peas, green",44,17,9
+2015,2024,394,"Pumpkins, squash and gourds",70,21,10
+2015,2024,523,Quinces,31,1,0
+2015,2024,71,Rye,32,12,7
+2015,2024,83,Sorghum,70,46,21
+2015,2024,530,Sour cherries,16,6,3
+2015,2024,373,Spinach,34,5,3
+2015,2024,544,Strawberries,41,6,3
+2015,2024,495,"Tangerines, mandarins, clementines",43,18,8
+2015,2024,388,Tomatoes,108,42,20
+2015,2024,826,Unmanufactured tobacco,78,20,11
+2015,2024,205,Vetches,19,5,0
+2015,2024,366,Artichokes,15,2,0
+2015,2024,486,Bananas,79,36,23
+2015,2024,191,"Chick peas, dry",33,14,9
+2015,2024,689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",39,15,3
+2015,2024,242,"Groundnuts, excluding shelled",74,44,24
+2015,2024,201,"Lentils, dry",37,16,9
+2015,2024,461,Locust beans (carobs),7,1,0
+2015,2024,507,Pomelos and grapefruits,49,6,4
+2015,2024,270,Rape or colza seed,33,23,18
+2015,2024,97,Triticale,13,10,7
+2015,2024,572,Avocados,46,16,10
+2015,2024,217,"Cashew nuts, in shell",24,16,8
+2015,2024,125,"Cassava, fresh",68,40,21
+2015,2024,265,Castor oil seeds,20,6,2
+2015,2024,661,Cocoa beans,35,19,12
+2015,2024,656,"Coffee, green",50,32,15
+2015,2024,782,"Kenaf, and other textile bast fibres, raw or retted",12,2,0
+2015,2024,571,"Mangoes, guavas and mangosteens",75,28,17
+2015,2024,254,Oil palm fruit,27,22,11
+2015,2024,574,Pineapples,62,18,11
+2015,2024,789,"Sisal, raw",13,3,1
+2015,2024,122,Sweet potatoes,79,34,18
+2015,2024,446,Green corn (maize),30,13,5
+2015,2024,603,"Other tropical fruits, n.e.c.",23,11,3
+2015,2024,136,Taro,26,13,3
+2015,2024,137,Yams,33,10,3
+2015,2024,367,Asparagus,23,3,2
+2015,2024,101,Canary seed,6,3,2
+2015,2024,108,Cereals n.e.c.,25,11,2
+2015,2024,771,"Flax, raw or retted",0,0,0
+2015,2024,210,Lupins,12,6,3
+2015,2024,671,Maté leaves,3,3,2
+2015,2024,821,"Other fibre crops, raw, n.e.c.",14,4,0
+2015,2024,600,Papayas,53,7,6
+2015,2024,748,"Peppermint, spearmint",0,0,0
+2015,2024,280,Safflower seed,14,9,7
+2015,2024,423,String beans,12,2,2
+2015,2024,667,Tea leaves,33,16,2
+2015,2024,275,Tung nuts,6,1,0
+2015,2024,225,"Hazelnuts, in shell",14,6,3
+2015,2024,552,Blueberries,5,2,2
+2015,2024,195,"Cow peas, dry",22,13,3
+2015,2024,550,Currants,10,1,0
+2015,2024,720,"Ginger, raw",31,7,4
+2015,2024,336,Hempseed,2,0,0
+2015,2024,592,Kiwi fruit,13,1,0
+2015,2024,587,Persimmons,12,4,1
+2015,2024,547,Raspberries,16,1,0
+2015,2024,777,"True hemp, raw or retted",2,0,0
+2015,2024,89,Buckwheat,15,9,4
+2015,2024,549,Gooseberries,7,1,0
+2015,2024,103,Mixed grain,4,1,1
+2015,2024,339,"Other oil seeds, n.e.c.",20,13,1
+2015,2024,542,Other pome fruits,1,0,0
+2015,2024,296,Poppy seed,3,1,1
+2015,2024,554,Cranberries,5,1,1
+2015,2024,249,"Coconuts, in shell",57,26,11
+2015,2024,197,"Pigeon peas, dry",16,6,3
+2015,2024,489,Plantains and cooking bananas,28,13,6
+2015,2024,226,Areca nuts,9,5,3
+2015,2024,780,"Jute, raw or retted",13,3,1
+2015,2024,836,Natural rubber in primary forms,21,18,7
+2015,2024,161,Other sugar crops n.e.c.,2,2,1
+2015,2024,459,Chicory roots,5,0,0
+2015,2024,149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh",41,11,1
+2015,2024,135,Yautia,9,0,0
+2015,2024,203,"Bambara beans, dry",4,4,2
+2015,2024,94,Fonio,7,5,2
+2015,2024,263,Karite nuts (sheanuts),6,5,1
+2015,2024,224,Kola nuts,4,4,0
+2015,2024,687,"Pepper (Piper spp.), raw",28,7,6
+2015,2024,702,"Nutmeg, mace, cardamoms, raw",17,4,3
+2015,2024,92,Quinoa,3,2,2
+2015,2024,591,Cashewapple,3,3,0
+2015,2024,788,"Ramie, raw or retted",2,1,0
+2015,2024,299,Melonseed,7,4,0
+2015,2024,693,"Cinnamon and cinnamon-tree flowers, raw",5,4,1
+2015,2024,698,"Cloves (whole stems), raw",6,2,1
+2015,2024,305,Tallowtree seeds,0,0,0
+2015,2024,692,"Vanilla, raw",8,2,0
+2015,2024,800,"Agave fibres, raw, n.e.c.",4,2,0
+2015,2024,378,Cassava leaves,0,0,0
+2015,2024,809,"Abaca, manila hemp, raw",4,2,0
+2015,2024,754,"Pyrethrum, dried flowers",4,0,0
+2015,2024,310,Kapok fruit,1,1,0
+2015,2024,277,Jojoba seeds,0,0,0
+1991,2024,221,"Almonds, in shell",16,8,2
+1991,2024,711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw",14,6,2
+1991,2024,515,Apples,37,22,12
+1991,2024,526,Apricots,27,5,2
+1991,2024,44,Barley,39,34,23
+1991,2024,176,"Beans, dry",51,41,23
+1991,2024,568,Cantaloupes and other melons,43,13,5
+1991,2024,569,Figs,22,6,2
+1991,2024,560,Grapes,36,23,10
+1991,2024,333,Linseed,19,10,6
+1991,2024,56,Maize (corn),75,64,37
+1991,2024,79,Millet,35,25,8
+1991,2024,292,Mustard seed,6,4,3
+1991,2024,260,Olives,17,14,6
+1991,2024,403,"Onions and shallots, dry (excluding dehydrated)",56,27,14
+1991,2024,490,Oranges,59,31,14
+1991,2024,558,Other berries and fruits of the genus vaccinium n.e.c.,13,1,0
+1991,2024,512,"Other citrus fruit, n.e.c.",30,8,1
+1991,2024,619,"Other fruits, n.e.c.",60,26,2
+1991,2024,234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",29,6,0
+1991,2024,211,Other pulses n.e.c.,42,22,2
+1991,2024,723,"Other stimulant, spice and aromatic crops, n.e.c.",28,5,3
+1991,2024,541,Other stone fruits,11,2,0
+1991,2024,463,"Other vegetables, fresh n.e.c.",71,36,3
+1991,2024,534,Peaches and nectarines,32,17,6
+1991,2024,521,Pears,34,10,6
+1991,2024,187,"Peas, dry",35,15,7
+1991,2024,223,"Pistachios, in shell",10,5,2
+1991,2024,536,Plums and sloes,33,10,4
+1991,2024,116,Potatoes,65,42,24
+1991,2024,27,Rice,60,52,36
+1991,2024,328,"Seed cotton, unginned",45,32,8
+1991,2024,289,Sesame seed,37,23,5
+1991,2024,236,Soya beans,44,28,17
+1991,2024,157,Sugar beet,13,11,9
+1991,2024,156,Sugar cane,51,39,19
+1991,2024,267,Sunflower seed,25,17,8
+1991,2024,222,"Walnuts, in shell",17,7,2
+1991,2024,567,Watermelons,50,21,5
+1991,2024,15,Wheat,48,38,27
+1991,2024,181,"Broad beans and horse beans, dry",21,13,5
+1991,2024,420,"Broad beans and horse beans, green",19,5,4
+1991,2024,358,Cabbages,57,13,4
+1991,2024,426,Carrots and turnips,48,13,7
+1991,2024,393,Cauliflowers and broccoli,38,9,5
+1991,2024,531,Cherries,23,4,2
+1991,2024,220,"Chestnuts, in shell",8,5,2
+1991,2024,401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)",57,14,3
+1991,2024,397,Cucumbers and gherkins,52,11,4
+1991,2024,577,Dates,19,8,1
+1991,2024,399,Eggplants (aubergines),36,10,4
+1991,2024,406,Green garlic,35,9,3
+1991,2024,677,Hop cones,9,1,1
+1991,2024,407,Leeks and other alliaceous vegetables,15,1,1
+1991,2024,497,Lemons and limes,50,14,6
+1991,2024,372,Lettuce and chicory,42,7,3
+1991,2024,75,Oats,25,16,11
+1991,2024,430,Okra,22,5,1
+1991,2024,402,"Onions and shallots, green",21,6,1
+1991,2024,414,"Other beans, green",40,10,3
+1991,2024,417,"Peas, green",31,14,6
+1991,2024,394,"Pumpkins, squash and gourds",48,18,3
+1991,2024,523,Quinces,16,1,0
+1991,2024,71,Rye,17,9,5
+1991,2024,83,Sorghum,50,38,16
+1991,2024,530,Sour cherries,5,3,2
+1991,2024,373,Spinach,27,5,2
+1991,2024,544,Strawberries,28,2,2
+1991,2024,495,"Tangerines, mandarins, clementines",35,16,7
+1991,2024,388,Tomatoes,72,28,11
+1991,2024,826,Unmanufactured tobacco,61,24,13
+1991,2024,205,Vetches,9,3,0
+1991,2024,366,Artichokes,13,0,0
+1991,2024,486,Bananas,61,32,16
+1991,2024,191,"Chick peas, dry",20,13,8
+1991,2024,689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",32,14,2
+1991,2024,242,"Groundnuts, excluding shelled",61,40,19
+1991,2024,201,"Lentils, dry",27,12,9
+1991,2024,461,Locust beans (carobs),5,1,0
+1991,2024,507,Pomelos and grapefruits,44,6,3
+1991,2024,270,Rape or colza seed,20,14,11
+1991,2024,97,Triticale,7,4,3
+1991,2024,572,Avocados,34,11,7
+1991,2024,217,"Cashew nuts, in shell",23,16,4
+1991,2024,125,"Cassava, fresh",52,32,14
+1991,2024,265,Castor oil seeds,18,6,2
+1991,2024,661,Cocoa beans,31,18,7
+1991,2024,656,"Coffee, green",41,31,11
+1991,2024,782,"Kenaf, and other textile bast fibres, raw or retted",12,4,0
+1991,2024,571,"Mangoes, guavas and mangosteens",52,23,9
+1991,2024,254,Oil palm fruit,26,20,3
+1991,2024,574,Pineapples,49,15,7
+1991,2024,789,"Sisal, raw",11,4,1
+1991,2024,122,Sweet potatoes,62,27,13
+1991,2024,446,Green corn (maize),22,13,4
+1991,2024,603,"Other tropical fruits, n.e.c.",22,11,1
+1991,2024,136,Taro,20,12,2
+1991,2024,137,Yams,24,9,2
+1991,2024,367,Asparagus,20,4,2
+1991,2024,101,Canary seed,6,3,2
+1991,2024,108,Cereals n.e.c.,11,4,0
+1991,2024,771,"Flax, raw or retted",0,0,0
+1991,2024,210,Lupins,8,4,1
+1991,2024,671,Maté leaves,3,3,1
+1991,2024,821,"Other fibre crops, raw, n.e.c.",12,2,0
+1991,2024,600,Papayas,41,8,6
+1991,2024,748,"Peppermint, spearmint",0,0,0
+1991,2024,280,Safflower seed,7,6,5
+1991,2024,423,String beans,10,2,2
+1991,2024,667,Tea leaves,28,15,1
+1991,2024,275,Tung nuts,5,1,0
+1991,2024,225,"Hazelnuts, in shell",5,3,2
+1991,2024,552,Blueberries,3,2,2
+1991,2024,195,"Cow peas, dry",13,9,2
+1991,2024,550,Currants,5,0,0
+1991,2024,720,"Ginger, raw",21,4,0
+1991,2024,336,Hempseed,0,0,0
+1991,2024,592,Kiwi fruit,10,1,0
+1991,2024,587,Persimmons,9,3,1
+1991,2024,547,Raspberries,8,0,0
+1991,2024,777,"True hemp, raw or retted",0,0,0
+1991,2024,89,Buckwheat,7,4,0
+1991,2024,549,Gooseberries,3,0,0
+1991,2024,103,Mixed grain,3,1,1
+1991,2024,339,"Other oil seeds, n.e.c.",13,8,1
+1991,2024,542,Other pome fruits,0,0,0
+1991,2024,296,Poppy seed,1,1,1
+1991,2024,554,Cranberries,3,1,1
+1991,2024,249,"Coconuts, in shell",44,23,6
+1991,2024,197,"Pigeon peas, dry",10,4,2
+1991,2024,489,Plantains and cooking bananas,23,12,5
+1991,2024,226,Areca nuts,7,4,2
+1991,2024,780,"Jute, raw or retted",12,5,2
+1991,2024,836,Natural rubber in primary forms,21,16,4
+1991,2024,161,Other sugar crops n.e.c.,2,2,1
+1991,2024,459,Chicory roots,1,0,0
+1991,2024,149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh",34,7,1
+1991,2024,135,Yautia,6,0,0
+1991,2024,203,"Bambara beans, dry",2,2,0
+1991,2024,94,Fonio,6,5,2
+1991,2024,263,Karite nuts (sheanuts),6,5,0
+1991,2024,224,Kola nuts,3,3,0
+1991,2024,687,"Pepper (Piper spp.), raw",21,7,5
+1991,2024,702,"Nutmeg, mace, cardamoms, raw",12,4,2
+1991,2024,92,Quinoa,3,2,2
+1991,2024,591,Cashewapple,3,3,0
+1991,2024,788,"Ramie, raw or retted",2,1,0
+1991,2024,299,Melonseed,4,3,0
+1991,2024,693,"Cinnamon and cinnamon-tree flowers, raw",5,4,1
+1991,2024,698,"Cloves (whole stems), raw",6,2,1
+1991,2024,305,Tallowtree seeds,0,0,0
+1991,2024,692,"Vanilla, raw",5,2,0
+1991,2024,800,"Agave fibres, raw, n.e.c.",4,2,0
+1991,2024,378,Cassava leaves,0,0,0
+1991,2024,809,"Abaca, manila hemp, raw",4,2,0
+1991,2024,754,"Pyrethrum, dried flowers",4,0,0
+1991,2024,310,Kapok fruit,1,1,0
+1991,2024,277,Jojoba seeds,0,0,0

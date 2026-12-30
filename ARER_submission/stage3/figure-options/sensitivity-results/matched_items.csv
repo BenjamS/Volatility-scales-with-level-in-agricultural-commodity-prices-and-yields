@@ -1,0 +1,429 @@
+"measure","id","item","group","mu","sd"
+"export",809,"Abaca, manila hemp, raw","Industrial, feed & other",0.883033231718798,0.382789180321623
+"export",221,"Almonds, in shell","Pulses, nuts & oils",3.14842350889826,0.374994672826686
+"export",711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw","Sugar, spices & beverages",1.57271916069601,0.179318868113479
+"export",515,"Apples","Fruit & vegetables",0.731541640461051,0.0728070318114096
+"export",526,"Apricots","Fruit & vegetables",1.29465310368394,0.200552252290602
+"export",226,"Areca nuts","Pulses, nuts & oils",1.05820107287049,0.315687747541918
+"export",366,"Artichokes","Fruit & vegetables",1.37989560923279,0.180953108169129
+"export",367,"Asparagus","Fruit & vegetables",3.13329429464575,0.366809806031295
+"export",572,"Avocados","Fruit & vegetables",1.73259855983622,0.253610444766468
+"export",486,"Bananas","Fruit & vegetables",0.426787442890092,0.0250137257184312
+"export",44,"Barley","Cereals & roots",0.190237394728242,0.0328595210938812
+"export",176,"Beans, dry","Pulses, nuts & oils",0.72408828431573,0.0799901539895459
+"export",552,"Blueberries","Fruit & vegetables",3.93511707747497,0.529550180326826
+"export",181,"Broad beans and horse beans, dry","Pulses, nuts & oils",0.36563065877001,0.061712425578803
+"export",89,"Buckwheat","Cereals & roots",0.425428661161408,0.100067188804914
+"export",358,"Cabbages","Fruit & vegetables",0.585674498262971,0.0460113339090419
+"export",101,"Canary seed","Cereals & roots",0.521055264331551,0.0931200191469038
+"export",568,"Cantaloupes and other melons","Fruit & vegetables",0.634992376441699,0.0531786513581351
+"export",426,"Carrots and turnips","Fruit & vegetables",0.443701146048037,0.0442836601056551
+"export",217,"Cashew nuts, in shell","Pulses, nuts & oils",1.00254190033934,0.225712462589499
+"export",393,"Cauliflowers and broccoli","Fruit & vegetables",0.909596115682582,0.0871157186524909
+"export",531,"Cherries","Fruit & vegetables",3.6116402176681,0.390161852814336
+"export",220,"Chestnuts, in shell","Pulses, nuts & oils",2.70196038806051,0.23734183460969
+"export",191,"Chick peas, dry","Pulses, nuts & oils",0.636055815309592,0.117481663251367
+"export",689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw","Sugar, spices & beverages",1.91378220234815,0.203513327179085
+"export",401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)","Fruit & vegetables",1.49450514045989,0.14764466739425
+"export",693,"Cinnamon and cinnamon-tree flowers, raw","Sugar, spices & beverages",2.36756583118035,0.235983822327754
+"export",698,"Cloves (whole stems), raw","Sugar, spices & beverages",4.12607232993393,0.99417475659149
+"export",661,"Cocoa beans","Sugar, spices & beverages",2.09713045867471,0.507347655281394
+"export",249,"Coconuts, in shell","Pulses, nuts & oils",0.359265287486293,0.0487592616136824
+"export",656,"Coffee, green","Sugar, spices & beverages",2.4548425754992,0.487778040680039
+"export",397,"Cucumbers and gherkins","Fruit & vegetables",0.850423830247328,0.0675538734609018
+"export",550,"Currants","Fruit & vegetables",2.376101670756,0.48807178491138
+"export",577,"Dates","Fruit & vegetables",0.970257304171306,0.178066044542836
+"export",149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh","Cereals & roots",0.863582711662488,0.179560779629252
+"export",399,"Eggplants (aubergines)","Fruit & vegetables",0.935057061551935,0.105322977199137
+"export",569,"Figs","Fruit & vegetables",2.3935948940835,0.348444848228873
+"export",720,"Ginger, raw","Sugar, spices & beverages",0.962762972302764,0.300535500948227
+"export",549,"Gooseberries","Fruit & vegetables",1.78156583143281,1.82315040752246
+"export",560,"Grapes","Fruit & vegetables",1.45457850412482,0.102361553002041
+"export",406,"Green garlic","Fruit & vegetables",0.999790889375529,0.318384819718641
+"export",225,"Hazelnuts, in shell","Pulses, nuts & oils",2.62378630927997,0.265871626749053
+"export",677,"Hop cones","Sugar, spices & beverages",8.78488758112321,1.41167697447622
+"export",780,"Jute, raw or retted","Industrial, feed & other",0.473622845302523,0.0942055751479674
+"export",263,"Karite nuts (sheanuts)","Pulses, nuts & oils",0.389430025636056,0.372979845337566
+"export",224,"Kola nuts","Pulses, nuts & oils",0.359245353116733,0.182369174888925
+"export",497,"Lemons and limes","Fruit & vegetables",0.763675782262915,0.0879302712522257
+"export",201,"Lentils, dry","Pulses, nuts & oils",0.608881997910762,0.112922389890126
+"export",372,"Lettuce and chicory","Fruit & vegetables",1.09478210218374,0.095762299386105
+"export",333,"Linseed","Pulses, nuts & oils",0.440292793571642,0.0838053816772033
+"export",56,"Maize (corn)","Cereals & roots",0.189534588060938,0.0276366958560678
+"export",571,"Mangoes, guavas and mangosteens","Fruit & vegetables",1.00092339886334,0.0716416557019442
+"export",671,"Maté leaves","Sugar, spices & beverages",1.60410996851416,0.215244757524237
+"export",79,"Millet","Cereals & roots",0.306839315409533,0.0491783686533538
+"export",103,"Mixed grain","Cereals & roots",0.600724248172174,0.183098395254476
+"export",292,"Mustard seed","Pulses, nuts & oils",0.670459810291519,0.147833029344938
+"export",836,"Natural rubber in primary forms","Industrial, feed & other",1.44797213952453,0.374546131693313
+"export",702,"Nutmeg, mace, cardamoms, raw","Sugar, spices & beverages",6.33973505509799,1.57048958154811
+"export",75,"Oats","Cereals & roots",0.202708035627644,0.0224494862658948
+"export",260,"Olives","Pulses, nuts & oils",1.50416198193759,0.37388635279135
+"export",403,"Onions and shallots, dry (excluding dehydrated)","Fruit & vegetables",0.364332119991021,0.0436643658686233
+"export",402,"Onions and shallots, green","Fruit & vegetables",0.496067442908338,0.094504102569553
+"export",490,"Oranges","Fruit & vegetables",0.602068975434989,0.0591208443803944
+"export",414,"Other beans, green","Fruit & vegetables",1.28882005080717,0.125813987863203
+"export",821,"Other fibre crops, raw, n.e.c.","Industrial, feed & other",0.487809774730436,0.0814496874761697
+"export",619,"Other fruits, n.e.c.","Fruit & vegetables",0.888017814863638,0.0960986507311637
+"export",234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.","Pulses, nuts & oils",4.55004529567271,0.603736987220596
+"export",339,"Other oil seeds, n.e.c.","Pulses, nuts & oils",1.08762897852454,0.234646858715643
+"export",723,"Other stimulant, spice and aromatic crops, n.e.c.","Sugar, spices & beverages",2.82839047903449,0.279398635569818
+"export",603,"Other tropical fruits, n.e.c.","Fruit & vegetables",1.21657995933711,0.278962329741133
+"export",463,"Other vegetables, fresh n.e.c.","Fruit & vegetables",0.891724199943932,0.0667987112294614
+"export",534,"Peaches and nectarines","Fruit & vegetables",1.13516470137793,0.171701574293454
+"export",521,"Pears","Fruit & vegetables",0.856027888116875,0.0652254496745297
+"export",187,"Peas, dry","Pulses, nuts & oils",0.315098275023692,0.0441468849889438
+"export",417,"Peas, green","Fruit & vegetables",1.07032365564026,0.119959156975671
+"export",687,"Pepper (Piper spp.), raw","Sugar, spices & beverages",3.90718747956131,1.03987696965583
+"export",587,"Persimmons","Fruit & vegetables",1.62549191874526,0.660803597088699
+"export",574,"Pineapples","Fruit & vegetables",0.519328573339612,0.0344765244192314
+"export",223,"Pistachios, in shell","Pulses, nuts & oils",5.74636261784503,0.468909106583579
+"export",489,"Plantains and cooking bananas","Fruit & vegetables",0.43654542529389,0.0882695296856989
+"export",536,"Plums and sloes","Fruit & vegetables",1.09882135330573,0.0922353337848794
+"export",507,"Pomelos and grapefruits","Fruit & vegetables",0.678487108451251,0.0453194580184683
+"export",296,"Poppy seed","Pulses, nuts & oils",1.79165903566899,0.488500126086869
+"export",116,"Potatoes","Cereals & roots",0.291603608788041,0.0429783132884647
+"export",394,"Pumpkins, squash and gourds","Fruit & vegetables",0.879899583427412,0.120892513899546
+"export",754,"Pyrethrum, dried flowers","Industrial, feed & other",7.07866877006946,4.07415377548627
+"export",523,"Quinces","Fruit & vegetables",0.835478684865887,0.102501563335238
+"export",270,"Rape or colza seed","Pulses, nuts & oils",0.411270064007849,0.0645463624752547
+"export",27,"Rice","Cereals & roots",0.318197887211258,0.0376233605928456
+"export",71,"Rye","Cereals & roots",0.181756313043201,0.0390829335247039
+"export",289,"Sesame seed","Pulses, nuts & oils",1.15185406486657,0.189079227188808
+"export",83,"Sorghum","Cereals & roots",0.185215251200367,0.0259596361440507
+"export",530,"Sour cherries","Fruit & vegetables",1.219878244287,0.268956359521811
+"export",236,"Soya beans","Pulses, nuts & oils",0.357140642007202,0.048207044955733
+"export",373,"Spinach","Fruit & vegetables",1.25247946511171,0.116756547870024
+"export",544,"Strawberries","Fruit & vegetables",2.51692903819232,0.20886968725751
+"export",157,"Sugar beet","Sugar, spices & beverages",0.0605344382718889,0.0129811832284803
+"export",267,"Sunflower seed","Pulses, nuts & oils",0.548697612803462,0.08915910712166
+"export",122,"Sweet potatoes","Cereals & roots",0.622346040410279,0.0639115737980997
+"export",495,"Tangerines, mandarins, clementines","Fruit & vegetables",0.845542245586112,0.0664089812384306
+"export",667,"Tea leaves","Sugar, spices & beverages",2.92976690476285,0.189333589514884
+"export",388,"Tomatoes","Fruit & vegetables",1.0570660378796,0.0800687210187064
+"export",826,"Unmanufactured tobacco","Industrial, feed & other",3.97246334208811,0.303201654524564
+"export",692,"Vanilla, raw","Sugar, spices & beverages",65.3953696398708,25.2977836042635
+"export",222,"Walnuts, in shell","Pulses, nuts & oils",2.67330408184427,0.246052953652279
+"export",567,"Watermelons","Fruit & vegetables",0.384847141353655,0.0419206929228213
+"export",15,"Wheat","Cereals & roots",0.213366446115988,0.0358603628417709
+"production_kg",809,"Abaca, manila hemp, raw","Industrial, feed & other",0.922062628750306,0.116065400985862
+"production_kg",221,"Almonds, in shell","Pulses, nuts & oils",2.84497958574394,0.501516118708042
+"production_kg",711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw","Sugar, spices & beverages",1.08615493113665,0.165779122603727
+"production_kg",515,"Apples","Fruit & vegetables",0.584478049936027,0.127147420301828
+"production_kg",526,"Apricots","Fruit & vegetables",0.670743907515637,0.0792076773935594
+"production_kg",226,"Areca nuts","Pulses, nuts & oils",1.33429485919276,0.185548324000108
+"production_kg",366,"Artichokes","Fruit & vegetables",0.809054692605852,0.0972229109667794
+"production_kg",367,"Asparagus","Fruit & vegetables",1.5397585331796,0.217000300277986
+"production_kg",572,"Avocados","Fruit & vegetables",0.783766310567528,0.0796162935359778
+"production_kg",486,"Bananas","Fruit & vegetables",0.271083705440054,0.018925316368694
+"production_kg",44,"Barley","Cereals & roots",0.170032250980166,0.0265113271929602
+"production_kg",176,"Beans, dry","Pulses, nuts & oils",0.523649997573488,0.050724467115254
+"production_kg",552,"Blueberries","Fruit & vegetables",1.91509961308836,0.302276586875592
+"production_kg",181,"Broad beans and horse beans, dry","Pulses, nuts & oils",0.385916718990305,0.0373204158279774
+"production_kg",89,"Buckwheat","Cereals & roots",0.288330910830849,0.0700863668635503
+"production_kg",358,"Cabbages","Fruit & vegetables",0.236010893902549,0.0402839721608051
+"production_kg",101,"Canary seed","Cereals & roots",0.35830997867452,0.0762462436191011
+"production_kg",568,"Cantaloupes and other melons","Fruit & vegetables",0.380577708489397,0.0514995631434959
+"production_kg",426,"Carrots and turnips","Fruit & vegetables",0.304680731275209,0.0314418454611469
+"production_kg",217,"Cashew nuts, in shell","Pulses, nuts & oils",0.667443868383775,0.0530128251406232
+"production_kg",393,"Cauliflowers and broccoli","Fruit & vegetables",0.434508524212694,0.0341384886052854
+"production_kg",531,"Cherries","Fruit & vegetables",1.61104861981669,0.186944643285083
+"production_kg",220,"Chestnuts, in shell","Pulses, nuts & oils",2.54915950776638,0.400682753070609
+"production_kg",191,"Chick peas, dry","Pulses, nuts & oils",0.542627972579295,0.0420617955315561
+"production_kg",689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw","Sugar, spices & beverages",1.29328375785119,0.0951487577957361
+"production_kg",401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)","Fruit & vegetables",0.757871696553065,0.0832682133468492
+"production_kg",693,"Cinnamon and cinnamon-tree flowers, raw","Sugar, spices & beverages",2.36053112759779,0.22183959519264
+"production_kg",698,"Cloves (whole stems), raw","Sugar, spices & beverages",1.35330314451469,0.721227561223502
+"production_kg",661,"Cocoa beans","Sugar, spices & beverages",1.25657799298075,0.269772206572636
+"production_kg",249,"Coconuts, in shell","Pulses, nuts & oils",0.1425158441703,0.0152442851785507
+"production_kg",656,"Coffee, green","Sugar, spices & beverages",1.38939974392284,0.229367509693199
+"production_kg",397,"Cucumbers and gherkins","Fruit & vegetables",0.402290482689103,0.0521810663544533
+"production_kg",550,"Currants","Fruit & vegetables",1.23591934473772,0.202350348259976
+"production_kg",577,"Dates","Fruit & vegetables",1.07030912166696,0.0825196410319285
+"production_kg",149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh","Cereals & roots",0.494430179359768,0.512993352786547
+"production_kg",399,"Eggplants (aubergines)","Fruit & vegetables",0.324419512561708,0.0530554759679802
+"production_kg",569,"Figs","Fruit & vegetables",0.724696936558944,0.0999690047265998
+"production_kg",720,"Ginger, raw","Sugar, spices & beverages",0.856474361072054,0.150617923063419
+"production_kg",549,"Gooseberries","Fruit & vegetables",1.8964358689055,0.387588937185536
+"production_kg",560,"Grapes","Fruit & vegetables",0.816848563458007,0.0858030341253213
+"production_kg",406,"Green garlic","Fruit & vegetables",0.783454252515866,0.235479206325952
+"production_kg",225,"Hazelnuts, in shell","Pulses, nuts & oils",2.32600964373771,0.5545014576463
+"production_kg",677,"Hop cones","Sugar, spices & beverages",4.92084274234888,0.758097751675005
+"production_kg",780,"Jute, raw or retted","Industrial, feed & other",0.287636130672436,0.0289208013964195
+"production_kg",263,"Karite nuts (sheanuts)","Pulses, nuts & oils",0.448466734426902,0.155825365536881
+"production_kg",224,"Kola nuts","Pulses, nuts & oils",0.678411088534408,0.156365062656714
+"production_kg",497,"Lemons and limes","Fruit & vegetables",0.489525564553646,0.0657352277157967
+"production_kg",201,"Lentils, dry","Pulses, nuts & oils",0.517192110320096,0.0611301648593917
+"production_kg",372,"Lettuce and chicory","Fruit & vegetables",0.615177646520705,0.0721712231819053
+"production_kg",333,"Linseed","Pulses, nuts & oils",0.358391070012262,0.0468808239776638
+"production_kg",56,"Maize (corn)","Cereals & roots",0.206356855062743,0.0622297131409091
+"production_kg",571,"Mangoes, guavas and mangosteens","Fruit & vegetables",0.619026668070028,0.0487754133757523
+"production_kg",671,"Maté leaves","Sugar, spices & beverages",0.290259595813146,0.0516322233033944
+"production_kg",79,"Millet","Cereals & roots",0.245807575580399,0.0349283360957512
+"production_kg",103,"Mixed grain","Cereals & roots",0.177527567901756,0.0381337638239042
+"production_kg",292,"Mustard seed","Pulses, nuts & oils",0.455751145056555,0.0780813811070316
+"production_kg",836,"Natural rubber in primary forms","Industrial, feed & other",1.06405613584763,0.219739558733225
+"production_kg",702,"Nutmeg, mace, cardamoms, raw","Sugar, spices & beverages",1.92823427958305,0.265982063349582
+"production_kg",75,"Oats","Cereals & roots",0.152933202764552,0.0280080944746902
+"production_kg",260,"Olives","Pulses, nuts & oils",1.05319367928786,0.116432975552134
+"production_kg",403,"Onions and shallots, dry (excluding dehydrated)","Fruit & vegetables",0.317958104891282,0.0308812678631094
+"production_kg",402,"Onions and shallots, green","Fruit & vegetables",0.48364984911857,0.135984234361232
+"production_kg",490,"Oranges","Fruit & vegetables",0.294750746371898,0.0450361212378662
+"production_kg",414,"Other beans, green","Fruit & vegetables",0.603477034917925,0.152284956978485
+"production_kg",821,"Other fibre crops, raw, n.e.c.","Industrial, feed & other",0.185857742355709,0.0451780949616004
+"production_kg",619,"Other fruits, n.e.c.","Fruit & vegetables",0.267287752536584,0.018243603262922
+"production_kg",234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.","Pulses, nuts & oils",1.93375312123783,0.253055635124913
+"production_kg",339,"Other oil seeds, n.e.c.","Pulses, nuts & oils",0.298629699747116,0.0263077182308972
+"production_kg",723,"Other stimulant, spice and aromatic crops, n.e.c.","Sugar, spices & beverages",1.05081102114225,0.119679541597971
+"production_kg",603,"Other tropical fruits, n.e.c.","Fruit & vegetables",0.39442937982553,0.0320476971330601
+"production_kg",463,"Other vegetables, fresh n.e.c.","Fruit & vegetables",0.238673178279331,0.0120316416138818
+"production_kg",534,"Peaches and nectarines","Fruit & vegetables",0.681025047517438,0.0914515500641432
+"production_kg",521,"Pears","Fruit & vegetables",0.636820664084757,0.128629717132721
+"production_kg",187,"Peas, dry","Pulses, nuts & oils",0.273156540280573,0.0297921963805915
+"production_kg",417,"Peas, green","Fruit & vegetables",0.509994117738035,0.084055872022334
+"production_kg",687,"Pepper (Piper spp.), raw","Sugar, spices & beverages",3.23709828344543,0.598713843878116
+"production_kg",587,"Persimmons","Fruit & vegetables",0.636977825259004,0.077832337470053
+"production_kg",574,"Pineapples","Fruit & vegetables",0.329169697046403,0.0346579779314125
+"production_kg",223,"Pistachios, in shell","Pulses, nuts & oils",5.05106137961156,0.817066474744852
+"production_kg",489,"Plantains and cooking bananas","Fruit & vegetables",0.144843994934785,0.01986002559058
+"production_kg",536,"Plums and sloes","Fruit & vegetables",0.683830621598428,0.316697441635698
+"production_kg",507,"Pomelos and grapefruits","Fruit & vegetables",0.352812756924534,0.0485388317525725
+"production_kg",296,"Poppy seed","Pulses, nuts & oils",1.63291341416579,0.452681754490984
+"production_kg",116,"Potatoes","Cereals & roots",0.218225104575305,0.0308961718242455
+"production_kg",394,"Pumpkins, squash and gourds","Fruit & vegetables",0.278127575055788,0.0335138453077046
+"production_kg",754,"Pyrethrum, dried flowers","Industrial, feed & other",0.583199744498641,0.221919449478917
+"production_kg",523,"Quinces","Fruit & vegetables",0.424844021665619,0.0432399379399153
+"production_kg",270,"Rape or colza seed","Pulses, nuts & oils",0.416520546165947,0.0631191725313626
+"production_kg",27,"Rice","Cereals & roots",0.341777900971281,0.0304118076900465
+"production_kg",71,"Rye","Cereals & roots",0.176337484233232,0.0417234124071773
+"production_kg",289,"Sesame seed","Pulses, nuts & oils",0.645758392821192,0.087375186331058
+"production_kg",83,"Sorghum","Cereals & roots",0.200488497985741,0.0304975193956977
+"production_kg",530,"Sour cherries","Fruit & vegetables",0.65468372915488,0.0990927964674342
+"production_kg",236,"Soya beans","Pulses, nuts & oils",0.390930529331852,0.221637078147708
+"production_kg",373,"Spinach","Fruit & vegetables",0.479605225810647,0.136371723576218
+"production_kg",544,"Strawberries","Fruit & vegetables",2.05776084523147,0.258037232779107
+"production_kg",157,"Sugar beet","Sugar, spices & beverages",0.0494108124600741,0.00528654935203725
+"production_kg",267,"Sunflower seed","Pulses, nuts & oils",0.339100236430151,0.0524467604061286
+"production_kg",122,"Sweet potatoes","Cereals & roots",0.251326589084959,0.0863880879602482
+"production_kg",495,"Tangerines, mandarins, clementines","Fruit & vegetables",0.416688200947103,0.0469841272060748
+"production_kg",667,"Tea leaves","Sugar, spices & beverages",2.00573220157292,0.162278999364896
+"production_kg",388,"Tomatoes","Fruit & vegetables",0.459674185608143,0.050284182946428
+"production_kg",826,"Unmanufactured tobacco","Industrial, feed & other",2.06899824852735,0.152043032949716
+"production_kg",692,"Vanilla, raw","Sugar, spices & beverages",2.98582638396073,1.33230801627107
+"production_kg",222,"Walnuts, in shell","Pulses, nuts & oils",2.5322104197042,0.33172975699202
+"production_kg",567,"Watermelons","Fruit & vegetables",0.266348742063912,0.0541483833818917
+"production_kg",15,"Wheat","Cereals & roots",0.207565498925804,0.0178569836222857
+"production_ha",809,"Abaca, manila hemp, raw","Industrial, feed & other",612.536438469738,80.4405913921225
+"production_ha",221,"Almonds, in shell","Pulses, nuts & oils",3935.2249271769,714.035978627936
+"production_ha",711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw","Sugar, spices & beverages",859.414504661497,117.125452464793
+"production_ha",515,"Apples","Fruit & vegetables",8708.77430890721,2063.23344440769
+"production_ha",526,"Apricots","Fruit & vegetables",4450.37252289084,697.782565417919
+"production_ha",226,"Areca nuts","Pulses, nuts & oils",2241.03115617547,363.247623010259
+"production_ha",366,"Artichokes","Fruit & vegetables",9281.16494310227,1096.04891947017
+"production_ha",367,"Asparagus","Fruit & vegetables",7399.92054419902,953.918620699517
+"production_ha",572,"Avocados","Fruit & vegetables",6981.68514060382,694.428995354451
+"production_ha",486,"Bananas","Fruit & vegetables",5060.86084579929,386.282647165749
+"production_ha",44,"Barley","Cereals & roots",461.792753563664,76.883664881475
+"production_ha",176,"Beans, dry","Pulses, nuts & oils",411.56197205936,47.7017478855089
+"production_ha",552,"Blueberries","Fruit & vegetables",9269.83456797893,1225.80219284362
+"production_ha",181,"Broad beans and horse beans, dry","Pulses, nuts & oils",694.683844219166,88.1789550996706
+"production_ha",89,"Buckwheat","Cereals & roots",277.016728523406,79.6699113949489
+"production_ha",358,"Cabbages","Fruit & vegetables",6642.10613910057,1156.0987631108
+"production_ha",101,"Canary seed","Cereals & roots",340.982661249592,87.9946688244571
+"production_ha",568,"Cantaloupes and other melons","Fruit & vegetables",8516.55647809502,1262.7763210189
+"production_ha",426,"Carrots and turnips","Fruit & vegetables",8653.36606564647,896.410925884076
+"production_ha",217,"Cashew nuts, in shell","Pulses, nuts & oils",374.29094670292,44.206860091617
+"production_ha",393,"Cauliflowers and broccoli","Fruit & vegetables",7987.28610914103,609.456667122668
+"production_ha",531,"Cherries","Fruit & vegetables",8920.58925648775,1064.66379808155
+"production_ha",220,"Chestnuts, in shell","Pulses, nuts & oils",9238.10172045382,1534.5513307064
+"production_ha",191,"Chick peas, dry","Pulses, nuts & oils",495.304915159099,46.8127646736355
+"production_ha",689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw","Sugar, spices & beverages",2555.02269467266,295.976474255147
+"production_ha",401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)","Fruit & vegetables",10946.8242131253,1403.53854972318
+"production_ha",693,"Cinnamon and cinnamon-tree flowers, raw","Sugar, spices & beverages",1819.8716061037,176.68269563762
+"production_ha",698,"Cloves (whole stems), raw","Sugar, spices & beverages",304.032126461622,152.45501304237
+"production_ha",661,"Cocoa beans","Sugar, spices & beverages",581.922673966772,129.874333749285
+"production_ha",249,"Coconuts, in shell","Pulses, nuts & oils",748.89315325397,68.6872148768034
+"production_ha",656,"Coffee, green","Sugar, spices & beverages",1090.57135822489,188.86409185982
+"production_ha",397,"Cucumbers and gherkins","Fruit & vegetables",12047.1110177631,1880.81487434153
+"production_ha",550,"Currants","Fruit & vegetables",6672.22557237251,1008.66735795345
+"production_ha",577,"Dates","Fruit & vegetables",6988.20535361333,714.52100969164
+"production_ha",149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh","Cereals & roots",3903.45382384328,3541.13649002501
+"production_ha",399,"Eggplants (aubergines)","Fruit & vegetables",7690.20560648664,1424.52731806061
+"production_ha",569,"Figs","Fruit & vegetables",2675.84495032524,369.157767395995
+"production_ha",720,"Ginger, raw","Sugar, spices & beverages",5497.10802613879,1430.43267004714
+"production_ha",549,"Gooseberries","Fruit & vegetables",10431.3319801089,2296.06302566911
+"production_ha",560,"Grapes","Fruit & vegetables",7920.0263159846,805.297028700851
+"production_ha",406,"Green garlic","Fruit & vegetables",11305.859173832,4049.78256283637
+"production_ha",225,"Hazelnuts, in shell","Pulses, nuts & oils",2341.06465171133,782.922798827314
+"production_ha",677,"Hop cones","Sugar, spices & beverages",7534.392972021,1223.03510222706
+"production_ha",780,"Jute, raw or retted","Industrial, feed & other",623.963705097231,71.3008389568174
+"production_ha",263,"Karite nuts (sheanuts)","Pulses, nuts & oils",772.783210161125,270.55605461784
+"production_ha",224,"Kola nuts","Pulses, nuts & oils",393.009817529335,115.159333166416
+"production_ha",497,"Lemons and limes","Fruit & vegetables",7385.11540163442,1139.82148610525
+"production_ha",201,"Lentils, dry","Pulses, nuts & oils",528.427196515765,95.3992397104089
+"production_ha",372,"Lettuce and chicory","Fruit & vegetables",13313.0874344754,1586.52069941467
+"production_ha",333,"Linseed","Pulses, nuts & oils",314.887844577995,45.3867976691823
+"production_ha",56,"Maize (corn)","Cereals & roots",1027.84066943057,282.076867567949
+"production_ha",571,"Mangoes, guavas and mangosteens","Fruit & vegetables",5100.65354537016,461.217691593835
+"production_ha",671,"Maté leaves","Sugar, spices & beverages",980.669897890283,215.980574849669
+"production_ha",79,"Millet","Cereals & roots",215.135517102367,41.7830060146163
+"production_ha",103,"Mixed grain","Cereals & roots",515.57840273614,116.453082319869
+"production_ha",292,"Mustard seed","Pulses, nuts & oils",373.042417332783,83.998474883468
+"production_ha",836,"Natural rubber in primary forms","Industrial, feed & other",1173.97387593453,280.827182804871
+"production_ha",702,"Nutmeg, mace, cardamoms, raw","Sugar, spices & beverages",583.442599493502,81.170313354134
+"production_ha",75,"Oats","Cereals & roots",341.027037490018,75.5771006122759
+"production_ha",260,"Olives","Pulses, nuts & oils",1993.65236163643,275.613186168559
+"production_ha",403,"Onions and shallots, dry (excluding dehydrated)","Fruit & vegetables",5505.71413048388,478.739488790697
+"production_ha",402,"Onions and shallots, green","Fruit & vegetables",9628.51257125982,2498.83003135603
+"production_ha",490,"Oranges","Fruit & vegetables",5480.91245703112,884.911415737085
+"production_ha",414,"Other beans, green","Fruit & vegetables",7952.82096880151,2317.54910534175
+"production_ha",821,"Other fibre crops, raw, n.e.c.","Industrial, feed & other",178.103797852009,27.9059146011696
+"production_ha",619,"Other fruits, n.e.c.","Fruit & vegetables",1773.2008800943,179.198635311786
+"production_ha",234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.","Pulses, nuts & oils",2515.64041844345,323.886823194362
+"production_ha",339,"Other oil seeds, n.e.c.","Pulses, nuts & oils",235.571666564195,21.4470867066953
+"production_ha",723,"Other stimulant, spice and aromatic crops, n.e.c.","Sugar, spices & beverages",2025.99185116971,327.642651170576
+"production_ha",603,"Other tropical fruits, n.e.c.","Fruit & vegetables",2711.06287877703,233.413025109752
+"production_ha",463,"Other vegetables, fresh n.e.c.","Fruit & vegetables",3385.90072994223,182.529701275374
+"production_ha",534,"Peaches and nectarines","Fruit & vegetables",8679.56006540723,1208.62961616478
+"production_ha",521,"Pears","Fruit & vegetables",8992.99627580972,2061.09857936217
+"production_ha",187,"Peas, dry","Pulses, nuts & oils",481.647305637291,63.847970684506
+"production_ha",417,"Peas, green","Fruit & vegetables",3911.25523705262,655.17250412973
+"production_ha",687,"Pepper (Piper spp.), raw","Sugar, spices & beverages",2831.43655183137,597.136587746814
+"production_ha",587,"Persimmons","Fruit & vegetables",2997.06707171065,396.353375527959
+"production_ha",574,"Pineapples","Fruit & vegetables",7731.47308330894,756.697093238124
+"production_ha",223,"Pistachios, in shell","Pulses, nuts & oils",5817.34907503295,1424.56267983807
+"production_ha",489,"Plantains and cooking bananas","Fruit & vegetables",918.177748398444,133.336445126483
+"production_ha",536,"Plums and sloes","Fruit & vegetables",3014.71057461764,1367.79296866609
+"production_ha",507,"Pomelos and grapefruits","Fruit & vegetables",8122.38802202489,1225.43708382881
+"production_ha",296,"Poppy seed","Pulses, nuts & oils",1054.48166902108,345.341360094917
+"production_ha",116,"Potatoes","Cereals & roots",4107.30262285574,553.467292312128
+"production_ha",394,"Pumpkins, squash and gourds","Fruit & vegetables",3919.40935775635,465.204392955677
+"production_ha",754,"Pyrethrum, dried flowers","Industrial, feed & other",289.193263727355,125.975369569341
+"production_ha",523,"Quinces","Fruit & vegetables",3633.42342991227,392.472068640919
+"production_ha",270,"Rape or colza seed","Pulses, nuts & oils",759.308683637515,112.504894873168
+"production_ha",27,"Rice","Cereals & roots",1459.45928004742,126.904422402937
+"production_ha",71,"Rye","Cereals & roots",464.712915314629,105.722348497564
+"production_ha",289,"Sesame seed","Pulses, nuts & oils",310.740142740419,45.6796285058706
+"production_ha",83,"Sorghum","Cereals & roots",282.953155434815,41.1134312689523
+"production_ha",530,"Sour cherries","Fruit & vegetables",3594.85897924624,465.987057511015
+"production_ha",236,"Soya beans","Pulses, nuts & oils",935.193989542243,486.646667990789
+"production_ha",373,"Spinach","Fruit & vegetables",11201.4380940313,4105.97319937801
+"production_ha",544,"Strawberries","Fruit & vegetables",38292.6731619344,4707.80254980055
+"production_ha",157,"Sugar beet","Sugar, spices & beverages",2371.12696191069,231.708593464533
+"production_ha",267,"Sunflower seed","Pulses, nuts & oils",520.162651366453,90.0382439709552
+"production_ha",122,"Sweet potatoes","Cereals & roots",3184.94946770766,1094.00285708467
+"production_ha",495,"Tangerines, mandarins, clementines","Fruit & vegetables",4865.16897732053,534.910063738243
+"production_ha",667,"Tea leaves","Sugar, spices & beverages",11496.1066149012,1212.24568772975
+"production_ha",388,"Tomatoes","Fruit & vegetables",14917.1397599887,1591.80689645566
+"production_ha",826,"Unmanufactured tobacco","Industrial, feed & other",3586.51911860458,274.476037464901
+"production_ha",692,"Vanilla, raw","Sugar, spices & beverages",303.860454201309,127.317197205035
+"production_ha",222,"Walnuts, in shell","Pulses, nuts & oils",7189.11394364956,1069.81183354804
+"production_ha",567,"Watermelons","Fruit & vegetables",7725.19376206837,1673.27653786771
+"production_ha",15,"Wheat","Cereals & roots",641.795369413907,63.4950744283589
+"yield",809,"Abaca, manila hemp, raw","Industrial, feed & other",0.670035294117647,0.0367816700273384
+"yield",221,"Almonds, in shell","Pulses, nuts & oils",1.29106470588235,0.13471648575468
+"yield",711,"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw","Sugar, spices & beverages",0.777882352941176,0.0712644448409222
+"yield",515,"Apples","Fruit & vegetables",13.9344264705882,0.553242047365784
+"yield",526,"Apricots","Fruit & vegetables",6.59157352941176,0.748871231054283
+"yield",226,"Areca nuts","Pulses, nuts & oils",1.59496176470588,0.108485274800246
+"yield",366,"Artichokes","Fruit & vegetables",11.6209647058824,0.621504028455459
+"yield",367,"Asparagus","Fruit & vegetables",4.94449411764706,0.150547077228757
+"yield",572,"Avocados","Fruit & vegetables",8.75852058823529,0.311152254184492
+"yield",486,"Bananas","Fruit & vegetables",18.0692117647059,0.442340190389807
+"yield",44,"Barley","Cereals & roots",2.67952352941176,0.152798200251181
+"yield",176,"Beans, dry","Pulses, nuts & oils",0.772952941176471,0.0321889547332339
+"yield",552,"Blueberries","Fruit & vegetables",4.67005,0.377930823496159
+"yield",181,"Broad beans and horse beans, dry","Pulses, nuts & oils",1.7842,0.131212243054041
+"yield",89,"Buckwheat","Cereals & roots",0.970464705882353,0.128627002811512
+"yield",358,"Cabbages","Fruit & vegetables",27.6762588235294,1.14429209346672
+"yield",101,"Canary seed","Cereals & roots",0.961120588235294,0.135989433775146
+"yield",568,"Cantaloupes and other melons","Fruit & vegetables",21.9751470588235,0.406447909089258
+"yield",426,"Carrots and turnips","Fruit & vegetables",27.9300735294118,0.797117981683694
+"yield",217,"Cashew nuts, in shell","Pulses, nuts & oils",0.558764705882353,0.0354381575616402
+"yield",393,"Cauliflowers and broccoli","Fruit & vegetables",18.2940735294118,0.386253487946397
+"yield",531,"Cherries","Fruit & vegetables",5.53400588235294,0.403208962785371
+"yield",220,"Chestnuts, in shell","Pulses, nuts & oils",3.42729705882353,0.10281917158514
+"yield",191,"Chick peas, dry","Pulses, nuts & oils",0.889732352941176,0.0603496814658562
+"yield",689,"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw","Sugar, spices & beverages",1.89356764705882,0.130368536476522
+"yield",401,"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)","Fruit & vegetables",14.1770058823529,0.430196742803731
+"yield",693,"Cinnamon and cinnamon-tree flowers, raw","Sugar, spices & beverages",0.768944117647059,0.050683943239183
+"yield",698,"Cloves (whole stems), raw","Sugar, spices & beverages",0.2391,0.0304353509446041
+"yield",661,"Cocoa beans","Sugar, spices & beverages",0.463205882352941,0.0204323542080899
+"yield",249,"Coconuts, in shell","Pulses, nuts & oils",5.19694411764706,0.161859519851835
+"yield",656,"Coffee, green","Sugar, spices & beverages",0.758970588235294,0.0394863938975225
+"yield",397,"Cucumbers and gherkins","Fruit & vegetables",27.5545382352941,0.945449350547536
+"yield",550,"Currants","Fruit & vegetables",5.42201470588235,0.356752896029952
+"yield",577,"Dates","Fruit & vegetables",6.43846176470588,0.313056603429408
+"yield",149,"Edible roots and tubers with high starch or inulin content, n.e.c., fresh","Cereals & roots",8.90628529411765,0.333588881209591
+"yield",399,"Eggplants (aubergines)","Fruit & vegetables",22.3364147058824,1.12952803099482
+"yield",569,"Figs","Fruit & vegetables",3.70797647058824,0.266722237876841
+"yield",720,"Ginger, raw","Sugar, spices & beverages",6.09692058823529,0.679678958236121
+"yield",549,"Gooseberries","Fruit & vegetables",5.47712058823529,0.2897187707698
+"yield",560,"Grapes","Fruit & vegetables",9.48356470588235,0.364937694194419
+"yield",406,"Green garlic","Fruit & vegetables",13.9805529411765,0.537393105914181
+"yield",225,"Hazelnuts, in shell","Pulses, nuts & oils",1.02131764705882,0.2578711217191
+"yield",677,"Hop cones","Sugar, spices & beverages",1.51825294117647,0.102670158650275
+"yield",780,"Jute, raw or retted","Industrial, feed & other",2.13155,0.101490059130305
+"yield",263,"Karite nuts (sheanuts)","Pulses, nuts & oils",1.57312647058824,0.107537513627205
+"yield",224,"Kola nuts","Pulses, nuts & oils",0.573558823529412,0.0290742056094089
+"yield",497,"Lemons and limes","Fruit & vegetables",14.9038529411765,0.84606047875558
+"yield",201,"Lentils, dry","Pulses, nuts & oils",1.00107647058824,0.10542667125241
+"yield",372,"Lettuce and chicory","Fruit & vegetables",21.6460323529412,0.416698812661477
+"yield",333,"Linseed","Pulses, nuts & oils",0.865679411764706,0.0796291833257205
+"yield",56,"Maize (corn)","Cereals & roots",4.92405588235294,0.21907864809933
+"yield",571,"Mangoes, guavas and mangosteens","Fruit & vegetables",8.20897941176471,0.342940557012348
+"yield",671,"Maté leaves","Sugar, spices & beverages",3.6257,0.494384635465233
+"yield",79,"Millet","Cereals & roots",0.861835294117647,0.0761681546585639
+"yield",103,"Mixed grain","Cereals & roots",2.88838529411765,0.328754840988669
+"yield",292,"Mustard seed","Pulses, nuts & oils",0.797297058823529,0.0920856837078348
+"yield",836,"Natural rubber in primary forms","Industrial, feed & other",1.06386470588235,0.0450966401271489
+"yield",702,"Nutmeg, mace, cardamoms, raw","Sugar, spices & beverages",0.300358823529412,0.0217440143278767
+"yield",75,"Oats","Cereals & roots",2.19409705882353,0.177317930362471
+"yield",260,"Olives","Pulses, nuts & oils",1.88933529411765,0.271357471413018
+"yield",403,"Onions and shallots, dry (excluding dehydrated)","Fruit & vegetables",17.1148794117647,0.42485105326705
+"yield",402,"Onions and shallots, green","Fruit & vegetables",20.0090529411765,0.59754366025345
+"yield",490,"Oranges","Fruit & vegetables",18.2809117647059,0.648566902915049
+"yield",414,"Other beans, green","Fruit & vegetables",12.0183647058824,0.426619115862076
+"yield",821,"Other fibre crops, raw, n.e.c.","Industrial, feed & other",1.00704411764706,0.159663036034511
+"yield",619,"Other fruits, n.e.c.","Fruit & vegetables",6.57917941176471,0.562298789938825
+"yield",234,"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.","Pulses, nuts & oils",1.29441470588235,0.0905033912389894
+"yield",339,"Other oil seeds, n.e.c.","Pulses, nuts & oils",0.782864705882353,0.0353570958010531
+"yield",723,"Other stimulant, spice and aromatic crops, n.e.c.","Sugar, spices & beverages",1.88484117647059,0.216137274744758
+"yield",603,"Other tropical fruits, n.e.c.","Fruit & vegetables",6.90033823529412,0.264170319255888
+"yield",463,"Other vegetables, fresh n.e.c.","Fruit & vegetables",14.16225,0.374962781334846
+"yield",534,"Peaches and nectarines","Fruit & vegetables",12.5499735294118,0.364181647514484
+"yield",521,"Pears","Fruit & vegetables",13.6104264705882,0.700797213946915
+"yield",187,"Peas, dry","Pulses, nuts & oils",1.75902058823529,0.163214263862048
+"yield",417,"Peas, green","Fruit & vegetables",7.64943235294118,0.195393305720679
+"yield",687,"Pepper (Piper spp.), raw","Sugar, spices & beverages",0.861358823529412,0.0571180930444137
+"yield",587,"Persimmons","Fruit & vegetables",4.64317058823529,0.204254462832814
+"yield",574,"Pineapples","Fruit & vegetables",23.2999264705882,0.59598039730957
+"yield",223,"Pistachios, in shell","Pulses, nuts & oils",1.12436176470588,0.272383331710917
+"yield",489,"Plantains and cooking bananas","Fruit & vegetables",6.26900588235294,0.176925634148756
+"yield",536,"Plums and sloes","Fruit & vegetables",4.3305,0.272750488951871
+"yield",507,"Pomelos and grapefruits","Fruit & vegetables",22.0232264705882,1.6033013989429
+"yield",296,"Poppy seed","Pulses, nuts & oils",0.652691176470588,0.103323835951621
+"yield",116,"Potatoes","Cereals & roots",18.3367911764706,0.684799387940355
+"yield",394,"Pumpkins, squash and gourds","Fruit & vegetables",13.9329647058824,0.281909491170697
+"yield",754,"Pyrethrum, dried flowers","Industrial, feed & other",0.460126470588235,0.0849454397085137
+"yield",523,"Quinces","Fruit & vegetables",8.56593823529412,0.517785468035837
+"yield",270,"Rape or colza seed","Pulses, nuts & oils",1.77130588235294,0.100974659005929
+"yield",27,"Rice","Cereals & roots",4.20765294117647,0.0483216131296808
+"yield",71,"Rye","Cereals & roots",2.55356764705882,0.218151547268768
+"yield",289,"Sesame seed","Pulses, nuts & oils",0.476908823529412,0.0333970943210769
+"yield",83,"Sorghum","Cereals & roots",1.40914117647059,0.101080213703141
+"yield",530,"Sour cherries","Fruit & vegetables",5.44935294117647,0.562752103371
+"yield",236,"Soya beans","Pulses, nuts & oils",2.40644117647059,0.126684808260262
+"yield",373,"Spinach","Fruit & vegetables",22.0270911764706,1.08007606096151
+"yield",544,"Strawberries","Fruit & vegetables",18.3552823529412,0.805695646607403
+"yield",157,"Sugar beet","Sugar, spices & beverages",48.7010941176471,2.84765971370472
+"yield",267,"Sunflower seed","Pulses, nuts & oils",1.47521764705882,0.119094935711478
+"yield",122,"Sweet potatoes","Cereals & roots",13.1554529411765,0.645505407651104
+"yield",495,"Tangerines, mandarins, clementines","Fruit & vegetables",11.6257205882353,0.818507114019638
+"yield",667,"Tea leaves","Sugar, spices & beverages",5.66887647058824,0.295813059057728
+"yield",388,"Tomatoes","Fruit & vegetables",31.73505,0.790744841306619
+"yield",826,"Unmanufactured tobacco","Industrial, feed & other",1.71441176470588,0.0529616547607795
+"yield",692,"Vanilla, raw","Sugar, spices & beverages",0.0960852941176471,0.0128906091023777
+"yield",222,"Walnuts, in shell","Pulses, nuts & oils",2.74270882352941,0.10840635106283
+"yield",567,"Watermelons","Fruit & vegetables",27.2145764705882,1.06795518896812
+"yield",15,"Wheat","Cereals & roots",3.02599411764706,0.0903691011948087

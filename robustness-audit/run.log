@@ -1,0 +1,119 @@
+New names:
+• `` -> `...2`
+• `` -> `...3`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+• `` -> `...12`
+• `` -> `...13`
+• `` -> `...14`
+• `` -> `...15`
+• `` -> `...16`
+• `` -> `...17`
+• `` -> `...18`
+Adding missing grouping variables: `Element`
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by group and Item.
+ℹ Output is grouped by group.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(group, Item))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+[1] "A"
+   slope.lmPrice yInt.(Intercept)            adjR2                N 
+            0.98            -1.89             0.80           352.00 
+                           
+                            FALSE TRUE
+  Animal products               0   78
+  Cereals & starchy roots       0   48
+  Fruit & vegetables            0   84
+  Industrial/feed/non-food      1   40
+  Other                         3    0
+  Pulses, nuts, oils            0   70
+  Sugar, spices, stimulants     0   32
+[1] "Crude Materials nes"      "Food preparations n.e.c."
+[3] "Infant food"              "Other food nes"          
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by group and Item.
+ℹ Output is grouped by group.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(group, Item))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+[1] "B"
+   slope.lmPrice yInt.(Intercept)            adjR2                N 
+            0.93            -1.87             0.82           149.00 
+                           
+                            FALSE TRUE
+  Animal products              11    2
+  Cereals & starchy roots       0   23
+  Fruit & vegetables            1   58
+  Industrial/feed/non-food      2   10
+  Other                         5    0
+  Pulses, nuts, oils            1   41
+  Sugar, spices, stimulants     0   15
+[1] "Lupins"                   "Quinoa"                  
+[3] "True hemp, raw or retted" "Vetches"                 
+[5] "Yautia"                  
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by group and Item.
+ℹ Output is grouped by group.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(group, Item))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+[1] "C"
+   slope.lmPrice yInt.(Intercept)            adjR2                N 
+            1.01            -3.18             0.66           164.00 
+                           
+                            FALSE TRUE
+  Animal products               0   13
+  Cereals & starchy roots       0   23
+  Fruit & vegetables            0   59
+  Industrial/feed/non-food      0   12
+  Other                         5    0
+  Pulses, nuts, oils            0   42
+  Sugar, spices, stimulants     0   15
+[1] "Lupins"                   "Quinoa"                  
+[3] "True hemp, raw or retted" "Vetches"                 
+[5] "Yautia"                  
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by group and Item.
+ℹ Output is grouped by group.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(group, Item))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+[1] "D"
+   slope.lmPrice yInt.(Intercept)            adjR2                N 
+            0.76            -0.73             0.75           149.00 
+                           
+                            FALSE TRUE
+  Animal products              11    2
+  Cereals & starchy roots       0   23
+  Fruit & vegetables            1   58
+  Industrial/feed/non-food      2   10
+  Other                         5    0
+  Pulses, nuts, oils            1   41
+  Sugar, spices, stimulants     0   15
+[1] "Lupins"                   "Quinoa"                  
+[3] "True hemp, raw or retted" "Vetches"                 
+[5] "Yautia"                  
+World exportOnly difference 5910 7915 -0.5 0.49 
+World exportOnly difference 5922 1227 -0.5 0.49 
+B 57 complete 149 
+B 152 complete 149 
+C 57 complete 164 
+C 152 complete 164 
+National export paired positive, paired official, complete items 1309802 1091354 333 
+          0%          10%          25%          50%          75%          90% 
+0.0002741416 0.7830525048 0.9164964024 0.9779458407 0.9975476265 1.0000000000 
+        100% 
+1.0000000000 
+Currency test 1961 1 4273 103 164 
+Currency test 1961 2 4273 103 164 
+Currency test 1991 1 4993 103 164 
+Currency test 1991 2 4993 103 164 
+Currency test 1991 1 4612 89 164 
+Currency test 1991 2 4612 89 164 

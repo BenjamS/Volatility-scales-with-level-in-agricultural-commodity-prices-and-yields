@@ -1,0 +1,50 @@
+# Local source datasets and reference library
+/Data/
+/Literature/
+
+# R and RStudio session state
+.RData
+.Rhistory
+.Ruserdata
+.Rproj.user/
+.Renviron
+Rplots.pdf
+
+# Quarto and LaTeX intermediates
+.quarto/
+*_cache/
+*_files/
+*.knit.md
+*.utf8.md
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.spl
+*.synctex.gz
+*.toc
+*.log
+!/robustness-audit/run.log
+
+# Keep the two manuscript proofs referenced by the ARER guide.
+# Figure PDFs are inputs to the manuscript and must remain tracked.
+/ARER_submission/arer*.pdf
+!/ARER_submission/arer-baseline.pdf
+!/ARER_submission/arer-cassava.pdf
+
+# Preserve earlier manuscript sources, code and bibliographies.
+# Keep submission correspondence, binaries and rendered copies local.
+/previous-drafts-and-submissions/**
+!/previous-drafts-and-submissions/**/
+!/previous-drafts-and-submissions/**/*.Rmd
+!/previous-drafts-and-submissions/**/*.qmd
+!/previous-drafts-and-submissions/**/*.R
+!/previous-drafts-and-submissions/**/*.bib
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+*~
+*.swp

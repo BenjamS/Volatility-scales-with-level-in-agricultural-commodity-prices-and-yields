@@ -1,0 +1,165 @@
+--- before/arer.qmd
++++ after/arer.qmd
+@@ -21,6 +21,7 @@
+         \SetWatermarkText{Draft}
+         \SetWatermarkLightness{0.96}
+         \usepackage{etoolbox}
++        \usepackage{booktabs,float}
+         \apptocmd{\CSLReferences}{\small\setlength{\itemsep}{0.55em}}{}{}
+ author:
+   - name: Benjamin Schiek
+@@ -58,51 +59,134 @@
+ 
+ The report concludes with brief remarks on the broader economic implications of these findings, particularly for agricultural research for development (AR4D). An increasingly prominent objective of AR4D has been to promote both higher rewards, through productivity enhancement and commercial integration, and greater economic stability for smallholder producers [@conway2007doubly; @altieri2015agroecology; @mockshell2018beyond]. A substantial literature has likewise developed around mechanisms for managing agricultural risk [@meyer2017unlocking; @cole2017agricultural; @leip2024risk; @dercon2002income]. The present work contributes to this discussion by identifying empirical regularities that may provide a basis for quantifying the additional exposure to price and yield volatility associated with higher-value and higher-yielding agricultural systems. The difference between the estimated scaling exponents for prices and yields may have particular implications for the design of agricultural development interventions and accompanying risk management strategies.
+ 
+-![Log-log plots of standard deviations and means for (A) world export prices, (B) world producer prices per hectare, (C) world producer prices per kg, and (D) yield (kg/hectare), 1961–2024, based on FAO data. Standard deviations are computed from first-differenced series. Nominal values are deflated to constant 2014–2016 USD using the World Bank MUV Index.](figures/scaling.pdf){#fig-scaling width=100% fig-alt="Four scatterplots (Panels A-D) showing the relationship between the logarithm of the standard deviation and the logarithm of the mean for agricultural commodity prices and yields. Each panel shows a positive linear trend, indicating that higher average levels are associated with higher volatility. Panels correspond to export prices, producer prices per hectare, producer prices per kilogram, and yields."}
+-
+ # Empirical evidence of fluctuation scaling in agricultural commodity markets and yields
+ 
+-@fig-scaling shows clear evidence of fluctuation scaling between level and volatility across global agricultural commodity prices and yields. For each panel, the slope, adjusted $R^2$, and sample size of the fitted log-log ordinary least-squares regression are reported.
++I use complete, positive FAOSTAT World series for 1961–2024 [@FAOSTAT2026] with Central Product Classification (CPC) codes beginning with a digit. In each panel of @fig-scaling, I regress the log standard deviation of 63 annual changes on the log arithmetic mean of 64 levels, weighting commodities equally. Adding a linear trend shifts all changes equally, leaving their SD unchanged. I use R [@rRef] and ggplot2 [@rGg] for the analysis and figures.
+ 
+-The fitted regressions explain 66–82% of the cross-commodity variation in volatility (adjusted $R^2$), indicating a strong scaling relationship across crop, animal, food, non-food, raw, and processed commodities. For prices (panels A-C), the estimated slopes are close to unity, indicating proportionality between level and volatility ($\sigma \propto \mu$). The consistency of the estimated slopes across export prices and both producer-price measures suggests that the relationship is not an artifact of price construction or choice of physical referent. Yields (panel D) also exhibit the regularity, although the estimated slope is considerably less than unity.
++![Fluctuation scaling across agricultural commodities, 1961–2024. Lines show ordinary least-squares fits on logarithmic axes. Prices are in constant 2014–2016 US dollars per kilogram and yields in tonnes per hectare.](figures/world-scaling.pdf){#fig-scaling width=100% fig-pos="H" fig-alt="Annual change SD increases with mean level. The fitted slope is 1.000 across 304 export products and 0.774 across 151 crop yields."}
+ 
+-The underlying means and standard deviations were computed from FAO data over 1961–2024 [-@FAOSTAT2026]. The sample includes only commodities with complete, non-zero time series over the full period. Export prices are calculated as export values divided by export quantities, while producer prices are calculated per kilogram (Value of Agricultural Production divided by production) and per hectare (Value of Agricultural Production divided by area harvested). All analysis was conducted in R version 4.2.1 [@rRef]; plots were created using the ggplot2 package [@rGg].
++## Commodity prices
+ 
+-Nominal dollar values are deflated using the World Bank Manufacturers Unit Value Index [@WB_MUV_2026], such that the mean prices---computed from level series---reflect average real price levels over the sample in constant 2014–16 US dollars. As many real price series remain non-stationary due to level shifts, standard deviations are computed from first-differenced series, which removes unit roots and reduces the influence of deterministic trends, ensuring that reported volatility primarily reflects year-to-year shocks rather than long-run shifts. For series exhibiting structural breaks, discrete regime shifts may contribute a few outliers to the differenced data (disentangling these components is left for future work). Non-stationarity in the yield series, however, is typically due to secular trends rather than level shifts. For both prices and yields, reported means should therefore be interpreted as sample averages rather than stationary expectations, while first differencing provides a measure of short-run volatility suitable for cross-commodity comparison.
++Across 304 commodities, the standard deviation of annual changes in real export unit values scales almost proportionately with mean price (@fig-scaling, panel A). The estimated exponent is 1.000 (95% confidence interval 0.926–1.074, $R^2 = 0.831$). I calculate unit values by dividing world export value by quantity exported and deflate them using the World Bank Manufactures Unit Value Index [@WB_MUV_2026]. The slope remains close to one across alternative samples, deflators and dispersion measures (@tbl-price-robustness).
+ 
+-Agricultural yields likewise exhibit fluctuation scaling (@fig-scaling, panel B). Across 151 agricultural commodities with complete, positive global yield series over 1961–2024, the standard deviation of annual yield changes scales sublinearly with mean yield, with an estimated exponent of 0.774 (95% confidence interval 0.701–0.846; R²=0.748). Thus, higher-yielding commodities generally exhibit greater absolute but lower relative interannual yield variability.
++::: {#tbl-price-robustness tbl-pos="H"}
++
++```{=latex}
++\begin{minipage}{\linewidth}
++\small
++\renewcommand{\arraystretch}{1.01}
++\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
++\toprule
++Specification & $N$ & Slope & 95\% CI & $R^2$ \\
++\midrule
++SD of annual changes & 304 & 1.000 & $[0.926, 1.074]$ & 0.831 \\
++All complete series$^{*}$ & 356 & 0.977 & $[0.922, 1.032]$ & 0.810 \\
++Alternative product selection$^{*}$ & 352 & 0.973 & $[0.915, 1.030]$ & 0.799 \\
++CPI-U deflator & 304 & 0.998 & $[0.934, 1.062]$ & 0.849 \\
++Median absolute deviation & 304 & 0.979 & $[0.923, 1.035]$ & 0.887 \\
++Trimmed SD & 304 & 0.992 & $[0.938, 1.046]$ & 0.892 \\
++Exclude price spikes & 304 & 1.016 & $[0.945, 1.087]$ & 0.827 \\
++Official observations only & 304 & 0.993 & $[0.923, 1.063]$ & 0.831 \\
++Official throughout 1961--2024 & 91 & 0.923 & $[0.799, 1.047]$ & 0.775 \\
++First principal component removed & 304 & 1.028 & $[0.954, 1.101]$ & 0.836 \\
++\addlinespace
++SD of changes / mean price & 304 & $-0.0001$ & $[-0.074, 0.074]$ & $<0.001$ \\
++SD of annual log changes & 304 & 0.017 & $[-0.042, 0.075]$ & 0.002 \\
++\bottomrule
++\end{tabular*}
++\par\smallskip
++\footnotesize\raggedright
++\textit{Notes.} Proportional scaling implies a slope of one, or zero in the last two rows. Intervals use three-digit CPC clusters (41 groups, 25 for the 91 products). The broader samples ($^{*}$) include nonnumeric codes and use HC3 intervals. The 352-product sample omits FAO items 109, 1232, 1849 and 1902.
++\par\smallskip
++Trimming removes six changes per tail. The spike check drops 1973--74, 2007--08 and adjacent changes. Official values and quantities require flag A at both endpoints of each change.
++\end{minipage}
++```
++
++Price scaling across world exports, 1961–2024.
++:::
++
++## Agricultural yields
++
++Agricultural yields likewise exhibit fluctuation scaling (@fig-scaling, panel B). Across 151 agricultural commodities with complete, positive global yield series over 1961–2024, the standard deviation of annual yield changes scales sublinearly with mean yield, with an estimated exponent of 0.774 (95% confidence interval 0.701–0.846, $R^2 = 0.748$). Thus, higher-yielding commodities generally exhibit greater absolute but lower relative interannual yield variability.
++
++Secular trends in agricultural productivity complicate the estimation of fluctuation scaling in yields. Such trends contribute to the variance of yield levels and may consequently influence the estimated scaling exponent. I therefore examine the sensitivity of the relationship to alternative treatments of trend and observation periods (@tbl-yield-robustness, panel A). Using undifferenced yield levels over the full observation period gives an exponent close to unity (0.988). Sublinear scaling is recovered under each of the alternative detrending procedures considered, with estimated exponents ranging from 0.774 to 0.906. Sublinear point estimates are also obtained from undifferenced yields over every consecutive ten-year interval within the observation period.
++
++::: {#tbl-yield-robustness tbl-pos="H"}
++
++```{=latex}
++\begin{minipage}{\linewidth}
++\small
++\renewcommand{\arraystretch}{1.10}
++\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
++\toprule
++\multicolumn{6}{@{}l}{\textbf{A\quad Across crops using world yields}} \\
++\addlinespace
++Measure & Period & $N$ & Slope & 95\% CI & $R^2$ \\
++\midrule
++Annual changes & 1961--2024 & 151 & 0.774 & $[0.701, 0.846]$ & 0.748 \\
++Yield levels & 1961--2024 & 151 & 0.988 & $[0.928, 1.048]$ & 0.857 \\
++Linear trend residuals & 1961--2024 & 151 & 0.906 & $[0.827, 0.984]$ & 0.779 \\
++Quadratic trend residuals & 1961--2024 & 151 & 0.852 & $[0.779, 0.925]$ & 0.781 \\
++LOESS residuals & 1961--2024 & 151 & 0.798 & $[0.725, 0.870]$ & 0.761 \\
++Official observations only & 1961--2024 & 104 & 0.752 & $[0.663, 0.842]$ & 0.765 \\
++Exclude strong trends & 1961--2024 & 135 & 0.796 & $[0.718, 0.874]$ & 0.762 \\
++Yield levels & 2004--2013 & 151 & 0.830 & $[0.749, 0.910]$ & 0.768 \\
++Annual changes & 2004--2013 & 151 & 0.737 & $[0.659, 0.815]$ & 0.707 \\
++\bottomrule
++\end{tabular*}
++\par\medskip
++\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
++\toprule
++\multicolumn{6}{@{}l}{\textbf{B\quad Across countries within crops, median slopes}} \\
++\addlinespace
++Period & Crops & Country--crop pairs & Levels & Changes & Linear residuals \\
++\midrule
++2004--2013 & 51 & 2,058 & 0.816 & 0.876 & 0.801 \\
++1994--2013 & 52 & 2,114 & 0.763 & 0.797 & 0.756 \\
++2015--2024 & 57 & 2,347 & 1.240 & 1.268 & 1.238 \\
++2005--2024 & 56 & 2,254 & 0.925 & 0.999 & 0.938 \\
++1991--2024 & 44 & 1,718 & 0.821 & 0.850 & 0.783 \\
++1961--2024 & 35 & 1,435 & 0.855 & 0.769 & 0.713 \\
++\bottomrule
++\end{tabular*}
++\par\smallskip
++\footnotesize\raggedright
++\textit{Notes.} Slopes relate log SD to log mean yield. Panel A reports HC3 confidence intervals. Trends are fitted separately to each series (local linear LOESS, span 0.35). The official and strong-trend checks use annual changes. The former uses flag A levels and at least ten adjacent A--A pairs per crop. The latter excludes series with linear time-trend $R^2 \geq 0.95$.
++\par\smallskip
++Panel B gives equal weight to each crop. Each regression requires at least 20 countries or territories with complete annual yield and area records and mean harvested area of at least 10,000 ha. I exclude series if either the count of yields divisible by 100 kg/ha or the count of identical consecutive pairs reaches 20\% of the number of years. This extends the two-in-ten rule of Döring et al. (2015).
++\end{minipage}
++```
+ 
+-The estimation of fluctuation scaling in agricultural yields is complicated by the presence of secular trends, reflecting, among other factors, long-run changes in agricultural productivity. Such trends contribute to the variance of yield levels and may consequently influence the estimated scaling exponent. I therefore examine the sensitivity of the relationship to alternative treatments of trend and observation periods (@tbl-yield-robustness). Using undifferenced yield levels over the full observation period yields an exponent close to unity (0.988). Sublinear scaling is recovered under each of the alternative detrending procedures considered, with estimated exponents ranging from 0.774 to 0.906. Sublinear point estimates are also obtained from undifferenced yields over every consecutive ten-year interval within the observation period.
++Robustness of yield scaling across crops and within individual crops.
++:::
+ 
+ To investigate whether the relationship also holds across countries within individual crops, I replicate the FAOSTAT analysis of @doering2015taylor using the current release of the database. These authors calculated temporal means and variances of national yields for wheat, rice, and potatoes over 2004–2013, subsequently estimating a separate scaling relationship across countries for each crop. Applying their reported selection criteria, I recover significantly positive, sublinear standard-deviation exponents for all three crops (0.448, 0.285, and 0.497, respectively), although the estimates differ somewhat from those originally reported.
+ 
+-I extend this analysis to all qualifying crops and observation periods of up to 64 years. In doing so, I address the limitations associated with the small number of temporal observations per variance estimate acknowledged by @doering2015taylor, as well as the potential influence of secular trends and unusually smooth yield series. Over 1961–2024, 35 crops meet the selection criteria, representing 1,435 country–crop combinations. The median estimated scaling exponent across crops is 0.769 using annual yield changes, compared with 0.855 using yield levels and 0.713 using deviations from crop- and country-specific linear trends.
+-
+-The estimated relationships exhibit appreciable heterogeneity across crops and sensitivity to the observation period, particularly over shorter intervals. Of the 1,035 overlapping observation periods of at least 20 years, all yield median exponents below unity when estimated from yield levels or linearly detrended yields, as do all but one when estimated from annual changes. Estimates are also sensitive to the inclusion of FAOSTAT observations classified as estimated, among which unusually smooth yield series are disproportionately represented. These sensitivities qualify the generality of the sublinear relationship, although the positive association between yield level and absolute variability is widespread. Detailed crop-specific estimates and sensitivity analyses are provided in the Supplementary Material.
++I extend this analysis to all qualifying crops and observation periods of up to 64 years. In doing so, I address the limitations associated with the small number of temporal observations per variance estimate acknowledged by @doering2015taylor, as well as the potential influence of secular trends and unusually smooth yield series. Over 1961–2024, 35 crops meet the selection criteria, representing 1,435 country–crop combinations. The median estimated scaling exponent across crops (@tbl-yield-robustness, panel B) is 0.769 using annual yield changes, compared with 0.855 using yield levels and 0.713 using deviations from crop- and country-specific linear trends.
+ 
+-[Selection criteria note, put somewhere, maybe as footnote in the results table: Following @doering2015taylor, the country-level analysis requires complete annual observations and a mean harvested area of at least 10,000 ha over the observation period. To reduce the influence of potentially unreliable observations, I exclude yield series in which reported yields are rounded to multiples of 100 kg/ha or identical in consecutive years in at least 20% of the observation period, applying each criterion separately. This generalizes the two-in-ten-year exclusion criteria employed in the original study. I further restrict the analysis to crops with at least 20 qualifying countries or territories. Sensitivity to these selection criteria is examined in the Supplementary Material.]
+-
+-![Mean–dispersion relationship in logged price and yield series. Log–level plots of the standard deviation against the mean of the logged series over 1961-2024 for (A) world export prices, (B) world producer prices per hectare, (C) world producer prices per kg, and (D) yield (kg per hectare). Data and construction as in @fig-scaling. The standard deviations cluster uniformly about a characteristic value with no systematic dependence on mean log price, consistent with approximately constant $s$ across commodities.](figures/logged.pdf){#fig-logged width=100% fig-alt="Four scatterplots (panels A–D) show the relationship between the average of log-transformed values and their variability for agricultural data from 1961 to 2024. The panels correspond to world export prices, producer prices per hectare, producer prices per kilogram, and yields. Each point represents a commodity. Across all panels, the spread of points appears roughly constant along the horizontal axis, indicating that variability in logged price and yield series does not systematically increase or decrease with the average log level."}
++The estimated relationships exhibit appreciable heterogeneity across crops and sensitivity to the observation period, particularly over shorter intervals. Of the 1,035 overlapping observation periods of at least 20 years, all have median exponents below unity for yield levels and linear trend residuals, and all but one do so for annual changes. Estimates are also sensitive to the inclusion of FAOSTAT observations classified as estimated, among which unusually smooth yield series are disproportionately represented. These sensitivities qualify the generality of the sublinear relationship, although the positive association between yield level and absolute variability is widespread. Detailed crop-specific estimates and sensitivity analyses are provided in the Supplementary Material.
+ 
+ # Discussion
+ 
+ As in many systems exhibiting fluctuation scaling, the mechanism underlying the observed regularity is not readily apparent. The considerations below therefore represent several complementary candidate explanations rather than a unified theory.
+ 
+-For a lognormal variable $x$, $\text{Var}[x] = \mathbb{E}[x]^2 (e^{s^2} - 1)$, where $s = \text{sd}(\ln x)$. If $\mathbb{E}[\ln x]$ varies while $s$ remains approximately constant, this relationship generates the proportionality between level and variability documented above. The price series in this study are at least partially consistent with this candidate explanation: mean log prices vary across commodities, while the corresponding standard deviations (plotted in log scale) are concentrated around a stable characteristic value that does not systematically depend on the mean (Panels A-C, @fig-logged). This implies roughly constant percentage fluctuations across commodities, consistent with multiplicative rather than additive shocks, and thus consistent with common economic representations in which disturbances operate proportionally to scale (e.g., log-linear and multiplicative shock models). Lognormality appears to provide a reasonable local approximation within a given price regime, although normality tests applied to the full time series may reject this approximation owing to level shifts over the sample period.
++For a lognormal variable $x$, $\text{Var}[x] = \mathbb{E}[x]^2 (e^{s^2} - 1)$, where $s = \text{sd}(\ln x)$. If $\mathbb{E}[\ln x]$ varies while $s$ remains approximately constant, the standard deviation of price levels is proportional to their mean.
++
++@fig-logged distinguishes two features of the price data. Dividing the standard deviation of annual changes by mean price reduces the fitted log–log slope by exactly one (panel A). Panel B examines the dispersion of log price levels directly. Although $s$ varies across products, it exhibits little systematic association with mean log price (slope 0.028, 95% confidence interval $[-0.038, 0.093]$).
++
++![Relative volatility and dispersion of log prices across 304 world export products, 1961–2024. Panel A uses the arithmetic mean price. Panel B plots $s = \mathrm{SD}(\ln P)$ against the geometric mean price, whose logarithm is the mean log price. Lines show ordinary least-squares fits on logarithmic axes.](figures/price-dispersion.pdf){#fig-logged width=100% fig-pos="H" fig-alt="Two scatterplots show little systematic variation with price level. The slope is −0.0001 for relative volatility and 0.028 for the standard deviation of log prices."}
+ 
+ The preceding argument concerns the distribution of price levels, whereas the empirical analysis in @fig-scaling is based on the standard deviation of first differences. This distinction is nevertheless readily reconciled under the common assumption that short-run price movements are multiplicative, so that $\Delta P_t = P_{t-1} \varepsilon_t$, where $\varepsilon_t$ is a mean-zero disturbance with approximately constant variance. Under this representation, $\text{sd}(\Delta P) \propto E[P]$, implying that the volatility of price changes inherits the same scale dependence as the price level itself. Consequently, the fluctuation-scaling relationship observed in @fig-scaling is consistent with the lognormal interpretation outlined above.
+ 
+-The same empirical pattern is present in the yield series (Panel D, @fig-logged), but the estimated slope in Panel D of @fig-scaling departs more substantially from unity, making the lognormal explanation less compelling in this case. Two additional considerations may contribute to the observed regularity. First, agroclimatic variables themselves exhibit fluctuation scaling [@tippett2020seasonality], providing a candidate source of scale-dependent exogenous shocks to agricultural production. Second, under homogeneous production technology, the sensitivity of yield to such perturbations scales proportionally with yield level (see [Appendix](#appendix)). That is to say, both the magnitude of fluctuations and yield sensitivity to those fluctuations may scale with level. One might further argue that production systems tend to operate more closely to their agronomic potential the higher the expected price. If so, then yield sensitivity scaling implies that yield volatility will be generally higher in higher-value markets.
++For yields, the exponent in @fig-scaling (panel B) falls below unity, making a constant-$s$ lognormal explanation less compelling. Two additional considerations may contribute to the observed regularity. First, agroclimatic variables themselves exhibit fluctuation scaling [@tippett2020seasonality], providing a candidate source of scale-dependent exogenous shocks to agricultural production. Second, under homogeneous production technology, the sensitivity of yield to such perturbations scales proportionally with yield level (see [Appendix](#appendix)). That is to say, both the magnitude of fluctuations and yield sensitivity to those fluctuations may scale with level. One might further argue that production systems tend to operate more closely to their agronomic potential the higher the expected price. If so, then yield sensitivity scaling implies that yield volatility will be generally higher in higher-value markets.
+ 
+ Again, the considerations outlined above are best viewed not as a unified explanatory account, but as a set of partial insights and potential avenues of further inquiry. More broadly, the search for domain-independent explanations of fluctuation scaling, not tied to any particular empirical context, remains an active area of research [@taylor2019taylor; @cohen2015random; @brown2021taylor]. Notably, Cohen and Xu [-@cohen2015random] show that block sampling from skewed distributions is sufficient, although not necessary, to generate Taylor's law, a result potentially relevant given the well-documented right-skewness of commodity price distributions.
+ 
+-Note that the present results are based on world-level aggregates. Future work may examine the extent to which these regularities persist under alternative geographical and temporal scales, where deviations or slope heterogeneity may offer additional insights.
+-
+-\clearpage
++The cross-commodity and cross-country estimates leave open how a change in productivity or market participation affects variability on an individual farm.
+ 
+ # Conclusion
+ 
+-The empirical regularity in panels A-D of @fig-scaling indicates that long-run agricultural commodity price and yield volatility scales with level. The mechanism underlying this relationship is not readily apparent. For prices, the evidence is consistent with approximate lognormality and constant dispersion in log prices across commodities, implying proportional fluctuations driven by multiplicative rather than additive shocks. For yields, two further considerations are relevant: homogeneous production technology implies that output sensitivity to input perturbations scales with yield level, and fluctuation scaling in agroclimatic variables implies that the perturbations themselves are scale-dependent, so that both the disturbance and the sensitivity to it increase with level.
++The empirical regularity in @fig-scaling indicates that long-run agricultural commodity price and yield volatility scales with level. The mechanism underlying this relationship is not readily apparent. For prices, the evidence is consistent with approximate lognormality and constant dispersion in log prices across commodities, implying proportional fluctuations driven by multiplicative rather than additive shocks. For yields, two further considerations are relevant: homogeneous production technology implies that output sensitivity to input perturbations scales with yield level, and fluctuation scaling in agroclimatic variables implies that the perturbations themselves are scale-dependent, so that both the disturbance and the sensitivity to it increase with level.
+ 
+ From a domain-independent perspective, these results extend a widely observed regularity to a novel empirical setting. The avenues of explanation proposed in the Discussion are based primarily on statistical and theoretical considerations that are not tied to agricultural economics or any other particular field of inquiry. Lognormality and homogeneity are properties common to many biological, physical, and economic systems, and may contribute to similar scaling relationships across otherwise unrelated domains.
+ 
