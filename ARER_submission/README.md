@@ -1,6 +1,6 @@
 # ARER working manuscript
 
-Edit [arer.qmd](arer.qmd). The [cassava proof](arer-cassava.pdf) shows the revision with cassava in Figures 1D and 2C and maize flour in Figure 1A. Earlier PDFs, including `arer-current.pdf`, predate that revision.
+Edit [arer.qmd](arer.qmd). The default PDF uses the local ARER Research Insight author review layout based on the [early design proof](stage3/review.pdf). The [cassava proof](arer-cassava.pdf) shows the preceding layout with the same three figures. The file `arer-current.pdf` predates the cassava revision.
 
 ## Render the working draft
 
@@ -12,7 +12,13 @@ Rscript --vanilla ARER_submission/stage3/render.R ARER_submission/new-proof.pdf
 
 Rendering requires R, Quarto, pdfLaTeX and the LaTeX packages specified in the manuscript. Automatic TeX package installation is disabled. The script checks the RStudio and TinyTeX paths on Linux.
 
-Quarto reads [title.tex](title.tex), [references.bib](references.bib) and the three PDFs linked in the manuscript. The captions and both tables are embedded in the source. Rendering alone does not recalculate results or redraw plots.
+Quarto reads [title.tex](title.tex), [arer.csl](arer.csl), [references.bib](references.bib) and the three PDFs linked in the manuscript. The captions and both tables are embedded in the source. Rendering alone does not recalculate results or redraw plots.
+
+### Author review layout
+
+The LaTeX title partial supplies the running headers, footer, headings, title, abstract and keywords. It uses `fancyhdr` and `lastpage`. Edit the keyword list once in the YAML header, in alphabetical order. An optional `jel` field accepts a comma-separated string of author-selected classification codes. The local citation style follows Cambridge A conventions and lists references in order of first citation.
+
+This is a local proof layout. See the [ARER instructions](https://www.cambridge.org/core/journals/agricultural-and-resource-economics-review/information/author-instructions/preparing-your-materials) before submission. Author details remain in the Quarto source but are suppressed on the PDF title and in its author metadata. Check for identifying links and disclosures before anonymous review. The separate title page, declarations, JEL codes and final word count still need author review.
 
 ## Figures and results
 

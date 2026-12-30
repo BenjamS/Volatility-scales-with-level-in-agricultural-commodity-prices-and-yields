@@ -1,11 +1,37 @@
-\title{\parbox{0.9\textwidth}{\centering\bfseries $title$}}
-\author{$for(authors)$$it.name.literal$$sep$ \and $endfor$}
-\date{\small
-$for(affiliations)$
-$it.name$\\
-$it.address$\\[0.4em]
-$endfor$
-$for(authors)$
-$if(it.email)$\href{mailto:$it.email$}{$it.email$}$endif$
-$endfor$
+% Quarto title partial for the local ARER Research Insight review layout.
+\definecolor{arerInk}{HTML}{183249}
+\definecolor{arerTeal}{HTML}{00677A}
+\definecolor{arerMuted}{HTML}{435F78}
+\definecolor{arerRule}{HTML}{B5CCD8}
+\hypersetup{pdfauthor={},urlcolor=arerTeal}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{arerTeal}ARER\quad/\quad RESEARCH INSIGHT}
+\fancyhead[R]{\sffamily\small\color{arerMuted}Author review}
+\fancyfoot[L]{\sffamily\small\color{arerMuted}$shorttitle$}
+\fancyfoot[R]{\sffamily\small\bfseries\color{arerTeal}\thepage\quad/\quad\pageref*{LastPage}}
+\renewcommand{\headrule}{\color{arerRule}\hrule width\headwidth height .55pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-10pt}{3pt}%
+  {\sffamily\bfseries\large\color{arerTeal}\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-7pt}{3pt}%
+  {\sffamily\bfseries\normalsize\color{arerInk}\raggedright}}
+\makeatother
+\captionsetup{font={small,sf,color=arerInk},labelfont={bf,color=arerTeal},labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\AtBeginDocument{\color{arerInk}\raggedbottom}
+\apptocmd{\CSLReferences}{\small\setlength{\itemsep}{.45em}}{}{}
+\renewcommand{\maketitle}{%
+  {\raggedright\sffamily\bfseries\fontsize{20}{23}\selectfont $title$\par}%
+}
+\renewenvironment{abstract}{%
+  \par\smallskip{\sffamily\bfseries\large\color{arerTeal}Abstract\par}\nobreak
+}{%
+  \par\nobreak
+  {\sffamily\small\color{arerMuted}\textbf{Keywords}\quad $for(keywords)$$keywords$$sep$, $endfor$\par}%
+$if(jel)$
+  {\sffamily\small\color{arerMuted}\textbf{JEL Classifications:} $jel$\par}%
+$endif$
 }

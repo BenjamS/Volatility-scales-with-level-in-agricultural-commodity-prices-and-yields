@@ -10,7 +10,7 @@ out <- args[1]
 if (file.exists(out) || !dir.create(out, showWarnings = FALSE))
   stop("Choose a new directory with an existing parent. No files replaced.")
 out <- normalizePath(out)
-source_files <- c("arer.qmd", "references.bib", "title.tex")
+source_files <- c("arer.qmd", "references.bib", "title.tex", "arer.csl")
 stopifnot(all(file.copy(file.path(src, source_files), out, overwrite = FALSE)))
 assets <- file.path(out, "figures")
 if (length(args) == 2) {

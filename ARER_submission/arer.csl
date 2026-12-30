@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>ARER review draft (Cambridge A conventions, citation order)</title>
+    <id>http://www.zotero.org/styles/arer-local-review</id>
+    <link href="https://www.cambridge.org/core/journals/agricultural-and-resource-economics-review/information/author-instructions/preparing-your-materials" rel="documentation"/>
+    <updated>2026-12-29T00:00:00Z</updated>
+  </info>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="source">
+    <choose>
+      <if type="article-journal">
+        <group delimiter=", ">
+          <group delimiter=" ">
+            <text variable="container-title" font-style="italic" text-case="title"/>
+            <group><text variable="volume" font-weight="bold"/><text variable="issue" prefix="(" suffix=")"/></group>
+          </group>
+          <text variable="page"/>
+        </group>
+      </if>
+      <else>
+        <group delimiter=". ">
+          <text variable="number"/>
+          <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+          <text variable="note"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <names variable="author"><name form="short" and="text" delimiter-precedes-last="never"/></names>
+          <text macro="year"/>
+        </group>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <!-- ARER requests first appearance order. Leave the bibliography unsorted. -->
+  <bibliography hanging-indent="true" entry-spacing="0">
+    <layout suffix=".">
+      <group delimiter=" ">
+        <names variable="author" font-weight="bold">
+          <name name-as-sort-order="all" sort-separator=" " initialize-with="" and="text" delimiter-precedes-last="never"/>
+        </names>
+        <text macro="year" prefix="(" suffix=")"/>
+        <choose>
+          <if type="article-journal"><text variable="title" suffix="."/></if>
+          <else><text variable="title" font-style="italic" suffix="."/></else>
+        </choose>
+        <text macro="source" suffix="."/>
+        <choose>
+          <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+          <else><text variable="URL"/></else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
