@@ -6,7 +6,7 @@
 
 | Audience | Source | Latest local PDF |
 |---|---|---|
-| Anonymous reviewers | [arer.qmd](arer.qmd) and [title.tex](title.tex), the Quarto layout partial | `arer-anonymous.pdf` · 10 pages |
+| Anonymous reviewers | [arer.qmd](arer.qmd) and [title.tex](title.tex), the Quarto layout partial | `arer-anonymous-v5.pdf` · 10 pages |
 | Handling editor | [title-page.tex](title-page.tex), a standalone document | `title-page-final.pdf` · 1 page |
 | Supplementary material | [make-supplement.R](make-supplement.R) | `supplementary-material-v2.pdf` · 14 pages |
 
@@ -27,7 +27,7 @@ The supplement uses R with Cairo PDF support, `data.table`, Fira Sans and Fira S
   set -e
   work=$(mktemp -d)
   printf 'Proof directory %s\n' "$work"
-  Rscript --vanilla ARER_submission/stage3/render.R "$work/arer-anonymous.pdf"
+  Rscript --vanilla ARER_submission/stage3/render.R "$work/arer-anonymous-v5.pdf"
   pdflatex -halt-on-error -jobname=title-page-final -output-directory="$work" ARER_submission/title-page.tex
   Rscript --vanilla ARER_submission/make-supplement.R "$work/supplementary-material-v2.pdf"
 )
@@ -50,7 +50,7 @@ The [v1.3 replication package](zenodo-v1.3.md) reproduces the underlying empiric
 1. Check the [ARER instructions](https://www.cambridge.org/core/journals/agricultural-and-resource-economics-review/information/author-instructions/preparing-your-materials). Confirm the 3,000-word limit, including how the appendix is counted. The three figures and two tables use all five exhibits. The journal allows short online appendices at editorial discretion. Confirm whether the 14-page supplement is acceptable.
 2. Obtain the author's JEL codes and set the comma-separated `jel` field in the article YAML. The abstract and alphabetized keywords are already there. Review the software citation, AI disclosures and figure accessibility descriptions.
 3. Discuss the overlap between the article appendix and supplement page 14 before moving any text. The main Discussion links to the appendix. The Hessian identity concerns proportional input changes. Under the supplement's constant relative shock assumption the predicted SD exponent is one. Decreasing returns alone do not explain the annual-change estimate of 0.774.
-4. Verify the [Zenodo record and downloaded ZIP](zenodo-v1.3.md) and confirm institutional coverage or an APC waiver before incurring any fees.
+4. Verify the [Zenodo record and downloaded ZIP](zenodo-v1.3.md). Align the replication code and reference tables with the expanded Table 1 before submission. Confirm institutional coverage or an APC waiver before incurring any fees.
 5. Prepare the anonymous LaTeX source ZIP separately. The proof renderer creates a PDF only. Export the article's generated TeX, check its actual dependencies, and test a clean build with the three figure PDFs. Follow the local `AuthorLatexFileUploadGuideApril2025_SC.pdf` for ScholarOne file naming and check the portal's file designations. Inspect the compiled proof, metadata, links and source files for identifiers.
 
 Quarto uses [arer.csl](arer.csl) and [references.bib](references.bib) to list references in order of first citation. The [title partial](title.tex) supplies the running headers, footer, headings, title, abstract, keywords and optional JEL line.
@@ -61,8 +61,8 @@ Quarto uses [arer.csl](arer.csl) and [references.bib](references.bib) to list re
 |---|---|---|
 | [Figure 1](arer-figures/plots/figure-1.pdf) | World exports, producer prices, production value per hectare and country comparisons | [Panel estimates](arer-figures/plots/panel-estimates.csv) · [Country prices](arer-figures/data/panel-1d.csv) |
 | [Figure 2](arer-figures/plots/figure-2.pdf) | World yields, window sensitivity and country comparisons | [Window summaries](stage3/world-windows/summary.csv) · [Country yields](arer-figures/data/panel-2c.csv) |
-| [Figure 3](arer-figures/plots/figure-3.pdf) | Dispersion of log levels across four measures | [Plotting script](arer-figures/dispersion.R) |
-| Table 1 | Export price robustness, including broader samples | [Price estimates](stage2/results/models.csv) · [Selected checks](stage2/results/candidate_table.csv) |
+| [Figure 3](arer-figures/plots/figure-3-unit-values.pdf) | Dispersion of log levels across four measures | [Plotting script](arer-figures/dispersion.R) |
+| Table 1 | World export unit values, producer prices and value per hectare, plus producer prices across countries | [Current numerical demo](demo.R) · [Replication instructions](replication-check.md#current-table-1) · [Earlier export checks](stage2/results/models.csv) |
 | Table 2 | World and national yield robustness | [World estimates and flags](stage3/yield-smoothness/results/) · [Windows](stage3/world-windows/windows.csv) · [Country summaries](stage3/country-windows/results/anchors.csv) |
 
 See the [figure guide](arer-figures/README.md) for reproduction commands and [country analysis](stage3/country-windows/README.md) for the full crop comparisons. The six crops in the figures are illustrative. The tables retain their own sample definitions.

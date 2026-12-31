@@ -1,6 +1,6 @@
 # ARER numerical demo. Run from the project root with Rscript --vanilla ARER_submission/demo.R Data
-# Or pass a directory containing the three unpacked v1.2 FAO CSVs and the
-# February 2026 World Bank workbook. The CPI-U row uses historical-cpi-u-202512.xlsx.
+# Also accepts the v1.3 data directory after unpacking production and value
+# of production. CPI-U checks use historical-cpi-u-202512.xlsx.
 # No files are written or downloaded.
 # Requires data.table, readxl and sandwich. See replication-check.md for scope.
 suppressPackageStartupMessages(library(data.table))
@@ -18,6 +18,7 @@ index <- as.numeric(muv[[18]][match(years,muv[[1]])])
 stopifnot(all(is.finite(index) & index>0))
 deflator <- mean(index[years %in% 2014:2016])/index
 trade <- input("Trade_CropsLivestock_E_All_Data.csv")
+if(!file.exists(trade)) trade <- input("Trade_World_exports.csv")
 if(!file.exists(trade)) trade <- input("Trade_CropsLivestock_E_All_Data_exportOnly.csv")
 message("Export input: ",basename(trade))
 # Read the World rows of the full or export-only file, which differ in header syntax.
@@ -136,7 +137,7 @@ windows <- do.call(rbind,lapply(c(10,15,20,32,64),function(k) {
 }))
 show_fits("Figure 2B",windows)
 
-# Table 1. Recompute both axes when observations are omitted. NA prevents
+# Recompute both axes when observations are omitted. NA prevents
 # first differences from bridging any gaps in the official-only series.
 flags <- function(d,code,z) {
   rows <- d[Area.Code==5000 & Element.Code==code]
@@ -150,39 +151,39 @@ official <- function(label,z,good,min_pairs,group=NULL) {
   z <- z[,keep]
   regress(label,log(colMeans(z,na.rm=TRUE)),sd_cols(diff(z)),group[keep])
 }
-qty <- series(tr,5910,"t",pattern=".*")
-val <- series(tr,5922,"1000 USD",pattern=".*")
-ids <- common(qty,val)
-all_prices <- val[,ids]/qty[,ids]*deflator
-alt <- !ids %in% c(109,1232,1849,1902)
 cpi_name <- "historical-cpi-u-202512.xlsx"
 paths <- c(input(cpi_name), input(file.path("Other stuff",cpi_name)))
-cpi_fit <- NULL
+cpi_deflator <- NULL
 if(any(file.exists(paths))) {
   cpi <- readxl::read_xlsx(paths[file.exists(paths)][1],sheet="Index Averages",
                            col_names=FALSE,.name_repair="minimal")
   ci <- as.numeric(cpi[[5]][match(years,cpi[[2]])])
   stopifnot(all(is.finite(ci) & ci>0))
-  cpi_fit <- fit("CPI-U",exports/deflator*(mean(ci[years %in% 2014:2016])/ci),group=prefix)
-} else warning("Skipping the CPI-U row only. Missing ",cpi_name,immediate.=TRUE)
+  cpi_deflator <- mean(ci[years %in% 2014:2016])/ci
+} else warning("Skipping CPI-U checks. Missing ",cpi_name,immediate.=TRUE)
 good <- flags(tr,5910,exports) & flags(tr,5922,exports)
-d <- diff(exports)
-keep <- !years %in% c(1973,1974,2007,2008)
-adjacent <- keep[-1] & keep[-length(keep)]
-pc <- svd(scale(d),nu=1,nv=0)$u
-centered <- scale(d,scale=FALSE)
-resid_pc <- centered - pc %*% crossprod(pc,centered)
-price_row <- function(label,disp,mu=colMeans(exports)) regress(label,log(mu),disp,prefix)
-prices <- rbind(results[1,],fit("All complete",all_prices),fit("Alternative",all_prices[,alt]),
-  cpi_fit,price_row("MAD",apply(d,2,mad)),
-  price_row("Trimmed SD",apply(d,2,function(x) sd(sort(x)[7:57]))),
-  price_row("Exclude spikes",sd_cols(d[adjacent,]),colMeans(exports[keep,])),
-  official("Official only",exports,good,2,prefix),
-  official("Official throughout",exports,good,63,prefix),
-  price_row("PC1 removed",sd_cols(resid_pc)),
-  price_row("Change SD / mean",sd_cols(d)/colMeans(exports)),
-  price_row("Log changes",sd_cols(diff(log(exports)))))
-show_fits("Table 1",prices)
+# Table 1A. Each column uses its own Figure 1 sample. Keep that sample
+# fixed in the shorter window. All models use the log mean LEVEL on x.
+price_checks <- function(z,yr,group=NULL,short=FALSE) {
+  stopifnot(nrow(z)==length(yr),all(is.finite(z)),all(z>0))
+  where <- match(yr,years)
+  check <- fit("SD",z,group=group)
+  if(short) check <- rbind(check,fit("2005-2024",z[yr>=2005,,drop=FALSE],group=group))
+  if(!is.null(cpi_deflator)){
+    alt <- z * (cpi_deflator[where]/deflator[where])
+    check <- rbind(check,fit("CPI-U",alt,group=group))
+  }
+  x <- log(colMeans(z))
+  rbind(check,regress("MAD",x,apply(diff(z),2,mad),group),
+        regress("Log changes",x,sd_cols(diff(log(z))),group))
+}
+price_world <- rbind(
+  data.frame(measure="Export",price_checks(exports,years,prefix,TRUE)),
+  data.frame(measure="Producer",price_checks(kg,later,short=TRUE)),
+  data.frame(measure="Per ha",price_checks(ha,later,short=TRUE)))
+show_fits("Table 1A",price_world)
+# Only exports have official observations for both numerator and denominator.
+show_fits("Official export values and quantities",official("Official only",exports,good,2,prefix))
 
 # Table 2A. Use the mean yield level for the horizontal axis in each trend check.
 trend <- function(k) lm.fit(cbind(1,poly(years,k)),yields)$residuals
@@ -195,9 +196,8 @@ world_yield <- rbind(results[4,],fit("Levels",yields,"levels"),
   official("Official only",yields,flags(q,5412,yields),10),
   fit("Exclude strong trends",yields[,trend_R2<.95]),
   fit("Levels 2004-13",short,"levels"),fit("Changes 2004-13",short))
-show_fits("Table 2A",world_yield)
 
-# Table 2B. Match areas and yields by country and crop. Exclude the China
+# Tables 1B and 2B. Match by country and crop. Exclude the China
 # aggregate (351) to avoid counting its component areas twice.
 national <- q[Area.Code<5000 & Area.Code!=351 & startsWith(Item.Code..CPC.,"'01")]
 areas <- national[Element.Code==5312]
@@ -208,6 +208,36 @@ ix <- match(keys(areas),keys(output))
 columns <- paste0("Y",years)
 A <- t(as.matrix(areas[,..columns]))
 Y <- t(as.matrix(output[ix,..columns]))
+
+# Table 1B. Repeat the price checks within each eligible crop. Reapply
+# the completeness and mean area screens separately in each time window.
+aligned <- function(d,code,unit) {
+  rows <- d[Element.Code==code]
+  stopifnot(!anyDuplicated(keys(rows)),all(rows$Unit==unit))
+  t(as.matrix(rows[match(keys(areas),keys(rows)),..columns]))
+}
+Q <- aligned(national,5510,"t")
+V <- aligned(v,57,"1000 USD")
+P <- V/Q * deflator
+P[!is.finite(P) | V<=0 | Q<=0] <- NA_real_
+country_price <- function(first,last) {
+  k <- years>=first & years<=last
+  ok <- which(colMeans(A[k,])>=10000 & is.finite(colMeans(P[k,])))
+  groups <- split(ok,areas$Item.Code[ok])
+  rbindlist(lapply(groups[lengths(groups)>=20],function(i){
+    tab <- price_checks(P[k,i,drop=FALSE],years[k])
+    data.table(first,last,crop_id=areas$Item.Code[i[1]],tab)
+  }))
+}
+price_fits <- rbindlist(Map(country_price,c(1991,2005,2004,2015),c(2024,2024,2013,2024)))
+stopifnot(!anyDuplicated(price_fits,by=c("first","last","crop_id","panel")),
+          all(price_fits$N>=20))
+country_prices <- price_fits[,.(crops=.N,pairs=sum(N),median=median(slope),
+  q25=quantile(slope,.25),q75=quantile(slope,.75)),by=.(first,last,panel)]
+stopifnot(identical(country_prices[panel=="SD",crops],c(30L,35L,42L,36L)),
+          all(country_prices[panel=="SD",pairs]==c(944,1255,1681,1347)))
+show_fits("Table 1B",as.data.frame(country_prices))
+show_fits("Table 2A",world_yield)
 country_summary <- function(first,last) {
   period <- years>=first & years<=last
   n <- sum(period)

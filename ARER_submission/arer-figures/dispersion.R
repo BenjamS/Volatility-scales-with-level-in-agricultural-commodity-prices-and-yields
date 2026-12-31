@@ -5,7 +5,7 @@ base <- "ARER_submission/stage3"
 working <- "ARER_submission/arer-figures"
 args <- commandArgs(TRUE)
 dest <- if(length(args)) args[1] else file.path(working,"plots")
-targets <- file.path(dest,c("figure-3.pdf","dispersion-eight.pdf"))
+targets <- file.path(dest,c("figure-3-unit-values.pdf","dispersion-eight.pdf"))
 # In place, update only the working Figure 3. The alternative is for preview runs.
 stopifnot(dir.exists(dest),length(args)<=1)
 preview <- normalizePath(dest)!=normalizePath(file.path(working,"plots"))
@@ -56,7 +56,7 @@ for(i in 1:4){
  check(apply(diff(z),2,sd),list(ex$change,ha$sd,kg$sd,yd$sd_change)[[i]])
 }
 check(apply(log(p),2,sd),ex$s)
-titles <- c("Export price (USD/kg)","Production value (USD/ha)","Producer price (USD/kg)","Yield (t/ha)")
+titles <- c("Export unit value (USD/kg)","Production value (USD/ha)","Producer price (USD/kg)","Yield (t/ha)")
 calc <- function(i,right){
  z <- series[[i]]
  data.frame(x=colMeans(log(z)),y=apply(if(right) diff(z)/z[-nrow(z),] else log(z),2,sd))

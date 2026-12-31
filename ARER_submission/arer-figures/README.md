@@ -1,6 +1,6 @@
 # Figures and yield data quality
 
-[Figures 1 and 2 with captions](plots/figures-with-captions.pdf) · [Caption text](plots/captions.md) · [Estimates](plots/panel-estimates.csv) · [Figure 3](plots/figure-3.pdf)
+[Figures 1 and 2 with captions](plots/figures-with-captions.pdf) · [Caption text](plots/captions.md) · [Estimates](plots/panel-estimates.csv) · [Figure 3](plots/figure-3-unit-values.pdf)
 
 ## Reading the figures
 
@@ -21,7 +21,7 @@
 - **Figure 1D** uses the SD of annual changes in real producer prices over 1991–2024. Shapes encode production quantity flags. Gross production values are flagged estimated throughout. The red World diamonds are excluded from the counts and fits.
 - **Figure 2C** uses the SD of yield levels over 2004–2013. Shapes encode yield flags. For cassava, the slope is 1.295 across 43 national series and 0.717 across the 27 with official observations throughout. The change in coverage matters when comparing these fits.
 - **Color** identifies custom geographic groups in the country panels. The mapping in [figures.R](figures.R) groups North America, Europe, Australia and New Zealand together, separates East and Southeast Asia, and assigns Pakistan to South Asia. CWANA & Russia includes Central and West Asia, North Africa, Türkiye and Russia. Latin America and the Caribbean form one group. Sub-Saharan Africa forms another.
-- **Figure 3** shows the SD of log levels against the mean of log levels. The order is export price, production value per hectare, producer price per kg and yield. The vertical axis is logarithmic. The four panels report slopes and 95% intervals with CPC clustering for exports and HC3 standard errors elsewhere.
+- **Figure 3** shows the SD of log levels against the mean of log levels. The order is export unit value, production value per hectare, producer price per kg and yield. The vertical axis is logarithmic. The four panels report slopes and 95% intervals with CPC clustering for exports and HC3 standard errors elsewhere.
 
 ## Yield data quality
 

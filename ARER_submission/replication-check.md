@@ -35,16 +35,40 @@ The [demo](demo.R) reads raw files and prints results to the console. It require
 
 - `Production_Crops_Livestock_E_All_Data.csv`
 - `Value_of_Production_E_All_Data.csv`
-- `Trade_CropsLivestock_E_All_Data.csv` or the archived `Trade_CropsLivestock_E_All_Data_exportOnly.csv`. The full file takes precedence.
+- `Trade_CropsLivestock_E_All_Data.csv`, `Trade_World_exports.csv` from v1.3 or the archived `Trade_CropsLivestock_E_All_Data_exportOnly.csv`, in that order of preference.
 - `CMO-Historical-Data-Annual.xlsx` from the February 3, 2026 Pink Sheet. The demo uses the MUV index on the Annual Indices (Real) sheet.
-- `historical-cpi-u-202512.xlsx` in the same directory or its `Other stuff` subdirectory. The demo warns and omits the CPI-U row if this file is absent.
+- `historical-cpi-u-202512.xlsx` in the same directory or its `Other stuff` subdirectory. The demo warns and omits the CPI-U checks if this file is absent.
+
+## Current Table 1
+
+The project [demo.R](demo.R) prints the revised table. The script inside v1.3 reproduces the earlier export-only table. To reproduce the revised results from the archived inputs, run these commands from the repository root with 7-Zip and the R dependencies above.
+
+```sh
+(
+  set -e
+  work=$(mktemp -d)
+  unzip -q fluctuation-scaling-v1.3.zip '*/data/*' -d "$work"
+  inputs="$work/fluctuation-scaling-v1.3/data"
+  for archive in "$inputs"/Production_Crops*.7z "$inputs"/Value_of_Production*.7z
+  do
+    7z x -o"$inputs" "$archive"
+  done
+  Rscript --vanilla ARER_submission/demo.R "$inputs"
+)
+```
+
+- Panel A fixes the Figure 1 samples within columns. The 2005–2024 row recomputes means and SDs from the shorter series. The two production columns share the same 151 crops. Exports retain their own 304 products.
+- Panel B applies the country and crop screens anew for each period. The same country–crop pairs enter all checks within that period. The bracketed numbers are quartiles of the baseline crop slopes. The log-change check in both panels still uses log arithmetic mean level as the predictor.
+- The two input sources gave identical printed results. All 143 baseline and 108 previously calculated CPI-U country slopes matched the archived results within 1e-10. The export-only flag check is reported in the text. All gross production values are flagged estimated, so an equivalent restriction is unavailable for the other measures.
+
+## Checks on the earlier export-only Table 1
 
 I tested the project data and also the three unpacked Git archives with both workbooks added. Both runs passed the following comparisons.
 
 - All 16 fitted panels in Figures 1 and 2 matched the sample sizes, slopes, R² and adjusted R² in [panel-estimates.csv](arer-figures/plots/panel-estimates.csv) within 0.0000001.
 - Figure 2B matched all ten [window summaries](stage3/world-windows/summary.csv), including window counts and the minimum, median and maximum slopes for each measure and length.
 - All four Figure 3 slopes and confidence intervals matched the [displayed figure](arer-figures/plots/figure-3.pdf) at its printed precision.
-- All 12 price rows, nine world yield rows and six country yield rows matched the printed results in [arer.qmd](arer.qmd).
+- All 12 price rows, nine world yield rows and six country yield rows matched the manuscript at the time of the v1.3 check.
 
 The archived export extract contains rounding differences in 11,264 annual values or quantities across the World records. The headline slope changes from 0.9999169135 to 0.9999169174. No reported figure estimate or table result changed at the precision checked.
 

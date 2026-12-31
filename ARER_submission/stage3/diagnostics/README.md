@@ -1,6 +1,6 @@
 # Editorial check · Fluctuation scaling and the lognormal interpretation
 
-The three-panel plot below is exploratory. [Manuscript Figure 3](../../arer-figures/plots/figure-3.pdf) shows log-level dispersion for exports, production value per hectare, producer prices per kg and yields. Table 1 reports relative export price volatility.
+The three-panel plot below is exploratory. [Manuscript Figure 3](../../arer-figures/plots/figure-3-unit-values.pdf) shows log-level dispersion for exports, production value per hectare, producer prices per kg and yields. Table 1 reports relative volatility in export unit values.
 
 [Three-panel figure for discussion](scaling.pdf) · [Fits](results/fits.csv) · [Distributions](results/distribution.csv) · [Product diagnostics](results/items.csv)
 
