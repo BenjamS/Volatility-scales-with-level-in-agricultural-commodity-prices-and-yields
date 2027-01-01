@@ -192,7 +192,7 @@ trend_R2 <- 1-(sd_cols(trend(1))/sd_cols(yields))^2
 short <- yields[years %in% 2004:2013,]
 resid_row <- function(label,r) regress(label,log(colMeans(yields)),sd_cols(r))
 world_yield <- rbind(results[4,],fit("Levels",yields,"levels"),
-  resid_row("Linear",trend(1)),resid_row("Quadratic",trend(2)),resid_row("LOESS",smooth),
+  resid_row("Quadratic",trend(2)),resid_row("LOESS",smooth),
   official("Official only",yields,flags(q,5412,yields),10),
   fit("Exclude strong trends",yields[,trend_R2<.95]),
   fit("Levels 2004-13",short,"levels"),fit("Changes 2004-13",short))
@@ -248,8 +248,7 @@ country_summary <- function(first,last) {
   selected <- candidates[valid]
   z <- Y[period,selected]/1000
   mu <- colMeans(z)
-  spreads <- cbind(levels=sd_cols(z),changes=sd_cols(diff(z)),
-                   linear=sd_cols(lm.fit(cbind(1,seq_len(n)),z)$residuals))
+  spreads <- cbind(levels=sd_cols(z),changes=sd_cols(diff(z)))
   groups <- split(seq_along(mu),areas$Item.Code[selected])
   groups <- groups[lengths(groups)>=20]
   by_crop <- vapply(groups,function(i) {
@@ -258,7 +257,7 @@ country_summary <- function(first,last) {
       if(sum(ok)<20) return(NA_real_)
       unname(coef(lm(log(s[ok])~log(mu[i][ok])))[2])
     })
-  },numeric(3))
+  },numeric(ncol(spreads)))
   stopifnot(!anyNA(by_crop))
   data.frame(first,last,crops=length(groups),pairs=sum(lengths(groups)),
              as.list(apply(by_crop,1,median)))

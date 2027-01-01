@@ -49,25 +49,31 @@ The report concludes with brief remarks on the broader economic implications of 
 
 \clearpage
 
+# Data and methods
+
+I use annual FAOSTAT data [@FAOSTAT2026] covering 1961–2024 for export unit values and yields, and 1991–2024 for producer prices and production values per hectare. The global samples include only commodities with complete, strictly positive series over the respective observation periods. To minimize double counting of individual commodities and their aggregates, I restrict the export sample to individually classified products (those with Central Product Classification [CPC] codes beginning with a digit). The producer price and production value per hectare samples comprise the same set of crops (CPC division 01), selected independently of export coverage. For comparisons across countries, I require at least 20 countries or territories per crop, each with a mean harvested area of at least 10,000 ha.
+
+I calculate export unit values by dividing export value by export quantity and producer prices by dividing gross production value by production quantity. I additionally examine gross production value per hectare of harvested area, a measure combining producer prices and yields.
+
+All monetary series are deflated using the World Bank Manufactures Unit Value Index [@WB_MUV_2026] and expressed in constant 2014–2016 US dollars. Considerable shifts in level remain apparent in many of the deflated series. I therefore calculate means from levels and standard deviations from first differences, thereby largely confining the influence of sustained shifts in level on measured volatility to a small number of discrete transitions.
+
+Replicating and extending the FAOSTAT yield analysis of @doering2015taylor presents additional methodological challenges. In particular, secular trends in agricultural productivity complicate the separation of short-run fluctuations from long-run changes in yield level. Furthermore, some yield series, particularly those classified by FAOSTAT as estimated, exhibit unusually smooth trajectories that may understate interannual variability. Following @doering2015taylor, I screen country-level yield series for repeated and excessively rounded observations.
+
+For each series, I pair the arithmetic mean of levels ($\mu$) with the corresponding measure of volatility ($\sigma$). I examine the relationship between these quantities both across commodities at the global level and across countries within individual crops. In each case, I estimate the scaling exponent $a$ by ordinary least squares regression of $\log \sigma$ on $\log \mu$, such that $\sigma \propto \mu^a$. The corresponding variance exponent in Taylor’s law is $b=2a$. I calculate 95% confidence intervals using heteroskedasticity-consistent standard errors (HC3), except for export unit values, for which I use cluster-robust standard errors allowing for dependence within three-digit CPC commodity groups.
+
+Robustness checks on the estimated scaling relationships to alternative measures of volatility, observation periods, and FAOSTAT reporting flags, choice of deflator for prices, and alternative treatments of secular trends for yields are summarized in @tbl-price-robustness and @tbl-yield-robustness, with additional analyses presented in the supplementary material.
+
+I conducted all analyses in R 4.6.2 [@rRef] and produced the figures using base R graphics and ggplot2 [@rGg]. Codex Astra 6.3 High (OpenAI) helped me refine my original code and test sensitivity to trends, sample duration, and FAOSTAT reporting flags.
+
 # Empirical evidence of fluctuation scaling in agricultural commodity markets and yields
 
-To assess fluctuation scaling in agricultural commodity markets, I estimate log–log regressions of volatility on mean unit value both across commodities at the global level (@fig-scaling, panels A–C) and across countries within individual commodities (panel D). Remarkably, in both approaches the estimated slopes are generally close to unity, indicating approximately proportional scaling of volatility with mean unit value.
+Remarkably, agricultural commodity price volatility scales approximately proportionally with mean price level ($\sigma \propto \mu$), both across commodities globally and across countries within individual crops (@fig-scaling and Supplementary Figure B). Commodities with higher mean unit values tend to exhibit greater volatility (panels A and B), as do countries commanding higher mean farm gate prices for a given crop (panel D). The two approaches thus provide complementary perspectives on the same empirical regularity. The estimated slopes, adjusted $R^2$, and sample sizes are reported in each panel.
 
-The two approaches offer complementary perspectives on the same phenomenon. Globally (panels A-C), commodities with higher unit values tend to exhibit larger absolute fluctuations. For a given crop (panel D), producer prices likewise tend to fluctuate more in absolute terms in countries where they are higher on average. Particularly striking is the breadth of the relationship in panel A, which spans crops and animal products, food and nonfood commodities, and both raw and processed goods such as maize and maize flour. Robustness checks (@tbl-price-robustness) show that scaling remains approximately proportional for export unit values and producer prices across deflators, measures of absolute volatility, and observation periods. The exponents for production value per hectare are consistently lower.
+Also noteworthy is the breadth of the relationship in panel A, which spans crops and animal products, food and nonfood commodities, and both raw and processed goods, including maize and maize flour. Interestingly, fluctuation scaling also extends to the gross value of agricultural production per hectare (panel C), a measure combining producer prices and yields, although the estimated relationship is somewhat sublinear.
 
-To assess fluctuation scaling in yields, I fit one regression across crops globally (@fig-yields, panel A) and one per crop across countries (panel C), replicating and extending the ten-year analysis of @doering2015taylor. Both suggest sublinear scaling, with larger absolute but smaller relative fluctuations at higher yields. Secular trends (panel B) and the unusual smoothness of some estimated yield series make scaling harder to interpret for yields than for unit values. Robustness checks (@tbl-yield-robustness) show that the global exponent varies with the treatment of secular trends and that the median cross-country exponent can fall above or below unity depending on the observation period.
+Robustness checks (@tbl-price-robustness) indicate that scaling remains approximately proportional for export unit values and producer prices across alternative deflators, measures of absolute volatility, and observation periods. The corresponding exponents for production value per hectare are consistently lower.
 
-For each FAOSTAT series [@FAOSTAT2026], I pair the mean level ($\mu$) with the standard deviation ($\sigma$) of annual changes. In @fig-yields, panel C, $\sigma$ measures dispersion in levels. The OLS slope $a$ of $\log \sigma$ on $\log \mu$ is half the variance exponent in Taylor’s law ($b=2a$). I require at least 20 countries or territories per crop, each averaging at least 10,000 ha harvested annually. Smaller samples may partly explain wider confidence intervals.
-
-I used R 4.6.2 [@rRef] and ggplot2 [@rGg]. Codex Astra 6.3 High (OpenAI) helped me refine my original code and test sensitivity to trends, sample duration, and FAOSTAT reporting flags.
-
-## Commodity prices
-
-Across 304 commodities, volatility is approximately proportional to mean real export unit value ($\sigma \propto \mu$). The estimated slope is $1.000$ (95% confidence interval $0.926$–$1.074$, $R^2 = 0.831$) (@fig-scaling, panel A).
-
-I include complete, positive series for 1961–2024 with Central Product Classification (CPC) codes beginning with a digit. I calculate export unit values by dividing world export value by the quantity exported and deflate them using the World Bank Manufactures Unit Value Index [@WB_MUV_2026]. Restricting exports to years with official values and quantities and using only changes between consecutive qualifying years gives a slope of $0.993$ (95% confidence interval $0.923$–$1.063$).
-
-For 1991–2024, I divide gross production value by production quantity to obtain producer prices and by harvested area to obtain value per hectare (@fig-scaling, panels B and C). The two measures cover the same $151$ crops, selected independently of export coverage. The respective slopes are $0.962$ and $0.905$. Only the latter has a 95% confidence interval entirely below unity (@tbl-price-robustness, panel A). Across countries, the median producer price exponent is $0.926$ for 30 crops (@tbl-price-robustness, panel B, and Supplementary Table A). Panel D illustrates six crops. Each scatterplot in @fig-scaling and @fig-yields reports the slope, adjusted $R^2$, and sample size. @tbl-yield-robustness reports unadjusted $R^2$.
+Slightly superlinear scaling of producer price volatility in Latin America and the Caribbean, South Asia, and sub-Saharan Africa warrants further investigation. For the 54 crops common to all six regions and the World sample, these estimates move closer to unity and all six regional 95% confidence intervals include unity (Supplementary Figure C and Table C).
 
 ![Fluctuation scaling in agricultural prices and production values. Solid lines relate the SD of annual changes to the mean level by ordinary least squares on logarithmic axes. Panel A shows world export value per kg for 304 products in 1961–2024. B and C divide world gross production value by output and harvested area, respectively, for 151 crops in 1991–2024. D compares producer prices (gross production value per kg) across countries in 1991–2024. Red lines indicate a slope of 1 (dotted in A–C, dashed in D). In panels A-C, color and shape identify commodity group. In panel D, color identifies the region and shape indicates the FAOSTAT classification of production quantities (official throughout or mixed/other). CWANA denotes Central and West Asia and North Africa. All corresponding gross production values are classified by FAOSTAT as estimated. Red diamonds show the corresponding World observations from B, excluded from the country fits and sample counts. The World Bank Manufactures Unit Value Index converts dollar values to 2014–2016 US dollars.](arer-figures/plots/figure-1.pdf){#fig-scaling width=83% fig-pos="p" fig-alt="World slopes are 1.000 for export unit value, 0.962 for producer price and 0.905 for value per hectare. Six plots compare countries within crops. Red lines mark proportional scaling."}
 
@@ -119,13 +125,17 @@ Robustness of fluctuation scaling in export unit values, producer prices, and pr
 
 ## Agricultural yields
 
-Agricultural yields likewise exhibit fluctuation scaling (@fig-yields, panel A). Across 151 agricultural commodities with complete, positive global yield series over 1961–2024, the standard deviation of annual yield changes scales sublinearly with mean yield, with an estimated exponent of 0.774 (95% confidence interval 0.701–0.846, $R^2 = 0.748$). Thus, higher-yielding commodities generally exhibit greater absolute but lower relative interannual yield variability.
+Agricultural yields likewise exhibit fluctuation scaling, although the relationship is generally sublinear ($\sigma \propto \mu^a$, $0<a<1$), indicating that higher yields are associated with greater absolute but lower relative volatility (@fig-yields). As with prices, the relationships observed across crops globally (panel A) and across countries within individual crops (panel D) provide complementary perspectives on the same empirical regularity.
 
-Secular trends in agricultural productivity complicate the estimation of fluctuation scaling in yields. Such trends contribute to the variance of yield levels and may consequently influence the estimated scaling exponent. I therefore examine the sensitivity of the relationship to alternative treatments of trend and observation periods (@fig-yields, panel B, and @tbl-yield-robustness, panel A). Using undifferenced yield levels over the full observation period gives an exponent close to unity ($0.988$). Sublinear scaling is recovered under each of the alternative detrending procedures considered, with estimated exponents ranging from 0.774 to 0.906. Sublinear point estimates are also obtained from undifferenced yields over every consecutive ten-year interval within the observation period.
+Replicating the FAOSTAT analysis of @doering2015taylor for wheat, rice, and potatoes over 2004–2013 using the current release of the database, I recover significantly positive, sublinear scaling exponents for all three crops (panel D, top row).^[Applying the published criteria to the 2026 FAOSTAT extract yields different country counts for wheat and rice and a different range of mean yields for potatoes. These differences may account for the discrepancies in the estimated exponents. The November 2014 extract used by Döring et al. was unavailable for direct comparison (see Supplementary Material, p. 1).] I extend their analysis to all qualifying crops and observation periods ranging from 10 to 64 years. Over the original observation period, 51 crops meet the selection criteria, compared with 35 over the full 1961–2024 period. Panel D illustrates the original three crops alongside three additional crops selected to broaden geographic and commodity coverage. Corresponding plots and robustness checks for all 51 crops are provided in the Supplementary Material (Figure A and Table B1).
 
-To investigate whether the relationship also holds across countries within individual crops, I replicate the FAOSTAT analysis of @doering2015taylor using the current release of the database (@fig-yields, panel C). These authors calculated temporal means and variances of national yields for wheat, rice, and potatoes over 2004–2013, subsequently estimating a separate scaling relationship across countries for each crop. Applying their reported selection criteria, I recover significantly positive, sublinear standard-deviation exponents for all three crops ($0.448, 0.285,$ and $0.497,$ respectively), although the estimates differ somewhat from those originally reported.
+@doering2015taylor acknowledge the limitations of estimating national yield variances from ten annual observations. Longer records increase sample size but can amplify the influence of secular trends. To limit this influence, I measure volatility using the standard deviation of first differences.
 
-![Fluctuation scaling in agricultural yields. A relates the standard deviation of annual yield changes to mean yield across 151 crops with complete FAOSTAT World yield records in 1961–2024. B repeats the regressions for those crops using the standard deviation of levels or annual changes in every consecutive window of each length during 1961–2024. Symbols show median slopes. Bars show the full range across overlapping windows. Each 64-year estimate uses a single window. C adapts @doering2015taylor by plotting the standard deviation of yield levels against mean yield for 2004–2013. The top row shows the three crops they studied. The bottom row adds maize, cassava, and dry beans to broaden crop and geographic coverage. Each point represents a national series, colored by region. CWANA denotes Central and West Asia and North Africa. Circles and crosses indicate series flagged official (A) or estimated (E), respectively, in all ten years. Triangles identify all other series. Solid lines in A and C are ordinary least-squares fits on logarithmic axes. Red lines through each log–log centroid show slope 1 (dotted in A, dashed in C). Each fit in C includes all displayed flag categories and uses crop-specific axis limits. The slope a is half the variance exponent.](arer-figures/plots/figure-2.pdf){#fig-yields width=100% fig-pos="p" fig-alt="World yield fluctuations scale with exponent 0.774. The level-based exponent increases with window length, while the annual-change exponent stays near 0.77. Six plots show national yields by crop."}
+Across crops globally (@fig-yields, panel B), the median exponent for yield levels rises from $0.852$ for ten-year windows to $0.988$ over 64 years, while the median for first differences stays near $0.78$. Secular trends appear to matter less across countries within crops, where the median exponent for yield levels reaches only $0.855$ over 64 years (panel C). Remarkably, with volatility measured from first differences, the two approaches converge on nearly identical estimates over 1961–2024. The exponent across 151 crops globally is $0.774$, and the median of the 35 crop-specific exponents across countries is $0.769$ (@tbl-yield-robustness).
+
+The choice of observation period matters most for short windows (@tbl-yield-robustness). Across all 1,035 windows of at least 20 years, the median crop-specific exponent falls below unity in every window for levels and in all but one for first differences. Results are also sensitive to unusually smooth yield series, particularly common among FAOSTAT estimates.
+
+![Fluctuation scaling in agricultural yields. A relates the SD of annual yield changes to mean yield across 151 World crops in 1961–2024. B and C compare volatility measured from levels and annual changes over every consecutive window of each length. Each window yields one slope across the 151 crops in B and the median of crop-specific slopes across countries in C, where coverage varies. Symbols show medians across start dates and bars span the full range. Only one 64-year window is available. D follows @doering2015taylor in comparing the SD of yield levels with mean yield across countries in 2004–2013. The top row shows their three crops. Colors identify regions. CWANA denotes Central and West Asia and North Africa. Circles and crosses indicate yields flagged official or estimated throughout, respectively. Triangles denote other flag histories. Solid lines in A and D are log–log OLS fits. Red lines mark proportional scaling.](arer-figures/plots/figure-2-windows.pdf){#fig-yields width=83% fig-pos="p" fig-alt="The global yield level exponent rises toward unity with window length. The median across country regressions stays below unity. Annual changes give similar 64-year estimates of 0.774 and 0.769. Six scatterplots compare national yields."}
 
 \clearpage
 
@@ -143,7 +153,6 @@ Measure & Period & $N$ & Slope & 95\% CI & $R^2$ \\
 \midrule
 Annual changes & 1961--2024 & 151 & 0.774 & $[0.701, 0.846]$ & 0.748 \\
 Yield levels & 1961--2024 & 151 & 0.988 & $[0.928, 1.048]$ & 0.857 \\
-Linear trend residuals & 1961--2024 & 151 & 0.906 & $[0.827, 0.984]$ & 0.779 \\
 Quadratic trend residuals & 1961--2024 & 151 & 0.852 & $[0.779, 0.925]$ & 0.781 \\
 LOESS residuals & 1961--2024 & 151 & 0.798 & $[0.725, 0.870]$ & 0.761 \\
 Official observations only & 1961--2024 & 104 & 0.752 & $[0.663, 0.842]$ & 0.765 \\
@@ -153,18 +162,18 @@ Annual changes & 2004--2013 & 151 & 0.737 & $[0.659, 0.815]$ & 0.707 \\
 \bottomrule
 \end{tabular*}
 \par\medskip
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-\multicolumn{6}{@{}l}{\textbf{B\quad Across countries within crops, median slopes}} \\
+\multicolumn{5}{@{}l}{\textbf{B\quad Across countries within crops, median slopes}} \\
 \addlinespace
-Period & Crops & Country--crop pairs & Levels & Changes & Linear residuals \\
+Period & Crops & Country--crop pairs & Levels & Changes \\
 \midrule
-2004--2013 & 51 & 2,058 & 0.816 & 0.876 & 0.801 \\
-1994--2013 & 52 & 2,114 & 0.763 & 0.797 & 0.756 \\
-2015--2024 & 57 & 2,347 & 1.240 & 1.268 & 1.238 \\
-2005--2024 & 56 & 2,254 & 0.925 & 0.999 & 0.938 \\
-1991--2024 & 44 & 1,718 & 0.821 & 0.850 & 0.783 \\
-1961--2024 & 35 & 1,435 & 0.855 & 0.769 & 0.713 \\
+2004--2013 & 51 & 2,058 & 0.816 & 0.876 \\
+1994--2013 & 52 & 2,114 & 0.763 & 0.797 \\
+2015--2024 & 57 & 2,347 & 1.240 & 1.268 \\
+2005--2024 & 56 & 2,254 & 0.925 & 0.999 \\
+1991--2024 & 44 & 1,718 & 0.821 & 0.850 \\
+1961--2024 & 35 & 1,435 & 0.855 & 0.769 \\
 \bottomrule
 \end{tabular*}
 \par\smallskip
@@ -177,10 +186,6 @@ Panel B gives equal weight to each crop. Each regression requires at least 20 co
 
 Robustness of yield scaling across crops and within individual crops.
 :::
-
-I extend this analysis to all qualifying crops and observation periods of up to $64$ years. In doing so, I address the limitations associated with the small number of temporal observations per variance estimate acknowledged by @doering2015taylor, as well as the potential influence of secular trends and unusually smooth yield series. Over 1961–2024, $35$ crops meet the selection criteria, representing $1,435$ country–crop combinations. The median estimated scaling exponent across crops (@tbl-yield-robustness, panel B) is $0.769$ using annual yield changes, compared with 0.855 using yield levels and $0.713$ using deviations from crop- and country-specific linear trends.
-
-The estimated relationships exhibit appreciable heterogeneity across crops and sensitivity to the observation period, particularly over shorter intervals. Of the 1,035 overlapping observation periods of at least 20 years, all have median exponents below unity for yield levels and linear trend residuals, and all but one do so for annual changes. Estimates are also sensitive to the inclusion of FAOSTAT observations classified as estimated, among which unusually smooth yield series are disproportionately represented. These sensitivities qualify the generality of the sublinear relationship, although the positive association between yield level and absolute variability is widespread. Detailed crop-specific estimates and sensitivity analyses are provided in the Supplementary Material.
 
 \clearpage
 
@@ -295,3 +300,29 @@ The quadratic form $\mathbf{x}'H(\mathbf{x}) \mathbf{x}$ captures the local curv
 For a strictly concave production technology, the Hessian is negative definite, implying $\mathbf{x}' H(\mathbf{x}) \mathbf{x} < 0$. Under homogeneity, this condition corresponds to $0 < h < 1$, i.e., decreasing returns to scale. @eq-curvature therefore implies that curvature-and hence local input sensitivity-scales proportionately with yield level.
 
 In economic terms, higher-yield production regimes are inherently more sensitive to deviations of inputs from their optimal values, providing a heuristic basis for a yield level–stability tradeoff.
+
+
+
+
+
+
+
+
+<!-- Scraps: -->
+
+<!-- ## Methodological notes -->
+
+<!-- The underlying means and standard deviations were computed from FAO data over 1961–2024 (2026). The sample includes only commodities with complete, non-zero time series over the full -->
+<!-- period. [Any other selection criteria to mention?] Export unit values are calculated as export values divided by export quantities. Producer prices are calculated as Value of Agricultural Production divided by production. To check robustness to physical referent in which unit values are denominated, the producer "area price" (Value of Agriculutral Production divided by harvested area) was also inspected and found to exhibit the regularity. -->
+
+<!-- All monetary series are deflated using the World Bank Manufactures Unit Value Index [@WB_MUV_2026] and expressed in constant 2014–2016 US dollars. Considerable shifts in level remain apparent in many of the deflated series. I therefore calculate means from levels and standard deviations from first differences, thereby largely confining the influence of sustained shifts in level on measured volatility to a small number of discrete transitions. -->
+
+<!-- All analysis was conducted in R 4.6.2 [@rRef]; plots were created using the ggplot2 package [@rGg]. Codex Astra 6.3 High (OpenAI) helped me refine my original code and test sensitivity to trends, sample duration, and FAOSTAT reporting flags. -->
+
+<!-- ## Commodity prices -->
+
+<!-- Across 304 commodities, volatility is approximately proportional to mean real export unit value ($\sigma \propto \mu$). The estimated slope is $1.000$ (95% confidence interval $0.926$–$1.074$, $R^2 = 0.831$) (@fig-scaling, panel A). -->
+
+<!-- I include complete, positive series for 1961–2024 with Central Product Classification (CPC) codes beginning with a digit. I calculate export unit values by dividing world export value by the quantity exported and deflate them using the World Bank Manufactures Unit Value Index [@WB_MUV_2026]. Restricting exports to years with official values and quantities and using only changes between consecutive qualifying years gives a slope of $0.993$ (95% confidence interval $0.923$–$1.063$). -->
+
+<!-- For 1991–2024, I divide gross production value by production quantity to obtain producer prices and by harvested area to obtain value per hectare (@fig-scaling, panels B and C). The two measures cover the same $151$ crops, selected independently of export coverage. The respective slopes are $0.962$ and $0.905$. Only the latter has a 95% confidence interval entirely below unity (@tbl-price-robustness, panel A). Across countries, the median producer price exponent is $0.926$ for 30 crops (@tbl-price-robustness, panel B, and Supplementary Figure B). Panel D illustrates six crops. Each scatterplot in @fig-scaling and @fig-yields reports the slope, adjusted $R^2$, and sample size. @tbl-yield-robustness reports unadjusted $R^2$. -->

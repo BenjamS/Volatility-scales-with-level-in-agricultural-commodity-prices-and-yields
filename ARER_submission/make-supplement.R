@@ -1,6 +1,7 @@
 # Run from the project root with Rscript --vanilla ARER_submission/make-supplement.R NEW_FILE.pdf
 # Read the checked result tables. Output must be a new file.
 suppressPackageStartupMessages(library(data.table))
+if(!nzchar(Sys.which("qpdf"))) stop("Install qpdf to combine landscape tables with portrait pages.")
 args <- commandArgs(TRUE)
 if(length(args)!=1L || !grepl("[.]pdf$",args[1],ignore.case=TRUE) ||
    file.exists(args[1]) || !dir.exists(dirname(args[1]))) stop("Supply a new PDF filename.")
@@ -10,10 +11,8 @@ cw <- function(n) read_result("stage3/country-windows/results",n)
 ys <- function(n) read_result("stage3/yield-smoothness/results",n)
 fg <- function(n) read_result("arer-figures/data",n)
 allfits <- cw("crop-tables")
-win <- cw("windows")[variable=="yield"]
+win <- cw("windows")[variable=="yield" & measure %in% c("levels","changes")]
 replica <- cw("replication")
-old_flags <- ys("by_flag")
-old_quality <- fg("screen_summary")
 world <- ys("world")
 wf <- ys("world_flags")
 nat <- ys("country")[start==2004 & end==2013]
@@ -22,15 +21,14 @@ starts <- c(2004,1994,2015,2005,1991,1961)
 ends <- c(2013,2013,2024,2024,2024,2024)
 dated <- function(i) paste0(starts[i],"–",ends[i])
 period <- function(i) allfits[variable=="yield" & start==starts[i] & end==ends[i]]
-focus <- c(15,27,116,56,125,176)
-methods <- c("levels","changes","linear")
+methods <- c("levels","changes")
 # Manuscript checks use printed precision for all six national Table 2B rows.
-targets <- rbind(c(51,2058,.816,.876,.801),c(52,2114,.763,.797,.756),
-                 c(57,2347,1.240,1.268,1.238),c(56,2254,.925,.999,.938),
-                 c(44,1718,.821,.850,.783),c(35,1435,.855,.769,.713))
+targets <- rbind(c(51,2058,.816,.876),c(52,2114,.763,.797),
+                 c(57,2347,1.240,1.268),c(56,2254,.925,.999),
+                 c(44,1718,.821,.850),c(35,1435,.855,.769))
 for(i in 1:6) {
  d <- period(i)
- for(k in 1:3) {
+ for(k in seq_along(methods)) {
    u <- d[measure==methods[k]]
    stopifnot(!anyDuplicated(u$crop_id),nrow(u)==targets[i,1],sum(u$N)==targets[i,2],
              round(median(u$a),3)==targets[i,k+2],all(u$N>=20),all(abs(2*u$a-u$b)<1e-10))
@@ -42,7 +40,7 @@ stopifnot(round(median(price$a),3)==.926,
               rule%in%c("area_only","strict")][order(rule),median_a],3)==c(.883,.683)))
 stopifnot(nrow(world)==151,nrow(nat)==2058,nrow(price)==30,sum(price$N)==944,
           sum(price$upper<1)==1,price[upper<1,crop]=="Barley",all(price$lower<1),
-          !anyDuplicated(nat,by=c("country_id","crop_id")),nrow(win)==1540*3)
+          !anyDuplicated(nat,by=c("country_id","crop_id")),nrow(win)==1540*2)
 check_slope <- function(response,expected) {
  m <- lm(log(response)~log(mean_t_ha),world)
  stopifnot(round(unname(coef(m)[2]),3)==expected)
@@ -51,63 +49,36 @@ check_slope(world$sd_change,.774)
 check_slope(world$sd_level,.988)
 long <- win[years>=20]
 exception <- long[median_a>=1]
-stopifnot(nrow(long)==1035*3,nrow(exception)==1,exception$start==2003,
+stopifnot(nrow(long)==1035*2,nrow(exception)==1,exception$start==2003,
           exception$end==2023,exception$measure=="changes",round(exception$median_a,3)==1.002)
-# Compute Table D for all six windows. The original smoothness summaries
-# cover five windows. The 1994–2013 row uses the same rule and FAOSTAT flags.
 ledger <- as.data.table(read.csv(file.path(src,"stage3/country-windows/results/country_moments.csv.gz")))
 field <- file.path(dirname(src),"Data","Production_Crops_Livestock_E_All_Data.csv")
-raw <- fread(field,check.names=TRUE,select=c("Area Code","Item Code","Element Code",
-    paste0("Y",1961:2024),paste0("Y",1961:2024,"F")))[Element.Code==5412]
-setkey(raw,Area.Code,Item.Code)
-summaries <- lapply(1:6,function(i) {
- yrs <- starts[i]:ends[i]
- dat <- ledger[variable=="yield" & start==starts[i] & end==ends[i] & kept==TRUE]
- dat <- dat[,if(.N>=20) .SD,by=crop_id]
- rows <- raw[dat,on=.(Area.Code=country_id,Item.Code=crop_id),which=TRUE]
- stopifnot(!anyNA(rows),length(rows)==targets[i,2])
- vals <- as.matrix(raw[rows,paste0("Y",yrs),with=FALSE])/1000
- status <- as.matrix(raw[rows,paste0("Y",yrs,"F"),with=FALSE])
- dif <- vals[,-1]-vals[,-length(yrs)]
- stopifnot(max(abs(rowMeans(vals)-dat$mean))<1e-9,
-    max(abs(apply(dif,1,sd)-dat$changes))<1e-9,!anyNA(status))
- dat[,flag:=ifelse(rowSums(status=="A")==length(yrs),"official",
-             ifelse(rowSums(status=="E")==length(yrs),"estimated","other"))]
- dat[,smooth:=changes/mean<.01]
- f <- dat[,.(N=.N,small=sum(smooth)),by=.(status=flag)]
- ref <- period(i)[measure=="changes"]
- calculate <- function(d) d[,if(.N>=20) list(N=.N,a=unname(coef(lm(log(changes)~log(mean)))[2])),by=crop_id]
- full <- calculate(dat)[match(ref$crop_id,crop_id)]
- stopifnot(all(full$N==ref$N),max(abs(full$a-ref$a))<1e-8)
- sub <- calculate(dat[!(smooth & flag=="estimated")])
- z <- data.table(crops=nrow(sub),before=median(ref[crop_id%in%sub$crop_id,a]),after=median(sub$a))
- if(i!=2) {
-   of <- old_flags[start==starts[i] & end==ends[i]][match(f$status,status)]
-   oz <- old_quality[start==starts[i] & end==ends[i] & measure=="changes" & screen=="omit_smooth_E"]
-   stopifnot(all(of$N==f$N),all(of$small==f$small),z$crops==oz$crops,
-       abs(z$before-oz$before)<1e-8,abs(z$after-oz$after)<1e-8)
- }
- list(counts=f,estimates=z)
-})
-rm(ledger,raw)
-# Same area codes as the main figure. The full sample adds eleven areas.
-regions <- list(
-  "East Asia" = c(41,110,116,117,141,214),
-  "N Amer/Eur/Aus/NZ" = c(33,231,10,156,162,211,229,11,57,255,80,27,98,167,54,63,67,68,79,84,97,104,106,119,126,150,154,173,174,146,183,199,198,203,210,230,3,256),
-  "Latin Am & Carib" = c(9,23,19,21,40,44,48,56,58,60,95,138,166,169,170,207,234,49,89,93,157,236,91),
-  "CWANA & Russia" = c(4,59,102,105,112,121,143,194,222,249,2,103,212,299,124,223,185,1,52,50,73,108,113,208,235,213),
-  "SE Asia" = c(28,101,115,120,131,171,176,216,237),
-  "South Asia" = c(16,18,100,149,38,165),
-  "Sub-Saharan Africa" = c(61,250,53,20,233,29,35,32,46,107,75,81,90,114,129,133,144,147,158,159,184,195,202,217,215,178,238,7,39,209,74,175,122,130,136,197,201,226,251,181,123)
-)
-regions[["Sub-Saharan Africa"]] <- c(regions[["Sub-Saharan Africa"]],37,45,137,193)
-regions[["Latin Am & Carib"]] <- c(regions[["Latin Am & Carib"]],109,177)
-regions[["Pacific islands"]] <- c(168,66,70,244,25)
+pr <- ledger[variable=="price" & start==1991 & end==2024 & kept & crop_id %in% price$crop_id]
+rm(ledger)
+qty <- fread(field,check.names=TRUE,select=c("Area Code","Item Code","Element Code",
+    paste0("Y",1991:2024,"F")))[Element.Code==5510]
+rows <- qty[pr,on=.(Area.Code=country_id,Item.Code=crop_id),which=TRUE]
+stopifnot(nrow(pr)==944,!anyNA(rows),!anyDuplicated(rows))
+flags <- as.matrix(qty[rows,paste0("Y",1991:2024,"F"),with=FALSE])
+pr[,status:=ifelse(rowSums(flags=="A")==34,1L,ifelse(rowSums(flags=="E")==34,3L,2L))]
+kg <- fg("kg")
+stopifnot(!anyNA(pr$status),all(price$crop_id %in% kg$id))
+for(id in price$crop_id) {
+ m <- lm(log(changes)~log(mean),pr[crop_id==id])
+ d <- price[crop_id==id]
+ stopifnot(nobs(m)==d$N,abs(coef(m)[2]-d$a)<1e-8,
+           abs(summary(m)$adj.r.squared-d$adj_R2)<1e-8)
+}
+source(file.path(src,"geography.R"))
+geography <- read_geography(src)
+regions <- geography$countries
 region_ids <- unlist(regions,use.names=FALSE)
 region_cols <- c("#1469C5","#8C4ABF","#008263","#E0620B","#374151","#CD489B","#C09504","#875329")
 
 stopifnot(!anyDuplicated(region_ids),all(nat$country_id%in%region_ids))
 nat[,reg:=rep(seq_along(regions),lengths(regions))[match(country_id,region_ids)]]
+pr[,reg:=rep(seq_along(regions),lengths(regions))[match(country_id,region_ids)]]
+stopifnot(!anyNA(pr$reg))
 nat[,status:=ifelse(official==10,1L,ifelse(estimated==10,3L,2L))]
 # Compact labels retain the commodity distinction. Tables follow the printed names.
 short <- function(x) {
@@ -205,7 +176,7 @@ page <- function(n,tag) {
  rule(36,color=teal,width=1.3)
  rule(752)
  label(31,768,"Fluctuation scaling in agricultural commodity markets and yields",9,muted)
- label(581,768,sprintf("%02d   /   14",n),9,teal,TRUE,1)
+ label(581,768,sprintf("%02d   /   12",n),9,teal,TRUE,1)
 }
 stripe <- function(y,h) rect(31,y-h/2,581,y+h/2,border=NA,col=rep(c(pale,"white"),length.out=length(y)))
 headtext <- function(y,s) label(31,y,s,14,teal,TRUE)
@@ -218,19 +189,20 @@ label(31,68,"Evidence of fluctuation scaling in agricultural",22,ink,TRUE)
 label(31,95,"commodity markets and yields",22,ink,TRUE)
 para(128,"The World regressions compare commodities. The national regressions compare countries and territories growing the same crop. Each observation pairs a time average with a standard deviation (SD). Neither comparison measures the effect of a change on an individual farm.",11,15)
 headtext(194,"Guide to the results")
-idx <- c("Producer prices across countries, 1991–2024","Mean yields and annual variability for 151 World crops",
+idx <- c("Mean yields and annual variability for 151 World crops",
          "National yield plots for all 51 qualifying crops, 2004–2013",
-         "Crop estimates for all six periods in Table 2B","Window length, reporting flags and unusually smooth series",
-         "Homogeneity and yield variability")
-y0 <- 218+(0:5)*17
-stripe(y0,17)
-label(39,y0,c("Table A","Table B","Figure A","Tables C1–C6","Figure B and Table D","Theory"),9,teal,TRUE)
+         "Crop estimates for all six periods in Table 2B",
+         "National producer price plots for all 30 qualifying crops, 1991–2024",
+         "Regional scaling and sensitivity to commodity coverage","Homogeneity and yield variability")
+y0 <- 212+(0:5)*16
+stripe(y0,16)
+label(39,y0,c("Table A","Figure A","Tables B1–B2","Figure B","Figure C and Table C","Theory"),9,teal,TRUE)
 label(161,y0,idx,9.5)
-right(573,y0,c("2","3","4–6","7–12","13","14"),10,ink,TRUE)
+right(573,y0,c("2","3–5","6–7","8–9","10–11","12"),10,ink,TRUE)
 headtext(334,"How to read the estimates")
 para(357,"The ordinary least squares (OLS) regression of log SD on log mean uses an intercept and equal weights. The SD exponent a is half the variance exponent b. At a = 1, SD is proportional to the mean. With a positive slope below one, absolute variability rises with the mean while relative variability falls.",10.5,14)
 para(410,"National samples require complete records for the outcome and harvested area, at least 10,000 ha harvested on average and at least 20 reporting units per crop. The overlapping China aggregate is excluded. For yields, a series is excluded if either the count of values divisible by 100 kg/ha or the count of identical adjacent pairs reaches 20% of the years. In ten years, each count must be below two.",10.5,14)
-para(477,"The 95% confidence intervals use heteroskedasticity-robust HC3 standard errors and a t critical value with N − 2 degrees of freedom. N counts reporting units. Intervals are pointwise. Shared shocks and uncertainty in the estimated means and SDs may affect inference.",10.5,14)
+para(477,"The 95% confidence intervals for national regressions use heteroskedasticity-robust HC3 standard errors and a t critical value with N − 2 degrees of freedom. N counts reporting units. Intervals are pointwise. Shared shocks and uncertainty in the estimated means and SDs may affect inference.",10.5,14)
 headtext(538,"Replicating the 2004–2013 comparison")
 para(561,"Döring et al. (2015, Table 1) used FAOSTAT data downloaded in 2014. Applying the same decade and screening rules to the 2026 extract gives the following estimates. Both b estimates are on the variance scale.",10,13)
 lab <- c("Crop","Published N","Current N","Published b","Current b","Current a","95% CI for a")
@@ -248,39 +220,8 @@ para(704,"FAOSTAT, Crops and livestock products and Value of agricultural produc
 para(728,"Döring, T. F., S. Knapp and J. E. Cohen (2015). Taylor’s power law and the stability of crop yields. Field Crops Research 183, 294–302.",8.5,10,col=muted)
 label(31,741,"R generated the figures from the study data using code developed with assistance from OpenAI Codex.",8.5,muted)
 
-# 2. Price extension.
-page(2,"TABLE A     /     FIGURE 1D")
-label(31,63,"Producer price scaling across countries",19,ink,TRUE)
-label(31,89,"1991–2024     ·     30 crops     ·     944 country–crop pairs     ·     Median a = 0.926",11,teal,TRUE)
-para(113,"Each row relates the SD of annual changes in real producer price to the mean price. The red line marks a = 1. The 95% interval includes one for 29 crops. Only barley has an interval wholly below one.",10.5,14)
-X <- function(z) 209+(z-.25)*142
-yy <- 178+(0:29)*16.55
-stripe(yy,16.55)
-label(37,154,"Crop",9,muted,TRUE)
-right(190,154,"N",9,muted,TRUE)
-for(i in c(.5,1,1.5)) {
- center(X(i),154,as.character(i),9,if(i==1)red else muted,TRUE)
- segments(X(i),yy[1]-9,X(i),tail(yy,1)+9,col=if(i==1)red else line,lty=if(i==1)2 else 1,lwd=1)
-}
-for(i in 1:3) right(c(425,521,573)[i],154,c("a","95% CI","R²")[i],9,muted,TRUE)
-rule(165)
-fitlabel(37,yy,price$nm,127,10)
-right(190,yy,price$N,9.5)
-segments(X(price$lower),yy,X(price$upper),yy,col=muted,lwd=1.2)
-points(X(price$a),yy,pch=ifelse(price$crop_id%in%focus,23,21),
-       bg=ifelse(price$crop_id%in%focus,rust,teal),col="white",cex=1.05,lwd=.65)
-right(425,yy,fmt(price$a),10,teal,TRUE)
-right(521,yy,ci(price),9.5)
-right(573,yy,fmt(price$R2),9.5)
-rule(669)
-points(37,684,pch=23,cex=1.1,bg=rust,col="white")
-label(48,684,"Six crops in Figure 1D",9,ink,TRUE)
-points(178,684,pch=21,cex=1.05,bg=teal,col="white")
-label(189,684,"Other qualifying crops",9,ink,TRUE)
-para(706,"Producer price is gross production value per kg, deflated to 2014–2016 USD with the World Bank MUV index. FAOSTAT classifies the production values as estimated. The World reference points in Figure 1D are excluded. The yield rounding and repetition screens do not apply to prices.",9.5,12,col=muted)
-
-# 3. The 151 World observations.
-page(3,"TABLE B     /     FIGURE 2A AND TABLE 2A")
+# 2. The 151 World observations.
+page(2,"TABLE A     /     FIGURE 2A AND TABLE 2A")
 label(31,63,"World yield levels and annual changes",19,ink,TRUE)
 label(31,87,"1961–2024     ·     151 crops     ·     64 levels and 63 changes per crop",11,teal,TRUE)
 para(109,"Each crop contributes one point to Figure 2A. Both columns are in tonnes per hectare. SD is the sample standard deviation of annual yield changes. The horizontal axis uses the mean of the original levels.",10,13)
@@ -300,7 +241,7 @@ for(i in 1:3) {
 rule(697)
 para(713,"The slope across the 151 crops is 0.774. Among the 104 with at least ten adjacent pairs of official observations, the slope is 0.767 using their full histories and 0.752 using only official levels and adjacent official pairs. Long commodity names are abbreviated.",9.5,12,col=muted)
 
-# 4–6. Full extension of Figure 2C. Every eligible country point is drawn.
+# 3–5. Full extension of Figure 2D. Every eligible country point is drawn.
 ticks <- function(r,m=3) {
  values <- sort(as.vector(outer(c(1,2,5),10^(-6:5))))
  v <- values[values>=r[1] & values<=r[2]]
@@ -308,17 +249,20 @@ ticks <- function(r,m=3) {
  v[unique(round(seq(1,length(v),length.out=min(m,length(v)))))]
 }
 ticktext <- function(x) vapply(x,function(k)format(k,scientific=FALSE,trim=TRUE),"")
-panel <- function(j,l,top) {
- d <- first[j]
- v <- nat[crop_id==d$crop_id]
+panel <- function(j,l,top,is_price=FALSE) {
+ d <- if(is_price) price[order(nm)][j] else first[j]
+ v <- if(is_price) pr[crop_id==d$crop_id] else nat[crop_id==d$crop_id]
  stopifnot(nrow(v)==d$N)
  fitlabel(l,top,d$nm,145,10,ink,TRUE)
  right(l+172,top,paste0("N = ",d$N),8.5,muted)
  label(l,top+12,paste0("a = ",fmt(d$a),"     Adj. R² = ",fmt(d$adj_R2)),8.5,teal,TRUE,face=thin)
- x <- log(v$mean_t_ha)
- y <- log(v$sd_level)
- xr <- range(x)+c(-1,1)*diff(range(x))*.07
- yr <- range(y)+c(-1,1)*diff(range(y))*.1
+ x <- log(if(is_price) v$mean else v$mean_t_ha)
+ y <- log(if(is_price) v$changes else v$sd_level)
+ ref <- if(is_price) kg[id==d$crop_id]
+ xr <- range(x,if(is_price) log(ref$mu))
+ yr <- range(y,if(is_price) log(ref$sd))
+ xr <- xr+c(-1,1)*diff(xr)*.07
+ yr <- yr+c(-1,1)*diff(yr)*.1
  X <- function(z) l+26+144*(z-xr[1])/diff(xr)
  Y <- function(z) top+77-56*(z-yr[1])/diff(yr)
  xt <- ticks(exp(xr))
@@ -351,11 +295,9 @@ panel <- function(j,l,top) {
       points(xx,yy,pch=c(21,24)[k],bg=colors,col="white",cex=c(.68,.72)[k],lwd=.5)
    }
  }
+ if(is_price) points(X(log(ref$mu)),Y(log(ref$sd)),pch=23,bg=red,col="white",cex=1.05,lwd=.7)
 }
-for(s in 1:3) {
- page(s+3,paste0("FIGURE A     /     PART ",s," OF 3     /     FIGURE 2C"))
- label(31,61,"National yield variability within crops",18,ink,TRUE)
- label(31,82,"2004–2013     ·     Mean yield on the horizontal axis and SD of yield levels on the vertical axis, both in t/ha",10,teal,TRUE)
+region_key <- function() {
  for(j in 1:8) {
    left <- c(36,167,324,452)[1+(j-1)%%4]
    y <- 102+14*((j-1)%/%4)
@@ -363,6 +305,12 @@ for(s in 1:3) {
    label(left+7,y,names(regions)[j],8.5,ink)
  }
  rule(129)
+}
+for(s in 1:3) {
+ page(s+2,paste0("FIGURE A     /     PART ",s," OF 3     /     FIGURE 2D"))
+ label(31,61,"National yield variability within crops",18,ink,TRUE)
+ label(31,82,"2004–2013     ·     Mean yield on the horizontal axis and SD of yield levels on the vertical axis, both in t/ha",10,teal,TRUE)
+ region_key()
  for(k in 1:17) panel((s-1)*17+k,31+187*((k-1)%%3),144+97*((k-1)%/%3))
  l <- 406
  label(l,630,"Reading the points and lines",9,teal,TRUE)
@@ -375,107 +323,195 @@ for(s in 1:3) {
  segments(l,699,l+22,699,col=red,lwd=1.2,lty="22")
  label(l+28,699,"Slope of one",8.5)
  rule(716)
- para(728,"Each point is a country or territory. Both axes are logarithmic with crop-specific limits. The dashed line passes through the log–log centroid. Table C1 reports intervals. CWANA denotes Central and West Asia and North Africa.",8.5,11,col=muted)
+ para(728,"Each point is a country or territory. Both axes are logarithmic with crop-specific limits. The dashed line passes through the log–log centroid. Table B1 reports intervals. CWANA denotes Central and West Asia and North Africa.",8.5,11,col=muted)
 }
 
-# 7–12. One crop table per period with all three measures from Table 2B.
-for(i in 1:6) {
- d <- period(i)
- page(6+i,paste0("TABLE C",i,"     /     TABLE 2B"))
- label(31,63,paste("Yield scaling across countries,",dated(i)),18,ink,TRUE)
- label(31,87,sprintf("%d crops     ·     %s country–crop pairs     ·     %d annual observations per series",
-        targets[i,1],count(targets[i,2]),ends[i]-starts[i]+1),10.5,teal,TRUE)
- v <- d[measure=="levels"][order(nm)]
- n <- nrow(v)
- h <- min(12.5,515/n)
- y <- 155+seq_len(n)*h
- sz <- if(n>=50)8 else 9
- stripe(y,h)
- label(36,138,"Crop",9,ink,TRUE)
- right(167,138,"N",9,ink,TRUE)
- rule(152)
- fitlabel(36,y,v$nm,107,sz)
- right(167,y,v$N,sz,muted)
+# 6–7. Landscape tables preserve the same rows across both sets of windows.
+# Insert the two pages after Figure A once the portrait PDF is complete.
+portrait <- dev.cur()
+wide <- tempfile(fileext=".pdf")
+cairo_pdf(wide,width=11,height=8.5,pointsize=10,family="Fira Sans",onefile=TRUE)
+crop_rows <- unique(rbindlist(lapply(1:6,function(i) period(i)[,.(crop_id,nm)])))[order(nm)]
+stopifnot(!anyDuplicated(crop_rows$crop_id),!anyDuplicated(crop_rows$nm),nrow(crop_rows)==59)
+for(block in 1:2) {
+ par(mar=rep(0,4),xaxs="i",yaxs="i",fg=ink,col=ink,lend="butt",family="Fira Sans")
+ plot.new()
+ plot.window(c(0,792),c(612,0))
+ label(24,16,"SUPPLEMENTARY MATERIAL",9,teal,TRUE)
+ right(768,16,paste0("TABLE B",block,"     /     TABLE 2B"),9,muted,TRUE)
+ rule(26,24,768,teal,1.2)
+ label(24,43,"Yield scaling across countries within crops",15,ink,TRUE)
+ right(768,44,"SD exponent a     ·     95% confidence interval     ·     R²",9,muted)
+ h <- 7.8
+ y <- 101+(0:58)*h
+ rect(24,y-h/2,768,y+h/2,col=rep(c(pale,"white"),length.out=length(y)),border=NA)
+ label(27,89,"Crop",8,ink,TRUE)
+ fitlabel(27,y,crop_rows$nm,106,7.5)
+ rule(96,24,768)
+ rule(559,24,768)
+ label(27,567,"Median across crops",8,teal,TRUE)
  for(j in 1:3) {
-   u <- d[measure==methods[j]][match(v$crop_id,crop_id)]
-   stopifnot(all(u$N==v$N))
-   left <- 174+136*(j-1)
-   color <- c(ink,teal,ink)[j]
-   center(left+67,113,c("Yield levels","Annual changes","Linear trend residuals")[j],10.5,color,TRUE)
-   rule(124,left+3,left+132,color,1.1)
-   right(left+29,138,"a",9,color,TRUE)
-   center(left+71,138,"95% CI",9,color,TRUE)
-   right(left+131,138,"R²",9,color,TRUE)
-   right(left+29,y,fmt(u$a),sz,color,TRUE)
-   center(left+71,y,ci(u),sz,ink)
-   right(left+131,y,fmt(u$R2),sz,muted)
-   if(j>1) segments(left,128,left,tail(y,1)+h/2,col=line,lwd=.75)
+   i <- 3*(block-1)+j
+   d <- period(i)
+   left <- 135+(j-1)*211
+   label(left+4,61,dated(i),10,ink,TRUE)
+   right(left+207,61,sprintf("%d crops   ·   %s country–crop pairs",targets[i,1],count(targets[i,2])),8,muted)
+   rule(69,left+3,left+208,teal,1.1)
+   right(left+15,89,"N",8,muted,TRUE)
+   v <- d[measure=="levels"][match(crop_rows$crop_id,crop_id)]
+   ok <- !is.na(v$N)
+   stopifnot(sum(ok)==targets[i,1],sum(v$N[ok])==targets[i,2])
+   right(left+15,y[ok],v$N[ok],7.5,muted)
+   if(any(!ok)) right(left+15,y[!ok],"—",7.5,muted)
+   segments(left,55,left,573,col=line,lwd=.8)
+   for(k in 1:2) {
+     u <- d[measure==methods[k]][match(crop_rows$crop_id[ok],crop_id)]
+     stopifnot(all(u$N==v$N[ok]),all(is.finite(u$a)))
+     x <- left+18+(k-1)*96
+     color <- c(ink,teal)[k]
+     center(x+48,78,c("Yield levels","Annual changes")[k],8.5,color,TRUE)
+     right(x+21,89,"a",7.5,color,TRUE)
+     center(x+49,89,"95% CI",7.5,muted,TRUE)
+     right(x+93,89,"R²",7.5,muted,TRUE)
+     right(x+21,y[ok],fmt(u$a),7.5,color,TRUE)
+     center(x+49,y[ok],ci(u),7.5,ink)
+     right(x+93,y[ok],fmt(u$R2),7.5,muted)
+     right(x+21,567,fmt(median(u$a)),8.5,teal,TRUE)
+     segments(x-1,73,x-1,555,col=line,lwd=.6)
+   }
  }
- last <- tail(y,1)+h/2
- rule(last)
- label(36,last+14,"Median across crops",9,teal,TRUE)
- for(j in 1:3) right(203+136*(j-1),last+14,fmt(median(d[measure==methods[j],a])),10,teal,TRUE)
- rule(last+27)
- para(last+41,"All slopes relate log SD to log mean yield. Linear trends are fitted separately to each series. N counts reporting units. Intervals use HC3. R² is unadjusted. Medians give equal weight to each crop.",9,11,col=muted)
- if(i==1) {
-   label(31,last+65,"Among the 51 level slopes in Figure A, 50 are positive and 35 are below one. Fourteen intervals lie wholly below one.",9,teal,TRUE)
- } else if(last<630) {
-   u <- d[measure=="changes"]
-   label(31,last+78,"Annual changes",10,teal,TRUE)
-   para(last+98,sprintf("Of the %d crop-specific intervals, %d lie below one, %d include one and %d lie above one. The median is descriptive and does not impose a common exponent across crops.",n,sum(u$upper<1),sum(u$lower<=1 & u$upper>=1),sum(u$lower>1)),9.5,12,col=muted)
+ rule(575,24,768)
+ label(24,584,"N counts countries and territories. A dash indicates that the crop did not qualify for that window. Intervals use HC3 standard errors. Medians give each eligible crop equal weight.",8.5,muted)
+ rule(593,24,768)
+ label(24,602,"Fluctuation scaling in agricultural commodity markets and yields",8.5,muted)
+ right(768,602,sprintf("%02d   /   12",5+block),9,teal,TRUE)
+}
+invisible(dev.off())
+stopifnot(dev.cur()==portrait)
+
+# 8–9. Full extension of Figure 1D.
+for(s in 1:2) {
+ page(7+s,paste0("FIGURE B     /     PART ",s," OF 2     /     FIGURE 1D"))
+ label(31,61,"National producer price variability within crops",18,ink,TRUE)
+ label(31,82,"1991–2024     ·     Mean real price on the horizontal axis and SD of annual changes on the vertical axis, both in USD/kg",10,teal,TRUE)
+ region_key()
+ for(k in 1:15) panel((s-1)*15+k,31+187*((k-1)%%3),144+101*((k-1)%/%3),TRUE)
+ rule(641)
+ label(31,657,"FAOSTAT production quantity flags",9,teal,TRUE)
+ for(i in sort(unique(pr$status))) {
+   points(36,660+13*i,pch=c(21,24,4)[i],bg=ink,col=ink,cex=.8)
+   label(47,660+13*i,c("Official every year","Mixed or other flags","Estimated every year")[i],9)
  }
+ label(253,657,"Fit and references",9,teal,TRUE)
+ segments(253,673,278,673,col=ink,lwd=1.5)
+ label(284,673,"OLS fit",9)
+ segments(253,686,278,686,col=red,lwd=1.3,lty="22")
+ label(284,686,"Slope of one",9)
+ points(420,673,pch=23,bg=red,col=red,cex=.9)
+ label(432,673,"World (excluded from fit)",9)
+ para(706,sprintf("Each circle or triangle represents a country or territory. Both axes are logarithmic with crop-specific limits. Prices are in 2014–2016 USD. For 29 of 30 crops, the 95%% confidence interval for a includes unity. The sole exception is barley (a = %s, 95%% CI %s).",fmt(price[crop=="Barley",a]),ci(price[crop=="Barley"])),9,12,col=muted)
 }
-
-# 13. National windows and data quality.
-page(13,"FIGURE B AND TABLE D     /     SENSITIVITY")
-label(31,63,"How stable are the national yield estimates?",18,ink,TRUE)
-headtext(95,"Figure B. Median crop slopes by window length")
-para(116,"Each window gives a median exponent across crops. For each length, the solid line shows the median of those estimates across start dates. Shading shows their range. The dashed line marks proportional scaling.",10,13)
-for(j in 1:3) {
- v <- win[measure==methods[j],.(lo=min(median_a),mid=median(median_a),hi=max(median_a)),by=years][order(years)]
- stopifnot(nrow(v)==55,min(v$lo)>.50,max(v$hi)<1.35)
- l <- 55+184*(j-1)
- X <- function(k) l+150*(k-10)/54
- Y <- function(a) 289-134*(a-.5)/.85
- center(l+75,156,c("Yield levels","Annual changes","Linear trend residuals")[j],11,ink,TRUE)
- ys0 <- c(.6,.8,1,1.2)
- segments(l,Y(ys0),l+150,Y(ys0),col=line,lwd=.8)
- right(l-5,Y(ys0),sprintf("%.1f",ys0),8.5,muted)
- xt <- c(10,20,30,40,50,64)
- center(X(xt),295,xt,8.5,muted)
- polygon(c(X(v$years),rev(X(v$years))),c(Y(v$lo),rev(Y(v$hi))),border=NA,col="#C8E5DF")
- segments(l,Y(1),l+150,Y(1),col=red,lty="32",lwd=1.25)
- lines(X(v$years),Y(v$mid),lwd=2,col=teal)
+# 10–11. Regional fits with all eligible items, then a common-item check.
+regdata <- function(n) read_result("stage3/regions/six",n)[
+  design %in% c("World","FAO areas") & window=="paper"]
+parts <- read_result("stage3/regions/six","membership")[design=="FAO areas"]
+stopifnot(setequal(parts$region,names(geography$areas)))
+for(key in names(geography$areas)) stopifnot(setequal(parts[region==key,area],geography$areas[[key]]))
+obs <- regdata("items")
+fits <- regdata("estimates")
+# Match Figure 1A–C. The production panels also classify kiwi fruit and triticale.
+categories <- c("Animal products","Cereals & roots","Fruit & vegetables",
+                "Industrial, feed & other","Pulses, nuts & oils","Sugar, spices & beverages")
+fills <- c("#2584BB","#F4B739","#2A9978","#737291","#B6549A","#C64A22")
+symbols_d <- c(21,24,22,23,25,4)
+groups <- unique(rbind(read_result("stage3/figure-options/results","groups")[,.(id,group)],
+                       kg[,.(id,group)],fg("ha")[,.(id,group)]))
+stopifnot(!anyDuplicated(groups$id))
+obs[,category:=match(groups$group[match(id,groups$id)],categories)]
+stopifnot(!anyNA(obs$category))
+commodity_points <- function(x,y,k,size) {
+ points(x,y,pch=symbols_d[k],bg=adjustcolor(fills,.82)[k],cex=size,
+        col=ifelse(k==6,fills[6],adjustcolor("#132F44",.8)),
+        lwd=ifelse(k==6,.95,.45))
 }
-center(306,313,"Years per window",10,ink,TRUE)
-para(334,"Each measure uses 1,540 overlapping windows. Among the 1,035 windows of at least 20 years, only the median for annual changes in 2003–2023 exceeds one (1.002). The range reflects date sensitivity. It narrows in part because fewer start dates are possible as windows lengthen.",10,13)
-headtext(393,"Table D. Estimated series with small annual changes")
-para(414,"A series is smooth here if the SD of annual changes is below 1% of mean yield. Each count gives smooth series divided by all series in that category. The last columns give median annual-change slopes before and after excluding smooth series estimated every year.",10,13)
-label(37,469,"Period",9,ink,TRUE)
-for(j in 1:6) right(c(186,277,366,438,505,573)[j],469,
-   c("Official","Mixed / other","Estimated","Crops kept","Before","After")[j],9,ink,TRUE)
-rule(480)
-yy <- 491+(0:5)*15.5
-stripe(yy,15.5)
-for(j in 1:6) {
- i <- j
- f <- summaries[[i]]$counts[match(c("official","other","estimated"),status)]
- z <- summaries[[i]]$estimates
- stopifnot(sum(f$N)==targets[i,2],nrow(z)==1)
- label(37,yy[j],dated(i),9.5,ink,TRUE)
- for(k in 1:3) right(c(186,277,366)[k],yy[j],paste(f$small[k],"/",count(f$N[k])),10,if(k==3)rust else ink)
- right(438,yy[j],z$crops,10)
- right(505,yy[j],fmt(z$before),10)
- right(573,yy[j],fmt(z$after),10,teal,TRUE)
+allareas <- c("SE Asia","CWANA & Russia","Latin Am & Carib","East Asia","South Asia","Sub-Saharan Africa")
+for(block in 1:2) {
+areas <- allareas[(block-1)*3+1:3]
+titles <- if(block==2) areas else c("Southeast Asia","CWANA & Russia","Latin America & Caribbean")
+codes <- c("1A","1B","1C","2A")
+metrics <- c("Export unit value","Producer price","Value per hectare","Yield")
+periods <- c("1961–2024","1991–2024","1991–2024","1961–2024")
+stopifnot(nrow(fits)==56,all(obs[,all(shared==(.N==7)),by=.(panel,id)]$V1))
+stopifnot(all(fits[sample=="shared" & panel %in% c("1A","1B") & region!="World",lower<1 & upper>1]),
+          all(fits[region=="Latin Am & Carib" & panel=="1B"][order(sample),round(a,3)]==c(1.104,1.039)))
+page(9+block,paste0("FIGURE C AND TABLE C     /     PART ",block," OF 2"))
+label(31,58,"Fluctuation scaling across commodities by region",17,ink,TRUE)
+para(75,"Each point pairs the mean level (horizontal) with the SD of annual changes (vertical) on logarithmic axes. Solid lines show OLS fits. Dashed lines have slope one. Brackets give pointwise 95% intervals for the slope a.",9.5,11)
+key_width <- widthof(categories,8.5,FALSE,thin)+11
+gap <- (550-sum(key_width))/5
+stopifnot(gap>2)
+key_x <- 31+c(0,cumsum(key_width[-6]+gap))
+commodity_points(key_x+4,rep(101,6),1:6,.86)
+label(key_x+11,101,categories,8.5,ink,face=thin)
+for(j in 1:3) center(123+185*(j-1),117,titles[j],10.5,ink,TRUE)
+for(i in 1:4) {
+  top <- 131+(i-1)*99
+  dd <- obs[panel==codes[i] & region %in% allareas]
+  label(31,top,paste0(codes[i],"    ",metrics[i],"   ·   ",periods[i],"   ·   ",
+    c("2014–16 USD/kg","2014–16 USD/kg","2014–16 USD/ha","t/ha")[i]),9,ink,TRUE)
+  xr <- range(log(dd$mu)); yr <- range(log(dd$sd))
+  xr <- xr+c(-1,1)*.045*diff(xr); yr <- yr+c(-1,1)*.06*diff(yr)
+  for(j in 1:3) {
+    l <- 31+185*(j-1)
+    d <- dd[region==areas[j]]
+    u <- fits[region==areas[j] & panel==codes[i] & sample=="all"]
+    x <- log(d$mu); y <- log(d$sd)
+    stopifnot(nrow(d)==u$N,abs(coef(lm(y~x))[2]-u$a)<1e-9)
+    label(l,top+12,sprintf("a = %.3f  [%.3f, %.3f]",u$a,u$lower,u$upper),8.5,teal,TRUE,face=thin)
+    right(l+177,top+12,paste0("N = ",u$N),8,muted)
+    X <- function(z) l+28+149*(z-xr[1])/diff(xr)
+    Y <- function(z) top+77-58*(z-yr[1])/diff(yr)
+    xt <- ticks(exp(xr)); yt <- ticks(exp(yr))
+    rect(l+28,top+19,l+177,top+77,col=pale,border=NA)
+    segments(X(log(xt)),top+19,X(log(xt)),top+77,col="white")
+    segments(l+28,Y(log(yt)),l+177,Y(log(yt)),col="white")
+    center(X(log(xt)),top+84,ticktext(xt),7.5,muted)
+    right(l+25,Y(log(yt)),ticktext(yt),7.5,muted)
+    for(slope in c(1,u$a)) {
+      z <- mean(x)+(yr-mean(y))/slope
+      z <- c(max(z[1],xr[1]),min(z[2],xr[2]))
+      lines(X(z),Y(mean(y)+slope*(z-mean(x))),lwd=1.25,
+            col=if(slope==1)red else ink,lty=if(slope==1)"32" else "solid")
+    }
+    commodity_points(X(x),Y(y),d$category,.58)
+  }
 }
-rule(579)
-para(594,"Official and estimated require the same flag every year. Before and after medians use the same crops, each retaining at least 20 countries or territories after exclusion. Country coverage can change.",9,12,col=muted)
-headtext(642,"What changes with the screen?")
-para(663,"In 2015–2024, 218 of 439 fully estimated series met the smoothness criterion, compared with 4 of 1,101 fully official series. Across the same 50 crops, excluding smooth estimated series reduced the median from 1.213 to 0.941. Because the exclusion depends on variability itself, the comparison cannot isolate the effect of FAO estimation.",10,13)
-para(717,"Over 1961–2024 the rounding and repetition rules also matter. A cutoff of two events throughout gives a median change slope of 0.683 (16 crops), the 20% rule gives 0.769 (35), and dropping both tests gives 0.883 (40).",9.5,12,col=muted)
-
-# 14. Directional curvature and the proportional shock model.
-page(14,"THEORY     /     YIELD SCALING")
+headtext(536,"Table C    Exponents for the same items across regions")
+cols <- c(193,252,343,444,574)
+label(36,556,"Measure",9,muted,TRUE)
+for(j in 1:5) right(cols[j],556,c("Common N","World",areas)[j],9,muted,TRUE)
+rule(564)
+stripe(574+15*(0:3),15)
+for(i in 1:4) {
+  y <- 574+15*(i-1)
+  u <- fits[panel==codes[i] & sample=="shared" & region%in%c("World",areas)]
+  stopifnot(uniqueN(u$N)==1,nrow(u)==4)
+  label(36,y,metrics[i],9.5)
+  right(cols[1],y,u$N[1],9.5)
+  for(j in 1:4) right(cols[j+1],y,fmt(u[region==c("World",areas)[j],a]),9.5)
+}
+rule(628)
+para(640,"For each measure, Table C retains only items with complete positive series in all six regions and the World sample. All 12 regional 95% intervals for export unit values and producer prices then include one. Export intervals use three-digit CPC clusters. Other intervals use HC3.",9,11.5)
+if(block==1) para(681,"I use FAOSTAT South-eastern Asia and combine Central America, South America and the Caribbean. CWANA & Russia combines Central Asia, Western Asia, Northern Africa, Iran, Afghanistan and Russia. Afghanistan lacks gross production values and enters only the export and yield analyses.",9,11.5)
+if(block==2) para(681,"East Asia uses FAOSTAT Eastern Asia. South Asia includes Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan and Sri Lanka. Iran and Afghanistan are assigned to CWANA & Russia. Sub-Saharan Africa combines Eastern, Middle, Southern and Western Africa.",9,11.5)
+if(block==2) {
+ east <- obs[region=="East Asia" & panel=="2A" & item!="Walnuts, in shell"]
+ stopifnot(nrow(east)==96,round(coef(lm(log(sd)~log(mu),east))[2],3)==.864)
+ para(721,"An unusually high early yield series affects the East Asian fit. FAOSTAT reports 40,050 tonnes of walnuts in shell on 25 ha in 1961. Omitting walnuts lowers the yield exponent from 0.928 to 0.864.",9,11.5)
+} else para(721,"I sum available matched components before forming ratios, including trade within regions. Regional yield is output divided by harvested area. Coverage varies over time, especially before separate records for former Soviet republics became available.",9,11.5)
+}
+# 12. Directional curvature and the proportional shock model.
+page(12,"THEORY     /     YIELD SCALING")
 label(31,63,"Homogeneity and yield variability",19,ink,TRUE)
 eq <- function(y,math) label(306,y,math,13,ink,FALSE,.5)
 para(92,"Let x denote effective inputs per hectare and y(x) the resulting yield. Assume that y is positive, twice differentiable and homogeneous of degree h, with 0 < h < 1. Let λ > 0 scale all inputs together.")
@@ -497,5 +533,8 @@ rule(644)
 headtext(665,"Comparison with the World estimates")
 para(689,"Across 151 crops in 1961–2024, the SD of yield levels gives a = 0.988 (95% CI 0.928–1.048). Trends can contribute to this SD. For annual changes, a = 0.774 (0.701–0.846). Relative variability thus falls with mean yield (log–log slope −0.226). The model with a constant ratio leaves that decline unexplained.")
 invisible(dev.off())
-stopifnot(file.copy(pdf_out,args[1],overwrite=FALSE))
+combined <- tempfile(fileext=".pdf")
+status <- system2("qpdf",c("--empty","--pages",shQuote(pdf_out),"1-5",shQuote(wide),"1-2",
+                           shQuote(pdf_out),"6-z","--",shQuote(combined)))
+stopifnot(status==0L,file.copy(combined,args[1],overwrite=FALSE))
 message("Wrote ",args[1])

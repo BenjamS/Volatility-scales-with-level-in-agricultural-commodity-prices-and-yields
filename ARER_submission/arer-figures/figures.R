@@ -94,19 +94,9 @@ ids <- c(15,27,116,56,125,176)
 names6 <- c("Wheat","Rice","Potatoes","Maize","Cassava","Dry beans")
 pr <- read("panel-1d")
 stopifnot(nrow(pr)==269, all(pr$value_E==34))
-# FAOSTAT area codes for the countries and territories in the price and yield panels.
-# Custom geographic groups shared by Figures 1D and 2C.
-# CWANA = Central and West Asia and North Africa. Include Türkiye, Russia,
-# Afghanistan, the South Caucasus and Cyprus. Pakistan belongs to South Asia.
-regions <- list(
-  "East Asia" = c(41,110,116,117,141,214),
-  "N Amer/Eur/Aus/NZ" = c(33,231,10,156,162,211,229,11,57,255,80,27,98,167,54,63,67,68,79,84,97,104,106,119,126,150,154,173,174,146,183,199,198,203,210,230,3,256),
-  "Latin Am & Carib" = c(9,23,19,21,40,44,48,56,58,60,95,138,166,169,170,207,234,49,89,93,157,236,91),
-  "CWANA & Russia" = c(4,59,102,105,112,121,143,194,222,249,2,103,212,299,124,223,185,1,52,50,73,108,113,208,235,213),
-  "SE Asia" = c(28,101,115,120,131,171,176,216,237),
-  "South Asia" = c(16,18,100,149,38,165),
-  "Sub-Saharan Africa" = c(61,250,53,20,233,29,35,32,46,107,75,81,90,114,129,133,144,147,158,159,184,195,202,217,215,178,238,7,39,209,74,175,122,130,136,197,201,226,251,181,123)
-)
+source(file.path(dirname(working),"geography.R"))
+geography <- read_geography(dirname(working))
+regions <- geography$countries[1:7]
 region_ids <- unlist(regions,use.names=FALSE)
 nat <- read("panel-2c")
 stopifnot(!anyDuplicated(region_ids),all(union(pr$country_id,nat$country_id) %in% region_ids))
@@ -127,7 +117,7 @@ countryfit <- function(x,y,k,price){
     subset(ref,variable=="yield"&start==2004&end==2013&measure=="levels"&crop_id==ids[k])
   stopifnot(nrow(refrow)==1,nobs(fit)==refrow$N,abs(coef(fit)[2]-refrow$a)<1e-7,
     abs(summary(fit)$adj.r.squared-refrow$adj_R2)<1e-7)
-  record(paste(if(price)"1D" else "2C",names6[k]),fit)
+  record(paste(if(price)"1D" else "2D",names6[k]),fit)
   fit
 }
 axes <- function(x,y,l,b,w,h,xt,yt,fs=.85){
@@ -262,45 +252,75 @@ fig2 <- function(){
  w$mu <- w$mean_t_ha
  w$sd <- w$sd_change
  w$group <- groups$group[match(w$id,groups$id)]
- # A single population in the world panel uses the same marker for all crops.
+ group <- match(w$group,g)
+ stopifnot(nrow(w)==151,setequal(group,2:6))
  f <- lm(log(sd)~log(mu),w)
  record("2A World yields",f)
- txt(.06,6.42,"A   World yields, 1961–2024",1.14,0,TRUE)
- txt(.06,6.22,sprintf("N = 151     a = %.3f     Adj. R² = %.3f",coef(f)[2],summary(f)$adj.r.squared),.96,col=dimcol)
- ax <- axes(c(.045,97),c(.009,7.5),.54,4.41,2.58,1.65,c(.1,.5,2,10,50),c(.02,.1,.5,2,5))
+ txt(.06,8.36,"A   World yields, 1961–2024",1.14,0,TRUE)
+ txt(.06,8.16,sprintf("N = 151     a = %.3f     Adj. R² = %.3f",coef(f)[2],summary(f)$adj.r.squared),.96,col=dimcol)
+ ax <- axes(c(.045,97),c(.009,7.5),.54,6.35,2.58,1.65,c(.1,.5,2,10,50),c(.02,.1,.5,2,5))
  linefit(f,w$mu,ax,ink)
  reference(f,ax)
- points(ax$X(w$mu),ax$Y(w$sd),pch=16,cex=.73,col="#106E83B0")
+ dots(ax$X(w$mu),ax$Y(w$sd),group,.90)
  crops <- c("Vanilla, raw","Wheat","Rice","Potatoes","Tea leaves","Sugar cane")
  for(j in seq_along(crops)){
    crop <- w[w$item==crops[j],]
    stopifnot(nrow(crop)==1)
-   tag(ax,.54,4.41,crop$mu,crop$sd,c("Vanilla",crops[-1])[j],
+   tag(ax,.54,6.35,crop$mu,crop$sd,c("Vanilla",crops[-1])[j],
        c(.59,1.41,1.79,1.83,.96,2.39)[j],c(.07,.13,.23,.58,1.26,.44)[j],ink)
  }
- txt(.09,5.24,"SD of annual changes (t/ha)",.9,.5,rot=90)
- txt(1.83,4.16,"Mean yield (t/ha)",.96,.5)
- txt(3.39,6.42,"B   Sensitivity to window length",1.14,0,TRUE)
- txt(3.39,6.22,"Median and min–max range across windows",.96,col=dimcol)
- r <- subset(stage("world-windows/summary.csv"),variable=="yield")
- X <- function(i) 4.03+(i-1)*.53
- Y <- function(a) 4.41+(a-.68)*4.8
- ticks <- seq(.7,1,.1)
- segments(3.84,Y(ticks),6.4,Y(ticks),col="#DDE5EB")
- txt(3.79,Y(ticks),sprintf("%.1f",ticks),.85,1,col=dimcol)
- txt(3.47,5.24,"SD exponent",.93,.5,rot=90)
- txt(X(1:5),4.31,c(10,15,20,32,64),.86,.5)
- txt(5.13,4.16,"Window length (years)",.96,.5)
+ txt(.09,7.18,"SD of annual changes (t/ha)",.9,.5,rot=90)
+ txt(1.83,6.10,"Mean yield (t/ha)",.96,.5)
+ txt(3.74,8.36,"Commodity groups in A",1.09,0,TRUE)
+ for(j in 2:6){
+   yy <- 8.10-.24*(j-2)
+   dots(3.81,yy,j,1.15)
+   txt(3.98,yy,g[j],.99)
+ }
+ txt(3.74,6.79,"Volatility measure in B and C",1.09,0,TRUE)
+ colors <- c("#B14416","#1467A1")
  for(j in 1:2){
-   u <- r[r$measure==c("levels","changes")[j],]
-   xx <- X(1:5)+(j-1.5)*.105
-   cc <- c("#B14416","#1467A1")[j]
-   segments(xx,Y(u$minimum),xx,Y(u$maximum),col=cc,lwd=1.8)
-   points(xx,Y(u$median),pch=c(17,16)[j],col=cc,cex=1.12)
-   txt(if(j==1)4.52 else 5.85,if(j==1)5.86 else 4.56,c("Yield levels","Annual changes")[j],.91,.5,TRUE,col=cc)
+   yy <- 6.53-.24*(j-1)
+   points(3.81,yy,pch=c(17,16)[j],col=colors[j],cex=1.12)
+   txt(3.98,yy,c("SD of yield levels","SD of annual changes")[j],.99)
+ }
+ lens <- c(10,15,20,32,64)
+ world <- subset(stage("world-windows/summary.csv"),variable=="yield")
+ national <- subset(stage("country-windows/results/windows.csv"),variable=="yield" & years %in% lens)
+ Y <- function(a) 4.41+(a-.60)*1.28/.70
+ ticks <- seq(.6,1.3,.1)
+ for(i in 1:2){
+   l <- c(.54,3.84)[i]
+   X <- function(k) l+.19+(k-1)*.55
+   txt(l-.48,5.87,c("B   Across crops worldwide","C   Across countries within crops")[i],1.12,0,TRUE)
+   segments(l,Y(ticks),l+2.58,Y(ticks),col="#DDE5EB")
+   segments(l,Y(1),l+2.58,Y(1),col="#C04832",lty="32",lwd=1.2)
+   txt(l-.05,Y(ticks),sprintf("%.1f",ticks),.85,1,col=dimcol)
+   txt(l-.45,5.05,"SD exponent",.93,.5,rot=90)
+   txt(X(1:5),4.31,lens,.86,.5)
+   txt(l+1.29,4.16,"Window length (years)",.96,.5)
+   for(j in 1:2){
+     m <- c("levels","changes")[j]
+     for(k in seq_along(lens)){
+       n <- lens[k]
+       if(i==1){
+         u <- world[world$measure==m & world$years==n,]
+         stopifnot(nrow(u)==1,u$windows==65-n,u$N==151)
+         v <- c(u$minimum,u$median,u$maximum)
+       } else {
+         u <- national[national$measure==m & national$years==n,]
+         stopifnot(nrow(u)==65-n,setequal(u$start,1961:(2025-n)))
+         v <- c(min(u$median_a),median(u$median_a),max(u$median_a))
+       }
+       stopifnot(all(v>=.60 & v<=1.30),all(diff(v)>=0))
+       xx <- X(k)+(j-1.5)*.115
+       segments(xx,Y(v[1]),xx,Y(v[3]),col=colors[j],lwd=1.8)
+       points(xx,Y(v[2]),pch=c(17,16)[j],col=colors[j],cex=1.12)
+     }
+   }
  }
  segments(.07,4.05,6.42,4.05,col="#C4D3DF")
- txt(.06,3.86,"C   National yields within crops, 2004–2013",1.14,0,TRUE)
+ txt(.06,3.86,"D   National yields within crops, 2004–2013",1.14,0,TRUE)
  region_key()
  fl <- c("A","Other","E")
  sym <- c(21,24,4)
@@ -350,47 +370,43 @@ fig2 <- function(){
 }
 # Use the working manuscript captions for the standalone preview too.
 source_lines <- readLines(file.path(dirname(working),"arer.qmd"),warn=FALSE)
+files <- c("figure-1.pdf","figure-2-windows.pdf")
 caps <- vapply(1:2,function(i){
-  marker <- sprintf("](arer-figures/plots/figure-%d.pdf)",i)
+  marker <- paste0("](arer-figures/plots/",files[i],")")
   line <- source_lines[startsWith(source_lines,"![") & grepl(marker,source_lines,fixed=TRUE)]
   stopifnot(length(line)==1)
   caption <- substr(line,3,regexpr(marker,line,fixed=TRUE)[1]-1)
   paste0("Figure ",i,". ",gsub("@doering2015taylor","Döring et al. (2015)",caption,fixed=TRUE))
 },character(1))
-writeLines(paste(caps,collapse="\n\n"),out("captions.md"))
+writeLines(paste(caps,collapse="\n\n"),out("captions-windows.md"))
 for(i in 1:2){
- h <- c(8.57,6.63)[i]
+ h <- 8.57
  render <- list(fig1,fig2)[[i]]
- base(out(paste0("figure-",i,".pdf")),h)
+ base(out(files[i]),h)
  render()
  dev.off()
 }
 est <- do.call(rbind,ledger)
-est_file <- out("panel-estimates.csv")
+est_file <- out("panel-estimates-windows.csv")
 if(file.exists(est_file)){
   old <- read.csv(est_file)
   stopifnot(identical(est$panel,old$panel))
   stopifnot(isTRUE(all.equal(est[,-1],old[,-1],check.attributes=FALSE)))
 } else write.csv(est,est_file,row.names=FALSE)
-cairo_pdf(out("figures-with-captions.pdf"),width=8.5,height=11,family="Fira Sans",pointsize=9)
+cairo_pdf(out("figures-with-captions-windows.pdf"),width=8.5,height=11,family="Fira Sans",pointsize=9)
 for(i in 1:2){
  par(mar=rep(0,4),xaxs="i",yaxs="i",col=ink,fg=ink)
  plot.new()
- plot.window(c(-1,7.5),if(i==1) c(-2.04,8.96) else c(-3.32,7.68))
+ plot.window(c(-1,7.5),c(-2.04,8.96))
  list(fig1,fig2)[[i]]()
  words <- strsplit(caps[i]," ")[[1]]
  lines <- ""
  for(word in words){
    j <- length(lines)
    nextline <- trimws(paste(lines[j],word))
-   if(strwidth(nextline,cex=if(i==1) 1.02 else 1.1)>6.45)lines <- c(lines,word) else lines[j] <- nextline
+   if(strwidth(nextline,cex=1.02)>6.45)lines <- c(lines,word) else lines[j] <- nextline
  }
- if(i==1){
-   stopifnot(length(lines)<=11)
-   for(j in seq_along(lines)) txt(.025,-.14-.172*(j-1),lines[j],1.02)
- } else {
-   stopifnot(length(lines)<=15)
-   for(j in seq_along(lines)) txt(.025,-.20-.189*(j-1),lines[j],1.1)
- }
+ stopifnot(length(lines)<=11)
+ for(j in seq_along(lines)) txt(.025,-.14-.172*(j-1),lines[j],1.02)
 }
 invisible(dev.off())

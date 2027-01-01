@@ -1,0 +1,210 @@
+id,country,region,component,pilot_sample
+2,Afghanistan,CWANA & Russia,2,TRUE
+4,Algeria,CWANA & Russia,5103,TRUE
+1,Armenia,CWANA & Russia,5305,TRUE
+52,Azerbaijan,CWANA & Russia,5305,TRUE
+13,Bahrain,CWANA & Russia,5305,FALSE
+50,Cyprus,CWANA & Russia,5305,TRUE
+59,Egypt,CWANA & Russia,5103,TRUE
+73,Georgia,CWANA & Russia,5305,TRUE
+102,Iran (Islamic Republic of),CWANA & Russia,102,TRUE
+103,Iraq,CWANA & Russia,5305,TRUE
+105,Israel,CWANA & Russia,5305,TRUE
+112,Jordan,CWANA & Russia,5305,TRUE
+108,Kazakhstan,CWANA & Russia,5301,TRUE
+118,Kuwait,CWANA & Russia,5305,FALSE
+113,Kyrgyzstan,CWANA & Russia,5301,TRUE
+121,Lebanon,CWANA & Russia,5305,TRUE
+124,Libya,CWANA & Russia,5103,TRUE
+143,Morocco,CWANA & Russia,5103,TRUE
+221,Oman,CWANA & Russia,5305,FALSE
+299,Palestine,CWANA & Russia,5305,TRUE
+179,Qatar,CWANA & Russia,5305,FALSE
+185,Russian Federation,CWANA & Russia,185,TRUE
+194,Saudi Arabia,CWANA & Russia,5305,TRUE
+276,Sudan,CWANA & Russia,5103,FALSE
+206,Sudan (former),CWANA & Russia,5103,FALSE
+212,Syrian Arab Republic,CWANA & Russia,5305,TRUE
+208,Tajikistan,CWANA & Russia,5301,TRUE
+222,Tunisia,CWANA & Russia,5103,TRUE
+213,Turkmenistan,CWANA & Russia,5301,TRUE
+223,Türkiye,CWANA & Russia,5305,TRUE
+225,United Arab Emirates,CWANA & Russia,5305,FALSE
+235,Uzbekistan,CWANA & Russia,5301,TRUE
+249,Yemen,CWANA & Russia,5305,TRUE
+96,"China, Hong Kong SAR",East Asia,5302,FALSE
+128,"China, Macao SAR",East Asia,5302,FALSE
+214,"China, Taiwan Province of",East Asia,5302,FALSE
+41,"China, mainland",East Asia,5302,FALSE
+116,Democratic People's Republic of Korea,East Asia,5302,FALSE
+110,Japan,East Asia,5302,FALSE
+141,Mongolia,East Asia,5302,FALSE
+117,Republic of Korea,East Asia,5302,FALSE
+8,Antigua and Barbuda,Latin Am & Carib,5206,FALSE
+9,Argentina,Latin Am & Carib,5207,TRUE
+12,Bahamas,Latin Am & Carib,5206,FALSE
+14,Barbados,Latin Am & Carib,5206,FALSE
+23,Belize,Latin Am & Carib,5204,TRUE
+19,Bolivia (Plurinational State of),Latin Am & Carib,5207,TRUE
+21,Brazil,Latin Am & Carib,5207,TRUE
+40,Chile,Latin Am & Carib,5207,TRUE
+44,Colombia,Latin Am & Carib,5207,TRUE
+48,Costa Rica,Latin Am & Carib,5204,TRUE
+49,Cuba,Latin Am & Carib,5206,TRUE
+55,Dominica,Latin Am & Carib,5206,FALSE
+56,Dominican Republic,Latin Am & Carib,5206,TRUE
+58,Ecuador,Latin Am & Carib,5207,TRUE
+60,El Salvador,Latin Am & Carib,5204,TRUE
+69,French Guiana,Latin Am & Carib,5207,FALSE
+86,Grenada,Latin Am & Carib,5206,FALSE
+87,Guadeloupe,Latin Am & Carib,5206,FALSE
+89,Guatemala,Latin Am & Carib,5204,TRUE
+91,Guyana,Latin Am & Carib,5207,TRUE
+93,Haiti,Latin Am & Carib,5206,TRUE
+95,Honduras,Latin Am & Carib,5204,TRUE
+109,Jamaica,Latin Am & Carib,5206,TRUE
+135,Martinique,Latin Am & Carib,5206,FALSE
+138,Mexico,Latin Am & Carib,5204,TRUE
+157,Nicaragua,Latin Am & Carib,5204,TRUE
+166,Panama,Latin Am & Carib,5204,TRUE
+169,Paraguay,Latin Am & Carib,5207,TRUE
+170,Peru,Latin Am & Carib,5207,TRUE
+177,Puerto Rico,Latin Am & Carib,5206,TRUE
+188,Saint Kitts and Nevis,Latin Am & Carib,5206,FALSE
+189,Saint Lucia,Latin Am & Carib,5206,FALSE
+191,Saint Vincent and the Grenadines,Latin Am & Carib,5206,FALSE
+207,Suriname,Latin Am & Carib,5207,TRUE
+220,Trinidad and Tobago,Latin Am & Carib,5206,FALSE
+234,Uruguay,Latin Am & Carib,5207,TRUE
+236,Venezuela (Bolivarian Republic of),Latin Am & Carib,5207,TRUE
+3,Albania,N Amer/Eur/Aus/NZ,,FALSE
+10,Australia,N Amer/Eur/Aus/NZ,,FALSE
+11,Austria,N Amer/Eur/Aus/NZ,,FALSE
+57,Belarus,N Amer/Eur/Aus/NZ,,FALSE
+255,Belgium,N Amer/Eur/Aus/NZ,,FALSE
+15,Belgium-Luxembourg,N Amer/Eur/Aus/NZ,,FALSE
+80,Bosnia and Herzegovina,N Amer/Eur/Aus/NZ,,FALSE
+27,Bulgaria,N Amer/Eur/Aus/NZ,,FALSE
+33,Canada,N Amer/Eur/Aus/NZ,,FALSE
+98,Croatia,N Amer/Eur/Aus/NZ,,FALSE
+167,Czechia,N Amer/Eur/Aus/NZ,,FALSE
+51,Czechoslovakia,N Amer/Eur/Aus/NZ,,FALSE
+54,Denmark,N Amer/Eur/Aus/NZ,,FALSE
+63,Estonia,N Amer/Eur/Aus/NZ,,FALSE
+64,Faroe Islands,N Amer/Eur/Aus/NZ,,FALSE
+67,Finland,N Amer/Eur/Aus/NZ,,FALSE
+68,France,N Amer/Eur/Aus/NZ,,FALSE
+79,Germany,N Amer/Eur/Aus/NZ,,FALSE
+84,Greece,N Amer/Eur/Aus/NZ,,FALSE
+97,Hungary,N Amer/Eur/Aus/NZ,,FALSE
+99,Iceland,N Amer/Eur/Aus/NZ,,FALSE
+104,Ireland,N Amer/Eur/Aus/NZ,,FALSE
+106,Italy,N Amer/Eur/Aus/NZ,,FALSE
+119,Latvia,N Amer/Eur/Aus/NZ,,FALSE
+126,Lithuania,N Amer/Eur/Aus/NZ,,FALSE
+256,Luxembourg,N Amer/Eur/Aus/NZ,,FALSE
+134,Malta,N Amer/Eur/Aus/NZ,,FALSE
+273,Montenegro,N Amer/Eur/Aus/NZ,,FALSE
+150,Netherlands (Kingdom of the),N Amer/Eur/Aus/NZ,,FALSE
+156,New Zealand,N Amer/Eur/Aus/NZ,,FALSE
+154,North Macedonia,N Amer/Eur/Aus/NZ,,FALSE
+162,Norway,N Amer/Eur/Aus/NZ,,FALSE
+173,Poland,N Amer/Eur/Aus/NZ,,FALSE
+174,Portugal,N Amer/Eur/Aus/NZ,,FALSE
+146,Republic of Moldova,N Amer/Eur/Aus/NZ,,FALSE
+183,Romania,N Amer/Eur/Aus/NZ,,FALSE
+272,Serbia,N Amer/Eur/Aus/NZ,,FALSE
+186,Serbia and Montenegro,N Amer/Eur/Aus/NZ,,FALSE
+199,Slovakia,N Amer/Eur/Aus/NZ,,FALSE
+198,Slovenia,N Amer/Eur/Aus/NZ,,FALSE
+203,Spain,N Amer/Eur/Aus/NZ,,FALSE
+210,Sweden,N Amer/Eur/Aus/NZ,,FALSE
+211,Switzerland,N Amer/Eur/Aus/NZ,,FALSE
+230,Ukraine,N Amer/Eur/Aus/NZ,,FALSE
+229,United Kingdom of Great Britain and Northern Ireland,N Amer/Eur/Aus/NZ,,FALSE
+231,United States of America,N Amer/Eur/Aus/NZ,,FALSE
+248,Yugoslav SFR,N Amer/Eur/Aus/NZ,,FALSE
+47,Cook Islands,Pacific islands,,FALSE
+66,Fiji,Pacific islands,,FALSE
+70,French Polynesia,Pacific islands,,FALSE
+83,Kiribati,Pacific islands,,FALSE
+127,Marshall Islands,Pacific islands,,FALSE
+145,Micronesia (Federated States of),Pacific islands,,FALSE
+148,Nauru,Pacific islands,,FALSE
+153,New Caledonia,Pacific islands,,FALSE
+160,Niue,Pacific islands,,FALSE
+180,Palau,Pacific islands,,FALSE
+168,Papua New Guinea,Pacific islands,,FALSE
+244,Samoa,Pacific islands,,FALSE
+25,Solomon Islands,Pacific islands,,FALSE
+219,Tonga,Pacific islands,,FALSE
+227,Tuvalu,Pacific islands,,FALSE
+155,Vanuatu,Pacific islands,,FALSE
+26,Brunei Darussalam,SE Asia,5304,FALSE
+115,Cambodia,SE Asia,5304,TRUE
+101,Indonesia,SE Asia,5304,TRUE
+120,Lao People's Democratic Republic,SE Asia,5304,TRUE
+131,Malaysia,SE Asia,5304,TRUE
+28,Myanmar,SE Asia,5304,TRUE
+171,Philippines,SE Asia,5304,TRUE
+200,Singapore,SE Asia,5304,FALSE
+216,Thailand,SE Asia,5304,TRUE
+176,Timor-Leste,SE Asia,5304,TRUE
+237,Viet Nam,SE Asia,5304,TRUE
+16,Bangladesh,South Asia,16,FALSE
+18,Bhutan,South Asia,18,FALSE
+100,India,South Asia,100,FALSE
+132,Maldives,South Asia,132,FALSE
+149,Nepal,South Asia,149,FALSE
+165,Pakistan,South Asia,165,FALSE
+38,Sri Lanka,South Asia,38,FALSE
+7,Angola,Sub-Saharan Africa,5102,FALSE
+53,Benin,Sub-Saharan Africa,5105,FALSE
+20,Botswana,Sub-Saharan Africa,5104,FALSE
+233,Burkina Faso,Sub-Saharan Africa,5105,FALSE
+29,Burundi,Sub-Saharan Africa,5101,FALSE
+35,Cabo Verde,Sub-Saharan Africa,5105,FALSE
+32,Cameroon,Sub-Saharan Africa,5102,FALSE
+37,Central African Republic,Sub-Saharan Africa,5102,FALSE
+39,Chad,Sub-Saharan Africa,5102,FALSE
+45,Comoros,Sub-Saharan Africa,5101,FALSE
+46,Congo,Sub-Saharan Africa,5102,FALSE
+107,Côte d'Ivoire,Sub-Saharan Africa,5105,FALSE
+250,Democratic Republic of the Congo,Sub-Saharan Africa,5102,FALSE
+72,Djibouti,Sub-Saharan Africa,5101,FALSE
+61,Equatorial Guinea,Sub-Saharan Africa,5102,FALSE
+178,Eritrea,Sub-Saharan Africa,5101,FALSE
+209,Eswatini,Sub-Saharan Africa,5104,FALSE
+238,Ethiopia,Sub-Saharan Africa,5101,FALSE
+62,Ethiopia PDR,Sub-Saharan Africa,5101,FALSE
+74,Gabon,Sub-Saharan Africa,5102,FALSE
+75,Gambia,Sub-Saharan Africa,5105,FALSE
+81,Ghana,Sub-Saharan Africa,5105,FALSE
+90,Guinea,Sub-Saharan Africa,5105,FALSE
+175,Guinea-Bissau,Sub-Saharan Africa,5105,FALSE
+114,Kenya,Sub-Saharan Africa,5101,FALSE
+122,Lesotho,Sub-Saharan Africa,5104,FALSE
+123,Liberia,Sub-Saharan Africa,5105,FALSE
+129,Madagascar,Sub-Saharan Africa,5101,FALSE
+130,Malawi,Sub-Saharan Africa,5101,FALSE
+133,Mali,Sub-Saharan Africa,5105,FALSE
+136,Mauritania,Sub-Saharan Africa,5105,FALSE
+137,Mauritius,Sub-Saharan Africa,5101,FALSE
+144,Mozambique,Sub-Saharan Africa,5101,FALSE
+147,Namibia,Sub-Saharan Africa,5104,FALSE
+158,Niger,Sub-Saharan Africa,5105,FALSE
+159,Nigeria,Sub-Saharan Africa,5105,FALSE
+184,Rwanda,Sub-Saharan Africa,5101,FALSE
+182,Réunion,Sub-Saharan Africa,5101,FALSE
+193,Sao Tome and Principe,Sub-Saharan Africa,5102,FALSE
+195,Senegal,Sub-Saharan Africa,5105,FALSE
+196,Seychelles,Sub-Saharan Africa,5101,FALSE
+197,Sierra Leone,Sub-Saharan Africa,5105,FALSE
+201,Somalia,Sub-Saharan Africa,5101,FALSE
+202,South Africa,Sub-Saharan Africa,5104,FALSE
+277,South Sudan,Sub-Saharan Africa,5101,FALSE
+217,Togo,Sub-Saharan Africa,5105,FALSE
+226,Uganda,Sub-Saharan Africa,5101,FALSE
+215,United Republic of Tanzania,Sub-Saharan Africa,5101,FALSE
+251,Zambia,Sub-Saharan Africa,5101,FALSE
+181,Zimbabwe,Sub-Saharan Africa,5101,FALSE
